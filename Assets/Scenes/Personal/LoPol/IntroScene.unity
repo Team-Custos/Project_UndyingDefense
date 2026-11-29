@@ -2776,6 +2776,9 @@ MonoBehaviour:
     localTableName: Dialogue_SCN_Intro01
     nextEvent:
       _PersistentCalls:
+      - _Target: {fileID: 829484276}
+        _MemberName: HideAndResetChoiceUI
+        _PersistentArguments: []
       - _Target: {fileID: 1153308180}
         _MemberName: ShowDialogue
         _PersistentArguments:
