@@ -26,13 +26,16 @@ public class AllyUnit : Unit
 
     private enum State
     {
-        COMAT_IDLE,     // 기본 대기 상태
-        NORMAL_IDLE,    // 전투 대기 상태
+        IDLE,           // 기본 대기 상태
+        COMAT_IDLE,     // 전투 대기 상태
         RUN,
         GENERALSKILL,
         SPECIALSKILL,
         STUN,
         DEAD,
+
+        GeneralSkillReady,
+        SpecialSkillReady
     }
 
     private AllyUnitData data;
@@ -81,13 +84,19 @@ public class AllyUnit : Unit
 
     private EnemyUnit ImmortalityEnemy;    // 영생 보유 적 유닛
 
+    public override void Start()
+    {
+        base.Start();
+        SetIdleState(waveManager.IsWaveEnd);
+    }
+
     public override void Initialize() // 유닛 소환시
     {
         base.Initialize();
         isDead = false;
         collider.enabled = true;
 
-        SetIdleState(waveManager.IsWaveEnd);
+        //SetIdleState(waveManager.IsWaveEnd);
 
         navObstacle.enabled = true;
         navAgent.enabled = false;
@@ -159,15 +168,37 @@ public class AllyUnit : Unit
 
         switch (state)
         {
+            case State.GeneralSkillReady:
+            case State.SpecialSkillReady:
+                {
+                    if (targetUnit != null && targetUnit != this)
+                        LookAt(targetUnit.transform.position);
+
+                    if (stateDurationCheck < stateDuration)
+                    {
+                        stateDurationCheck += Time.deltaTime;
+                    }
+                    else
+                    {
+                        skillEffectActivationTime -= stateDurationCheck;
+                        stateDurationCheck = 0f;
+                        stateDuration = 0f;
+                        UseSkill(currentSkill, targetUnit);
+                    }
+
+                    break;
+                }
+
             case State.GENERALSKILL:
             case State.SPECIALSKILL:
                 {
+                    Debug.Log(state);
+
                     if (navAgent.enabled)
                         modelAnimator.SetBool("isRunning", false);
 
                     if (targetUnit != null && targetUnit != this)
                         LookAt(targetUnit.transform.position);
-
 
 
                     #region 261002_기존 코드
@@ -218,6 +249,7 @@ public class AllyUnit : Unit
                     {
                         if (stateDurationCheck >= skillEffectActivationTime && !isSkillEffectAlreadyActivated)
                         {
+
                             isSkillEffectAlreadyActivated = true;
                             ActivateSkillEffect(skill, targetUnit);
                             // 효과 발동 이후, 현재 스킬의 대상이 아군 또는 자기 자신이면
@@ -251,9 +283,10 @@ public class AllyUnit : Unit
 
                         // 이전 공격이 끝났으므로 이전 애니메이션의 길이를 지운다.
                         // 다음 공격 애니메이션의 길이는 아직 받지 않은 상태가 된다.
-                        stateDuration = 0f;
+                        //stateDuration = 0f;
 
-                        //stateDurationCheck = 0f;
+                        Debug.Log("스킬 사용 종료");
+                        stateDurationCheck = 0f;
                         currentSkill = null; // 사용한 스킬 초기화 후 스킬 선택 단계로 진입
                         SetIdleState(waveManager.IsWaveEnd);
                     }
@@ -261,8 +294,8 @@ public class AllyUnit : Unit
                 break;
             case State.DEAD:
                 {
-                    if (stateDuration <= 0f)
-                        return;
+                    //if (stateDuration <= 0f)
+                    //    return;
 
                     if (stateDurationCheck < stateDuration)
                     {
@@ -277,7 +310,7 @@ public class AllyUnit : Unit
                     }
                 }
                 break;
-            case State.NORMAL_IDLE:
+            case State.IDLE:
             case State.COMAT_IDLE:
                 {
                     if (navAgent.enabled && navAgent.velocity.magnitude > 0f) // 이동
@@ -290,7 +323,7 @@ public class AllyUnit : Unit
                     }
                     else
                     {
-                        if(state == State.NORMAL_IDLE)
+                        if(state == State.IDLE)
                         {
                             Vector3 direction = Vector3.left;
                             Quaternion rot = Quaternion.LookRotation(direction);
@@ -344,7 +377,7 @@ public class AllyUnit : Unit
                     if (!navObstacle.enabled)
                         Debug.Log("obstacle 꺼져있음");
 
-                    if (state == State.NORMAL_IDLE || isDeferredState)
+                    if (state == State.IDLE || isDeferredState)
                         return;
 
                     //if(interval <= 0f && currentSkill == null)
@@ -366,13 +399,15 @@ public class AllyUnit : Unit
                         {
                             case SkillBase.TargetType.NONE: // 바로 발동
                                 {
-                                    UseSkill(currentSkill, null);
+                                    ReadyToUseSkill(currentSkill, null);
+                                    //UseSkill(currentSkill, null);
                                     break;
                                 }
                             case SkillBase.TargetType.SELF:
                                 {
                                     targetUnit = this;
-                                    UseSkill(currentSkill, this);
+                                    ReadyToUseSkill(currentSkill, this);
+                                    //UseSkill(currentSkill, this);
                                     break;
                                 }
                             case SkillBase.TargetType.ALLY:
@@ -383,7 +418,8 @@ public class AllyUnit : Unit
                                     targetUnit = base.SearchTarget(currentSkill.Data.Range, allyLayer, currentSkill);
                                     if (targetUnit != null)
                                     {
-                                        UseSkill(currentSkill, targetUnit);
+                                        ReadyToUseSkill(currentSkill, targetUnit);
+                                        //UseSkill(currentSkill, targetUnit);
                                         //targetUnit = null;
                                     }
                                     else
@@ -398,7 +434,8 @@ public class AllyUnit : Unit
                                             }
                                             else
                                             {
-                                                UseSkill(currentSkill, targetUnit);
+                                                ReadyToUseSkill(currentSkill, targetUnit);
+                                                //UseSkill(currentSkill, targetUnit);
                                                 //targetUnit = null;
                                             }
                                         }
@@ -420,7 +457,8 @@ public class AllyUnit : Unit
                                         }
                                         else
                                         {
-                                            UseSkill(currentSkill, targetUnit);
+                                            //UseSkill(currentSkill, targetUnit);
+                                            ReadyToUseSkill(currentSkill, targetUnit);
                                         }
                                     }
                                     else
@@ -428,7 +466,8 @@ public class AllyUnit : Unit
                                         targetUnit = SearchTarget(currentSkill.Data.Range, enemyLayer, currentSkill);
                                         if (targetUnit != null)
                                         {
-                                            UseSkill(currentSkill, targetUnit);
+                                            //UseSkill(currentSkill, targetUnit);
+                                            ReadyToUseSkill(currentSkill, targetUnit);
                                         }
                                         else
                                         {
@@ -442,7 +481,8 @@ public class AllyUnit : Unit
                                                 }
                                                 else
                                                 {
-                                                    UseSkill(currentSkill, targetUnit);
+                                                    //UseSkill(currentSkill, targetUnit);
+                                                    ReadyToUseSkill(currentSkill, targetUnit);
                                                 }
                                             }
                                             else
@@ -484,7 +524,7 @@ public class AllyUnit : Unit
                             }
                         case FreeModeState.COMBAT:
                             {
-                                if (state == State.NORMAL_IDLE || waveManager.IsWaveEnd)
+                                if (state == State.IDLE || waveManager.IsWaveEnd)
                                 {
                                     targetUnit = null;
                                     navAgent.isStopped = true;
@@ -502,7 +542,6 @@ public class AllyUnit : Unit
 
                                 if (currentSkill != null) // 사용 가능한 스킬이 존재할 경우
                                 {
-                                    Debug.Log(state);
 
                                     SkillBase.TargetType skillTargetType = currentSkill.GetTargetType(); // 스킬 대상 종류 확인
 
@@ -510,13 +549,15 @@ public class AllyUnit : Unit
                                     {
                                         case SkillBase.TargetType.NONE:
                                             {
-                                                UseSkill(currentSkill, null);
+                                                ReadyToUseSkill(currentSkill, null);
+                                                //UseSkill(currentSkill, null);
                                                 break;
                                             }
                                         case SkillBase.TargetType.SELF:
                                             {
                                                 targetUnit = this;
-                                                UseSkill(currentSkill, this);
+                                                ReadyToUseSkill(currentSkill, this);
+                                                //UseSkill(currentSkill, this);
                                                 break;
                                             }
                                         case SkillBase.TargetType.ALLY:
@@ -528,7 +569,8 @@ public class AllyUnit : Unit
                                                 {
                                                     if(IsTargetInAttackRange(targetUnit, currentSkill.Data.Range))
                                                     {
-                                                        UseSkill(currentSkill, targetUnit);
+                                                        ReadyToUseSkill(currentSkill, targetUnit);
+                                                        //UseSkill(currentSkill, targetUnit);
                                                         //targetUnit = null;
                                                     }
                                                     else
@@ -552,7 +594,8 @@ public class AllyUnit : Unit
                                                     {
                                                         if (IsTargetInAttackRange(targetUnit, currentSkill.Data.Range) || targetUnit == this)
                                                         {
-                                                            UseSkill(currentSkill, targetUnit);
+                                                            ReadyToUseSkill(currentSkill, targetUnit);
+                                                            //UseSkill(currentSkill, targetUnit);
                                                             //targetUnit = null;
                                                         }
                                                         else
@@ -579,7 +622,8 @@ public class AllyUnit : Unit
 
                                                     if (IsTargetInAttackRange(targetUnit, currentSkill.Data.Range)) // 스킬 사거리내 존재
                                                     {
-                                                        UseSkill(currentSkill, targetUnit);
+                                                        ReadyToUseSkill(currentSkill, targetUnit);
+                                                        //UseSkill(currentSkill, targetUnit);
                                                     }
                                                     else // 스킬 사거리 < 대상과 거리 < 시야 사거리
                                                     {
@@ -605,7 +649,8 @@ public class AllyUnit : Unit
                                                     {
                                                         if(IsTargetInAttackRange(targetUnit, currentSkill.Data.Range))
                                                         {
-                                                            UseSkill(currentSkill, targetUnit);
+                                                            ReadyToUseSkill(currentSkill, targetUnit);
+                                                            //UseSkill(currentSkill, targetUnit);
                                                         }
                                                         else
                                                         {
@@ -643,12 +688,14 @@ public class AllyUnit : Unit
         if(isWaveEnd)
         {
             targetUnit = null;
-            state = State.NORMAL_IDLE;
-            //idleState = IdleState.DEFAULT;
+            state = State.IDLE;
+            modelAnimator.SetBool("isInCombat", false);
         }
         else
+        {
             state = State.COMAT_IDLE;
-            //idleState = IdleState.COMBAT;
+            modelAnimator.SetBool("isInCombat", true);
+        }
     }
 
     public void ChangeMode()
@@ -981,11 +1028,26 @@ public class AllyUnit : Unit
             modelAnimator.SetTrigger("SpecialSkill");
         }
 
-        modelAnimator.SetFloat("animationSpeed", attackSpeedMult);
+        //modelAnimator.SetTrigger("UseSkill");
 
         //Debug.Log($"스킬 발동 시점 : {skillActivateTime}");
     }
 
+    public override void ReadyToUseSkill(SkillBase skill, Unit target)
+    {
+        base.ReadyToUseSkill(skill, target);
+
+        if (skill == GeneralSkill)
+        {
+            state = State.GeneralSkillReady;
+            modelAnimator.SetTrigger("ReadyGeneralSkill");
+        }
+        else if (skill == SpecialSkill)
+        {
+            state = State.SpecialSkillReady;
+            modelAnimator.SetTrigger("ReadySpecialSkill");
+        }
+    }
 
 
     public override void Die()

@@ -253,7 +253,7 @@ public abstract class Unit : MonoBehaviour
         ///ActivateSpecialAbility(ActiveType.ALWAYS, null);
     }
 
-    private void Start()
+    public virtual void Start()
     {
         modelAnimator.SetFloat("moveAnimationSpeed", navAgent.speed / 3f);
     }
@@ -402,7 +402,31 @@ public abstract class Unit : MonoBehaviour
     {
         if (isDead) return;
 
+
+        //if (target != null && target != this)
+        //    transform.LookAt(target.transform);
+
+        //intervalCheck = interval / attackSpeedMult;
+        //skillEffectActivationTime = skill.Data.ActivateTime / attackSpeedMult;
+
+        //modelAnimator.SetFloat("animationSpeed", attackSpeedMult);
+
+        //if (navAgent.enabled)
+        //    navAgent.isStopped = true;
+
+        //modelAnimator.SetBool("isRunning", false);
+
         //isSkillEffectAlreadyActivated = false;
+
+        //skill.ActivateStartTimeEvent(this);       // StartTime에 발생해야 할 이벤트(VFX, SFX 등)
+
+        //stateDurationCheck = 0f;
+    }
+
+    public virtual void ReadyToUseSkill(SkillBase skill, Unit target)
+    {
+        if (isDead) return;
+
 
         if (target != null && target != this)
             transform.LookAt(target.transform);
@@ -420,35 +444,11 @@ public abstract class Unit : MonoBehaviour
         isSkillEffectAlreadyActivated = false;
 
         skill.ActivateStartTimeEvent(this);       // StartTime에 발생해야 할 이벤트(VFX, SFX 등)
-        
 
-        //if (skill.Data.StartVFX != null)
-        //{
-        //    GameObject vfx = AddVFX(skill.Data.StartVFX, false);
-        //    vfx.transform.position = transform.position;
-        //    vfx.transform.rotation = transform.rotation;
-        //    vfx.SetActive(true);
-        //}
-
-        //if (skill.Data.StartSFX != null)
-        //{
-        //    SoundManager.Instance.PlaySFX(skill.Data.StartSFX, transform.position);
-        //}
-
-
-        //currentSkill = null;
-
-        //if (stateDurationCheck >= stateDuration)
-        //{
-        //    stateDurationCheck = 0f;
-        //    stateDuration = 0f;
-        //}
         stateDurationCheck = 0f;
+
+        Debug.Log("스킬 사용 준비 시작");
     }
-    //public void SetSelectedUnitInfoPanel(SelectedUnitInfoPanel selectedUnitInfoPanel)
-    //{
-    //    this.selectedUnitInfoPanel = selectedUnitInfoPanel;
-    //}
 
     private void NotifyHpChanged()
     {
