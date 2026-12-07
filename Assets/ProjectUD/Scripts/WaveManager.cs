@@ -55,6 +55,7 @@ public class WaveManager : MonoBehaviour
                 waveTimer -= Time.deltaTime;
                 ingameScreenUI.ShowTimer();
                 //--Localize 260829 _ ayo
+                //ingameScreenUI.SetWaveNumber(curWave, waveDatas.Length, false);
                 string waveTimerText = LocalizationSettings.StringDatabase.
                     GetLocalizedString("IngameUI", "NTF_battleReadyTime",
                     new object[] { new { sec = (int)waveTimer, num = curWave + 1 } });
@@ -70,7 +71,7 @@ public class WaveManager : MonoBehaviour
 
                     ingameScreenUI.SetWaveNumber(curWave, waveDatas.Length, false);
                     //--Localize
-                    //ingameScreenUI.ShowNotice(curWave + "차 침공 시작");
+                    ingameScreenUI.ShowNotice(curWave + "차 침공 시작");
                     ShowWaveStart("NTF_battleWaveStart", curWave);
                     allyUnitSpawner.SetIdleState(false);
 
