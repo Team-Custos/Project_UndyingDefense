@@ -54,8 +54,8 @@ public class WaveManager : MonoBehaviour
             {
                 waveTimer -= Time.deltaTime;
                 ingameScreenUI.ShowTimer();
+
                 //--Localize 260829 _ ayo
-                //ingameScreenUI.SetWaveNumber(curWave, waveDatas.Length, false);
                 string waveTimerText = LocalizationSettings.StringDatabase.
                     GetLocalizedString("IngameUI", "NTF_battleReadyTime",
                     new object[] { new { sec = (int)waveTimer, num = curWave + 1 } });
@@ -138,6 +138,8 @@ public class WaveManager : MonoBehaviour
 
 
             allyUnitSpawner.SetIdleState(isWaveEnd);
+
+            EnterPreparePhase();  // 다음 웨이브 준비 단계 진입
         }
     }
 
@@ -158,6 +160,7 @@ public class WaveManager : MonoBehaviour
     public void StartWave()
     {
         isWaveWait = false;
+        EnterPreparePhase();      // 첫 웨이브
     }
 
     public void PlayLoseSfx()
@@ -165,4 +168,8 @@ public class WaveManager : MonoBehaviour
         SoundManager.Instance.PlayUISFX(waveSfxClip[(int)waveSfx.sfx_battleLose]);
     }
 
+    private void EnterPreparePhase()
+    {
+        ingameScreenUI.SetWaveNumber(curWave + 1, waveDatas.Length, false);
+    }
 }
