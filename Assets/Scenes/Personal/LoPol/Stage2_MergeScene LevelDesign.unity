@@ -18646,8 +18646,11 @@ MonoBehaviour:
   - {fileID: 1968488142}
   spawnDirection: {fileID: 1047462387}
   enmeySpawnSfx: {fileID: 8300000, guid: 76da3def170f3f940ad90c722efdcbbd, type: 3}
-  portalSfx: {fileID: 0}
   enemySpawnVfx: {fileID: 2004833654}
+  undeadSpawnPrefab: {fileID: 5937783299876984317, guid: 47f30a44a88347749a85e624ff41b315,
+    type: 3}
+  onUnitDead:
+    _PersistentCalls: []
 --- !u!4 &679628029
 Transform:
   m_ObjectHideFlags: 0
@@ -19262,6 +19265,74 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &706274606
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1346724711}
+    m_Modifications:
+    - target: {fileID: 2074381275303196895, guid: 1ccf26544d90114428ea280bb014ec25,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2074381275303196895, guid: 1ccf26544d90114428ea280bb014ec25,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2074381275303196895, guid: 1ccf26544d90114428ea280bb014ec25,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 2074381275303196895, guid: 1ccf26544d90114428ea280bb014ec25,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2074381275303196895, guid: 1ccf26544d90114428ea280bb014ec25,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2074381275303196895, guid: 1ccf26544d90114428ea280bb014ec25,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2074381275303196895, guid: 1ccf26544d90114428ea280bb014ec25,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2074381275303196895, guid: 1ccf26544d90114428ea280bb014ec25,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2074381275303196895, guid: 1ccf26544d90114428ea280bb014ec25,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2074381275303196895, guid: 1ccf26544d90114428ea280bb014ec25,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2839782426380282435, guid: 1ccf26544d90114428ea280bb014ec25,
+        type: 3}
+      propertyPath: m_Name
+      value: Cloud_Zoom_In
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1ccf26544d90114428ea280bb014ec25, type: 3}
 --- !u!1001 &707472098
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24148,6 +24219,8 @@ MonoBehaviour:
   selectedUnitManager: {fileID: 1137951088}
   allySummon: {fileID: 8300000, guid: dec70ab48168cd34ea1c2504eea91dbf, type: 3}
   onUnitAddEffect:
+    _PersistentCalls: []
+  onUnitDead:
     _PersistentCalls: []
 --- !u!4 &923510899
 Transform:
@@ -38395,7 +38468,8 @@ Transform:
   m_LocalPosition: {x: -93, y: 142.60696, z: -140.20903}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1570283005}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1346724712
@@ -44466,6 +44540,12 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3625306572621157489, guid: cf16c39e35b497840b9a727ece7e63d3,
     type: 3}
   m_PrefabInstance: {fileID: 606887545}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1570283005 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2074381275303196895, guid: 1ccf26544d90114428ea280bb014ec25,
+    type: 3}
+  m_PrefabInstance: {fileID: 706274606}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &1571338939 stripped
 Transform:

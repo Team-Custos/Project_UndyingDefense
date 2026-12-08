@@ -117,6 +117,8 @@ public abstract class Unit : MonoBehaviour
 
     private bool hasIgnoreDefenseType = false; // 방어 상성 무시 여부
 
+    private AnimatorOverrideController aoc;
+
 
     public bool HasIgnoreDefenseType
     {
@@ -282,12 +284,25 @@ public abstract class Unit : MonoBehaviour
         damageTakenMult = 1f;
         intervalCheck = 0f;
 
-        //Debug.Log(modelAnimator.GetFloat("moveAnimationSpeed"));
-        //modelAnimator.SetFloat("moveAnimationSpeed", navAgent.speed / 3f);
-        //Debug.Log(modelAnimator.GetFloat("moveAnimationSpeed"));
+        isDead = false;
+
+        currentSkill = null;
+        targetUnit = null;
+        executionUnit = null;
+
+        isSkillEffectAlreadyActivated = false;
+        skillEffectActivationTime = 0f;
+
+        InitializeStateDuration();
 
         collider.enabled = true;
         deferredStateDurationCheck = deferredStateDuration;
+
+        isDeferredState = false;
+
+        if (deferredStateObj != null)
+            deferredStateObj.SetActive(false);
+
         armorType = Data.ArmorType;
 
         // 스킬 쿨타임 등 초기화
@@ -302,8 +317,16 @@ public abstract class Unit : MonoBehaviour
 
         UpdateState();
 
-        //InvokeEvent(SpecialAbility.BASIC);
+        // 유닛별 독립적인 애니메이션 컨트롤러 생성
+        if (aoc == null && modelAnimator.runtimeAnimatorController is AnimatorOverrideController original)
+        {
+            aoc = Instantiate(original);
+            modelAnimator.runtimeAnimatorController = aoc;
+        }
+
         ActivateSpecialAbility(ActiveType.ALWAYS, null);
+
+
 
         effectParent.gameObject.SetActive(true);
         for (int idx = 0; idx < effectParent.childCount; idx++)
@@ -423,10 +446,12 @@ public abstract class Unit : MonoBehaviour
         //stateDurationCheck = 0f;
     }
 
+    // 스킬 사용 준비 -> interval, 효과발동 시간, 애니메이션 시간 등 설정
     public virtual void ReadyToUseSkill(SkillBase skill, Unit target)
     {
         if (isDead) return;
 
+        InitializeStateDuration();
 
         if (target != null && target != this)
             transform.LookAt(target.transform);
@@ -443,11 +468,7 @@ public abstract class Unit : MonoBehaviour
 
         isSkillEffectAlreadyActivated = false;
 
-        skill.ActivateStartTimeEvent(this);       // StartTime에 발생해야 할 이벤트(VFX, SFX 등)
-
-        stateDurationCheck = 0f;
-
-        Debug.Log("스킬 사용 준비 시작");
+        skill.ActivateStartTimeEvent(this);
     }
 
     private void NotifyHpChanged()
@@ -1416,7 +1437,7 @@ public abstract class Unit : MonoBehaviour
 
         RemoveAllEffect();
 
-        stateDurationCheck = 0f;
+        InitializeStateDuration();
 
         isDeferredState = false;
         deferredStateDurationCheck = deferredStateDuration;
@@ -1428,7 +1449,7 @@ public abstract class Unit : MonoBehaviour
         modelAnimator.SetFloat("animationSpeed", 1f);
         modelAnimator.SetTrigger("Die");
 
-        PlayAnimation("Die");
+        //PlayAnimation("Die");
         //modelAnimator.SetTrigger("Die");
 
         if (SpecialAbility != null)
@@ -1860,16 +1881,27 @@ public abstract class Unit : MonoBehaviour
     // 그것에 대응하는 메서드.
     protected void SetRandomStateAnimationClip(string stateName)
     {
+        if (aoc == null)
+        {
+            Debug.Log($"{Data.Id} : aoc 없음");
+            return;
+        }
+
         if (stateAnimDic.ContainsKey(stateName))
         {
             AnimationClip[] arr = stateAnimDic[stateName];
             AnimationClip clip = arr[Random.Range(0, arr.Length)];
+
             if (clip != null)
-            {
-                AnimatorOverrideController aoc = modelAnimator.runtimeAnimatorController as AnimatorOverrideController;
                 aoc[stateName] = clip;
-            }
+
+            //if (clip != null)
+            //{
+            //    AnimatorOverrideController aoc = modelAnimator.runtimeAnimatorController as AnimatorOverrideController;
+            //    aoc[stateName] = clip;
+            //}
         }
+
     }
 
     public virtual void SetDeferredState()
@@ -1935,5 +1967,19 @@ public abstract class Unit : MonoBehaviour
             spawner.onUnitAddEffect?.Invoke(this, effect);
         }
         // 적군 추가?
+    }
+
+    protected void InitializeStateDuration()
+    {
+        stateDuration = 0f;
+        stateDurationCheck = 0f;
+    }
+
+    // 스킬 발동 취소가 되어야하는 경우 ex) 스킬 준비 상태재생 중 웨이브 종료로 Idle 상태가 되어야 할때 
+    // 스킬 애니메이션 재생
+    public virtual void CancelSkill()
+    {
+        currentSkill = null;
+        InitializeStateDuration();
     }
 }

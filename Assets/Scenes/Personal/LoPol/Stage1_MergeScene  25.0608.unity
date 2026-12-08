@@ -8627,6 +8627,12 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 313683587}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &224566737 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2074381275303196895, guid: 1ccf26544d90114428ea280bb014ec25,
+    type: 3}
+  m_PrefabInstance: {fileID: 1043435589}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &229247829 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3625306572621157489, guid: cf16c39e35b497840b9a727ece7e63d3,
@@ -27318,8 +27324,11 @@ MonoBehaviour:
   bSpawnPoints: []
   spawnDirection: {fileID: 377337466}
   enmeySpawnSfx: {fileID: 8300000, guid: 76da3def170f3f940ad90c722efdcbbd, type: 3}
-  portalSfx: {fileID: 0}
   enemySpawnVfx: {fileID: 1233044628}
+  undeadSpawnPrefab: {fileID: 5937783299876984317, guid: 47f30a44a88347749a85e624ff41b315,
+    type: 3}
+  onUnitDead:
+    _PersistentCalls: []
 --- !u!4 &963799561
 Transform:
   m_ObjectHideFlags: 0
@@ -28660,6 +28669,74 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 2067022310}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1043435589
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1741201212}
+    m_Modifications:
+    - target: {fileID: 2074381275303196895, guid: 1ccf26544d90114428ea280bb014ec25,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2074381275303196895, guid: 1ccf26544d90114428ea280bb014ec25,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2074381275303196895, guid: 1ccf26544d90114428ea280bb014ec25,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 2074381275303196895, guid: 1ccf26544d90114428ea280bb014ec25,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2074381275303196895, guid: 1ccf26544d90114428ea280bb014ec25,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2074381275303196895, guid: 1ccf26544d90114428ea280bb014ec25,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2074381275303196895, guid: 1ccf26544d90114428ea280bb014ec25,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2074381275303196895, guid: 1ccf26544d90114428ea280bb014ec25,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2074381275303196895, guid: 1ccf26544d90114428ea280bb014ec25,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2074381275303196895, guid: 1ccf26544d90114428ea280bb014ec25,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2839782426380282435, guid: 1ccf26544d90114428ea280bb014ec25,
+        type: 3}
+      propertyPath: m_Name
+      value: Cloud_Zoom_In
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1ccf26544d90114428ea280bb014ec25, type: 3}
 --- !u!1001 &1044276057
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -45468,7 +45545,8 @@ Transform:
   m_LocalPosition: {x: -93, y: 142.60696, z: -140.20903}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 224566737}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1742682300
@@ -48300,6 +48378,8 @@ MonoBehaviour:
   selectedUnitManager: {fileID: 485910518}
   allySummon: {fileID: 8300000, guid: dec70ab48168cd34ea1c2504eea91dbf, type: 3}
   onUnitAddEffect:
+    _PersistentCalls: []
+  onUnitDead:
     _PersistentCalls: []
 --- !u!4 &1866204815
 Transform:

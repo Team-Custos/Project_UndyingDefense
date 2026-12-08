@@ -198,6 +198,8 @@ public class AllyUnitSpawner : MonoBehaviour, IInputClick, IInputUnitSpawn
         upgradeUnit.gameObject.SetActive(true);
         upgradeUnit.UnitGrid.SetTargetTile(tile);
 
+        upgradeUnit.SetIdleState(waveManager.IsWaveEnd);
+
         if (immortalityEnemy != null)
             upgradeUnit.SetImmortalityEnemy(immortalityEnemy);
     }

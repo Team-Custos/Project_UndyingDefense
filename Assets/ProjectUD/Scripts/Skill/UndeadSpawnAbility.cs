@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class UndeadSpawnAbility : SpecialAbility
@@ -7,6 +8,8 @@ public class UndeadSpawnAbility : SpecialAbility
     [SerializeField] private GameObject spawnVFX;
     private EnemyUnitSpawner enemySpawner;
     private AllyUnitSpawner allySpawner;
+
+    //private ObjectPoolWithList<UnitSpawnPoint> spawnPointPool;
 
     public override void Initialize(Unit unit)
     {
@@ -21,6 +24,8 @@ public class UndeadSpawnAbility : SpecialAbility
             //allySpawner = enemy.AllySpawner;
             allySpawner = enemy.EnemySpawner.AllySpawner;   // 적 스포너가 갖고 있는 아군 스포너 참조...?
             allySpawner.onUnitDead += SpawnUndead;
+
+            //spawnPointPool = enemySpawner.UndeadSpawnPointPool;
         }
 
     }
@@ -47,13 +52,16 @@ public class UndeadSpawnAbility : SpecialAbility
 
         int randomIndex = Random.Range(0, undeadDatas.Length);
         EnemyUnitData enemyUnitData = undeadDatas[randomIndex];
+        EnemyUnit enemy = enemySpawner.SpawnEnemy(enemyUnitData);
+        enemy.gameObject.SetActive(false);
 
-        enemySpawner.SpawnEnemy(enemyUnitData, target.transform.position );
+        UnitSpawnPoint spawnPoint = enemySpawner.UndeadSpawnPointPool.Pool.Get();
+        spawnPoint.transform.position = target.transform.position;
+        spawnPoint.gameObject.SetActive(true);
+        spawnPoint.Initialize(enemy);
 
-        Debug.Log($"{enemyUnitData.Id} : 소환");
 
-        GameObject vfx = target.AddVFX(spawnVFX);
-        vfx.transform.position = target.transform.position;
-        vfx.SetActive(true);
+        Debug.Log($"{enemyUnitData.Id} : 곧 소환 됨");
     }
+
 }

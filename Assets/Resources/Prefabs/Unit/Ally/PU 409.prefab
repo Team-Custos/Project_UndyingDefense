@@ -280,7 +280,7 @@ PrefabInstance:
     - target: {fileID: 551603424968508796, guid: 90d6c0b244efaa84793a2f190b4dff8d,
         type: 3}
       propertyPath: stateAnimDic._serializedList.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 551603424968508796, guid: 90d6c0b244efaa84793a2f190b4dff8d,
         type: 3}
@@ -290,6 +290,11 @@ PrefabInstance:
     - target: {fileID: 551603424968508796, guid: 90d6c0b244efaa84793a2f190b4dff8d,
         type: 3}
       propertyPath: stateAnimDic._serializedList.Array.data[1].Key
+      value: Idle
+      objectReference: {fileID: 0}
+    - target: {fileID: 551603424968508796, guid: 90d6c0b244efaa84793a2f190b4dff8d,
+        type: 3}
+      propertyPath: stateAnimDic._serializedList.Array.data[2].Key
       value: GeneralSkill
       objectReference: {fileID: 0}
     - target: {fileID: 551603424968508796, guid: 90d6c0b244efaa84793a2f190b4dff8d,
@@ -300,6 +305,11 @@ PrefabInstance:
     - target: {fileID: 551603424968508796, guid: 90d6c0b244efaa84793a2f190b4dff8d,
         type: 3}
       propertyPath: stateAnimDic._serializedList.Array.data[1].Value.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 551603424968508796, guid: 90d6c0b244efaa84793a2f190b4dff8d,
+        type: 3}
+      propertyPath: stateAnimDic._serializedList.Array.data[2].Value.Array.size
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 551603424968508796, guid: 90d6c0b244efaa84793a2f190b4dff8d,
@@ -316,11 +326,22 @@ PrefabInstance:
         type: 3}
       propertyPath: stateAnimDic._serializedList.Array.data[1].Value.Array.data[0]
       value: 
+      objectReference: {fileID: 7400002, guid: 74eb51e399cb70a419e316b56ceb9cc7, type: 3}
+    - target: {fileID: 551603424968508796, guid: 90d6c0b244efaa84793a2f190b4dff8d,
+        type: 3}
+      propertyPath: stateAnimDic._serializedList.Array.data[1].Value.Array.data[1]
+      value: 
+      objectReference: {fileID: -203655887218126122, guid: 922d214bbcc9af9439aeb201fd91591a,
+        type: 3}
+    - target: {fileID: 551603424968508796, guid: 90d6c0b244efaa84793a2f190b4dff8d,
+        type: 3}
+      propertyPath: stateAnimDic._serializedList.Array.data[2].Value.Array.data[0]
+      value: 
       objectReference: {fileID: -203655887218126122, guid: af2aca7124c5e9d47973a69028a4640f,
         type: 3}
     - target: {fileID: 551603424968508796, guid: 90d6c0b244efaa84793a2f190b4dff8d,
         type: 3}
-      propertyPath: stateAnimDic._serializedList.Array.data[1].Value.Array.data[1]
+      propertyPath: stateAnimDic._serializedList.Array.data[2].Value.Array.data[1]
       value: 
       objectReference: {fileID: -203655887218126122, guid: 3d0907bbab10f5a43a184aff2ebf7973,
         type: 3}

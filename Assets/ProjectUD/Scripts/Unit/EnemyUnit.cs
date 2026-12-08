@@ -8,7 +8,7 @@ public class EnemyUnit : Unit
     private enum State
     {
         COMAT_IDLE,
-        //BATTLECRY,
+        SPAWN,
         RUN,
         GENERALSKILL,
         SPECIALSKILL,
@@ -17,7 +17,8 @@ public class EnemyUnit : Unit
         DEAD,
 
         GeneralSkillReady,
-        SpecialSkillReady
+        SpecialSkillReady,
+        FortressSkillReady,
     }
 
     public enum TargetingType    //유닛의 타겟 선정 방식.
@@ -54,7 +55,7 @@ public class EnemyUnit : Unit
     private bool hasExecutionMark = false;
     public bool HasExecutionMark => hasExecutionMark;
 
-    private bool isAttackinFortress = false;
+    //private bool isAttackinFortress = false;
 
     public override UnitData Data => data;
     public EnemyUnitSpawner EnemySpawner => enemySpawner;
@@ -121,13 +122,8 @@ public class EnemyUnit : Unit
     {
         base.Initialize();
         navAgent.enabled = true;
-        //state = State.BATTLECRY;
-        isDead = false;
-        //aiStance = data.aiStance;
-        //behaviorPriority = BehaviorPriority.Move;
         navAgent.avoidancePriority = 1;
-        //hasTargetPos = false;
-
+        //isAttackinFortress = false;
     }
 
 
@@ -155,11 +151,10 @@ public class EnemyUnit : Unit
 
         switch (state)
         {
-            case State.GeneralSkillReady:
-            case State.SpecialSkillReady:
+            case State.SPAWN:
                 {
-                    if (targetUnit != null && targetUnit != this)
-                        LookAt(targetUnit.transform.position);
+                    if (stateDuration <= 0f)
+                        return;
 
                     if (stateDurationCheck < stateDuration)
                     {
@@ -167,14 +162,38 @@ public class EnemyUnit : Unit
                     }
                     else
                     {
-                        if (isAttackinFortress)
+                        InitializeStateDuration();
+
+                        state = State.COMAT_IDLE;
+                    }
+
+                    break;
+                }
+            case State.GeneralSkillReady:
+            case State.SpecialSkillReady:
+            case State.FortressSkillReady:
+                {
+                    if (targetUnit != null && targetUnit != this)
+                        LookAt(targetUnit.transform.position);
+
+                    if (stateDuration <= 0f)
+                        return;
+
+                    if (stateDurationCheck < stateDuration)
+                    {
+                        stateDurationCheck += Time.deltaTime;
+                    }
+                    else
+                    {
+                        skillEffectActivationTime -= stateDuration;
+
+                        InitializeStateDuration();
+
+                        if(state == State.FortressSkillReady)
                             UseFortressSkill();
                         else
                             UseSkill(currentSkill, targetUnit);
 
-                        skillEffectActivationTime -= stateDurationCheck;
-                        stateDurationCheck = 0f;
-                        stateDuration = 0f;
                     }
 
                     break;
@@ -183,11 +202,11 @@ public class EnemyUnit : Unit
             case State.GENERALSKILL:
             case State.SPECIALSKILL:
                 {
-                    if (navAgent.enabled)
-                        modelAnimator.SetBool("isRunning", false);
-
                     if (targetUnit != null && targetUnit != this)
                         LookAt(targetUnit.transform.position);
+
+                    if (stateDuration <= 0f)
+                        return;
 
                     SkillBase skill = currentSkill;
                     if (skill != null)
@@ -210,8 +229,8 @@ public class EnemyUnit : Unit
 
                     // 아직 공격 애니메이션의 길이를 받지 못했다면,
                     // 이번 Update에서는 아래의 타이머 증가 X
-                    if (stateDuration <= 0f)
-                        return;
+                    //if (stateDuration <= 0f)
+                    //    return;
 
                     if (stateDurationCheck < stateDuration)
                     {
@@ -224,9 +243,9 @@ public class EnemyUnit : Unit
                         // 애니메이션 속도는 1f로 초기화되어야 한다.
                         modelAnimator.SetFloat("animationSpeed", 1f);
 
-                        // 이전 공격이 끝났으므로 이전 애니메이션의 길이를 지운다.
-                        // 다음 공격 애니메이션의 길이는 아직 받지 않은 상태가 된다.
-                        stateDuration = 0f;
+                        InitializeStateDuration();
+
+
 
                         currentSkill = null;
                         state = State.COMAT_IDLE;
@@ -237,8 +256,9 @@ public class EnemyUnit : Unit
 
             case State.FORTRESSSKILL:
                 {
-                    if (navAgent.enabled)
-                        modelAnimator.SetBool("isRunning", false);
+
+                    if(stateDuration <= 0f)
+                        return;
 
                     SkillBase skill = GetGeneralSkill();
 
@@ -251,10 +271,6 @@ public class EnemyUnit : Unit
                         }
                     }
 
-                    // 아직 공격 애니메이션의 길이를 받지 못했다면,
-                    // 이번 Update에서는 아래의 타이머 증가 X
-                    if (stateDuration <= 0f)
-                        return;
 
                     if (stateDurationCheck < stateDuration)
                     {
@@ -262,14 +278,11 @@ public class EnemyUnit : Unit
                     }
                     else
                     {
-                        isAttackinFortress = false;
+                        //isAttackinFortress = false;
 
                         modelAnimator.SetFloat("animationSpeed", 1f);
-                        stateDurationCheck = 0f;
+                        InitializeStateDuration();
 
-                        // 이전 공격이 끝났으므로 이전 애니메이션의 길이를 지운다.
-                        // 다음 공격 애니메이션의 길이는 아직 받지 않은 상태가 된다.
-                        stateDuration = 0f;
 
                         state = State.COMAT_IDLE;
                     }
@@ -277,36 +290,31 @@ public class EnemyUnit : Unit
                     break;
                 }
 
-            case State.DEAD:
             //case State.BATTLECRY:
-            //    {
-            //        if (stateDuration <= 0f)
-            //            return;
+            case State.DEAD:
+                {
+                    if (stateDuration <= 0f)
+                        return;
 
-            //        modelAnimator.SetBool("isRunning", false);
+                    modelAnimator.SetBool("isRunning", false);
 
-            //        if (stateDurationCheck < stateDuration)
-            //        {
-            //            stateDurationCheck += Time.deltaTime;
-            //        }
-            //        else
-            //        {
-            //            stateDurationCheck = 0f;
+                    if (stateDurationCheck < stateDuration)
+                    {
+                        stateDurationCheck += Time.deltaTime;
+                    }
+                    else
+                    {
+                        InitializeStateDuration();
 
-            //            if (state == State.BATTLECRY)
-            //                MoveTo(fortressPos);
-            //            else if (state == State.DEAD)
-            //            {
-            //                enemySpawner.onUnitDead?.Invoke(this);
+                        enemySpawner.onUnitDead?.Invoke(this);
 
-            //                gameObject.SetActive(false);
-            //                pool.Pool.Release(this);
-            //            }
+                        gameObject.SetActive(false);
+                        pool.Pool.Release(this);
 
-            //            state = State.COMAT_IDLE;
-            //        }
-            //        break;
-            //    }
+                        state = State.COMAT_IDLE;
+                    }
+                    break;
+                }
 
             case State.COMAT_IDLE:
                 {
@@ -724,6 +732,11 @@ public class EnemyUnit : Unit
     {
         base.ReadyToUseSkill(skill, target);
 
+        if(state == State.RUN)
+        {
+            modelAnimator.SetBool("isRunning", false);
+        }
+
         if (skill == GeneralSkill)
         {
             state = State.GeneralSkillReady;
@@ -738,45 +751,38 @@ public class EnemyUnit : Unit
 
     private void ReadyToUseFortressSkill()
     {
-        isAttackinFortress = true;
-
-        state = State.GeneralSkillReady;
-        modelAnimator.SetTrigger("ReadyGeneralSkill");
-
-        intervalCheck = interval / attackSpeedMult;
-        skillEffectActivationTime = GeneralSkill.Data.ActivateTime / attackSpeedMult;
-
-        modelAnimator.SetFloat("animationSpeed", attackSpeedMult);
-
-        isSkillEffectAlreadyActivated = false;
+        base.ReadyToUseSkill(GeneralSkill, null);
 
         transform.LookAt(fortress.transform.position);
 
-        SkillBase skill = GetGeneralSkill();
-
-        skill.ActivateStartTimeEvent(this);
-
-        if (navAgent.enabled)
+        if (state == State.RUN)
         {
-            navAgent.isStopped = true;
+            modelAnimator.SetBool("isRunning", false);
+            state = State.COMAT_IDLE;
         }
+
+        targetUnit = null;
+
+        Debug.Log(state);
+
+        //isAttackinFortress = true;
+
+        modelAnimator.SetTrigger("ReadyGeneralSkill");
+        state = State.FortressSkillReady;
+
     }
 
     private void UseFortressSkill()  // 성 공격 상태
     {
+
         state = State.FORTRESSSKILL;
-        isSkillEffectAlreadyActivated = false;
+       
 
-        transform.LookAt(fortress.transform.position);
+        modelAnimator.SetTrigger("GeneralSkill");
 
-        SkillBase skill = GetGeneralSkill();
+        //SkillBase skill = GetGeneralSkill();
 
-        skill.ActivateStartTimeEvent(this);
-
-        if (navAgent.enabled)
-        {
-            navAgent.isStopped = true;
-        }
+        //skill.ActivateStartTimeEvent(this);
     }
 
     private void ActivateFortressSkil()
@@ -1002,5 +1008,12 @@ public class EnemyUnit : Unit
     {
         base.SetDeferredState();
         state = State.COMAT_IDLE;
+    }
+
+    public void UndeadState()
+    {
+        //modelAnimator.SetTrigger("UndeadSpawn");
+        modelAnimator.Play("UndeadSpawn", 0, 0f);
+        state = State.SPAWN;
     }
 }

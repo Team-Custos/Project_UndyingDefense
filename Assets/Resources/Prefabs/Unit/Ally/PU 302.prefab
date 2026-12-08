@@ -735,7 +735,7 @@ PrefabInstance:
     - target: {fileID: 551603424968508796, guid: 90d6c0b244efaa84793a2f190b4dff8d,
         type: 3}
       propertyPath: stateAnimDic._serializedList.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 551603424968508796, guid: 90d6c0b244efaa84793a2f190b4dff8d,
         type: 3}
@@ -744,7 +744,17 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 551603424968508796, guid: 90d6c0b244efaa84793a2f190b4dff8d,
         type: 3}
+      propertyPath: stateAnimDic._serializedList.Array.data[1].Key
+      value: Idle
+      objectReference: {fileID: 0}
+    - target: {fileID: 551603424968508796, guid: 90d6c0b244efaa84793a2f190b4dff8d,
+        type: 3}
       propertyPath: stateAnimDic._serializedList.Array.data[0].Value.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 551603424968508796, guid: 90d6c0b244efaa84793a2f190b4dff8d,
+        type: 3}
+      propertyPath: stateAnimDic._serializedList.Array.data[1].Value.Array.size
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 551603424968508796, guid: 90d6c0b244efaa84793a2f190b4dff8d,
@@ -757,6 +767,17 @@ PrefabInstance:
       propertyPath: stateAnimDic._serializedList.Array.data[0].Value.Array.data[1]
       value: 
       objectReference: {fileID: 7400000, guid: b2a59d8e06ef9314eb5452396793f8de, type: 3}
+    - target: {fileID: 551603424968508796, guid: 90d6c0b244efaa84793a2f190b4dff8d,
+        type: 3}
+      propertyPath: stateAnimDic._serializedList.Array.data[1].Value.Array.data[0]
+      value: 
+      objectReference: {fileID: 7400002, guid: 74eb51e399cb70a419e316b56ceb9cc7, type: 3}
+    - target: {fileID: 551603424968508796, guid: 90d6c0b244efaa84793a2f190b4dff8d,
+        type: 3}
+      propertyPath: stateAnimDic._serializedList.Array.data[1].Value.Array.data[1]
+      value: 
+      objectReference: {fileID: -203655887218126122, guid: 922d214bbcc9af9439aeb201fd91591a,
+        type: 3}
     - target: {fileID: 748263312291810464, guid: 90d6c0b244efaa84793a2f190b4dff8d,
         type: 3}
       propertyPath: m_Acceleration
