@@ -128,7 +128,7 @@ public class DialogueManager : MonoBehaviour, IInputOnSpace
 
         if(lines.Count > 1)
         {
-            ShowSpaceImage(3f);
+            ShowSpaceImage(1f);
         }
 
         ShowLine(0);

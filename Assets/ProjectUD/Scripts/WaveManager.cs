@@ -54,6 +54,7 @@ public class WaveManager : MonoBehaviour
             {
                 waveTimer -= Time.deltaTime;
                 ingameScreenUI.ShowTimer();
+
                 //--Localize 260829 _ ayo
                 string waveTimerText = LocalizationSettings.StringDatabase.
                     GetLocalizedString("IngameUI", "NTF_battleReadyTime",
@@ -70,7 +71,7 @@ public class WaveManager : MonoBehaviour
 
                     ingameScreenUI.SetWaveNumber(curWave, waveDatas.Length, false);
                     //--Localize
-                    //ingameScreenUI.ShowNotice(curWave + "차 침공 시작");
+                    ingameScreenUI.ShowNotice(curWave + "차 침공 시작");
                     ShowWaveStart("NTF_battleWaveStart", curWave);
                     allyUnitSpawner.SetIdleState(false);
 
@@ -137,24 +138,29 @@ public class WaveManager : MonoBehaviour
 
 
             allyUnitSpawner.SetIdleState(isWaveEnd);
+
+            EnterPreparePhase();  // 다음 웨이브 준비 단계 진입
         }
     }
 
     private void SetTutorialEnd()   // 나중에 StagePrefsData로 메서드 옮기기
     {
-        PlayerPrefs.SetInt("IsTutorialEnd", 1);
-        StageData stagedata = stagePrefsData.GetStageData("UNQ_gumsanCastle");
-        if (!stagedata.isOpen)
-        {
-            stagedata.isOpen = true;
-        }
-        //stagePrefsData.SetStageDictionary("UNQ_gumsan", true, false, 0);  // struct 일때 사용했던 코드
-        stagePrefsData.SaveStageData();
+        //PlayerPrefs.SetInt("IsTutorialEnd", 1);
+
+        ////StageData stagedata = stagePrefsData.GetStageData("UNQ_gumsanCastle");
+        //// 의령 전장 오픈
+        //StageData stagedata = stagePrefsData.GetStageData("UNQ_uiryeong");
+        //if (!stagedata.isOpen)
+        //{
+        //    stagedata.isOpen = true;
+        //}
+        //stagePrefsData.SaveStageData();
     }
 
     public void StartWave()
     {
         isWaveWait = false;
+        EnterPreparePhase();      // 첫 웨이브
     }
 
     public void PlayLoseSfx()
@@ -162,4 +168,8 @@ public class WaveManager : MonoBehaviour
         SoundManager.Instance.PlayUISFX(waveSfxClip[(int)waveSfx.sfx_battleLose]);
     }
 
+    private void EnterPreparePhase()
+    {
+        ingameScreenUI.SetWaveNumber(curWave + 1, waveDatas.Length, false);
+    }
 }

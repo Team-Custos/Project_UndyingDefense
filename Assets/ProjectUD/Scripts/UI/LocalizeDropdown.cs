@@ -40,9 +40,12 @@ public class LocalizeDropdown : MonoBehaviour
             texts.Add(await option.text.GetLocalizedStringAsync().Task);
 
         int currentIndex = dropdown.value;
-        dropdown.ClearOptions();
+        dropdown.ClearOptions();        
         dropdown.AddOptions(texts);
         dropdown.SetValueWithoutNotify(Mathf.Clamp(currentIndex, 0, texts.Count - 1));
         dropdown.RefreshShownValue();
+
+        // 개념 : 드롭다운의 옵션을 바꾸는게 아니라 텍스트만 바꾸는 것!
+        // dropdown.options[0].text 
     }
 }

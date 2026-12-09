@@ -2776,6 +2776,9 @@ MonoBehaviour:
     localTableName: Dialogue_SCN_Intro01
     nextEvent:
       _PersistentCalls:
+      - _Target: {fileID: 829484276}
+        _MemberName: HideAndResetChoiceUI
+        _PersistentArguments: []
       - _Target: {fileID: 1153308180}
         _MemberName: ShowDialogue
         _PersistentArguments:
@@ -2788,6 +2791,17 @@ MonoBehaviour:
           _Z: 0
           _W: 0
           _Object: {fileID: 1775856938}
+      - _Target: {fileID: 1153308180}
+        _MemberName: ShowSpaceImage
+        _PersistentArguments:
+        - _Type: 5
+          _Int: 0
+          _String: 
+          _X: 1
+          _Y: 0
+          _Z: 0
+          _W: 0
+          _Object: {fileID: 0}
 --- !u!4 &1551124749
 Transform:
   m_ObjectHideFlags: 0
@@ -3159,6 +3173,9 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 782434851}
+    - _Target: {fileID: 1153308180}
+      _MemberName: HideSpaceImage
+      _PersistentArguments: []
 --- !u!1 &1794442048
 GameObject:
   m_ObjectHideFlags: 0
