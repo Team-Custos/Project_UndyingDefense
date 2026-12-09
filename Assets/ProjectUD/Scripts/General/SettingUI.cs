@@ -149,6 +149,7 @@ public class SettingUI : MonoBehaviour, IInputESC
     {
         if (isInitializing) return;
         SettingManager.Instance.SetFullScreen(!isWindowedMode);   // 토글이 창모드이므로 반대로 전달
+        SoundManager.Instance.PlayUIClickSFX();
     }
 
     // ── Inspector에서 각 Slider의 OnValueChanged에 아래 메서드 연결

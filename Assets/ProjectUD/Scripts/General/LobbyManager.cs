@@ -136,6 +136,7 @@ public class LobbyManager : MonoBehaviour, IInputOnSpace
 
         if(uiryeong.isOpen)
         {
+            uiryeongBtn.tag = "InteractiveUi";  
             uiryeongBtn.enabled = true;
             uiryeongLock.SetActive(false);
             uiryeongCloud.SetActive(false);
@@ -149,6 +150,7 @@ public class LobbyManager : MonoBehaviour, IInputOnSpace
 
         if (guemsan.isOpen)
         {
+            guemsanBtn.tag = "InteractiveUi";
             guemsanBtn.enabled = true;
             guemsanLock.SetActive(false);
             guemsanCloud.SetActive(false);
@@ -162,6 +164,7 @@ public class LobbyManager : MonoBehaviour, IInputOnSpace
         }
         if(namhan.isOpen)
         {
+            namhanBtn.tag = "InteractiveUi";
             namhanBtn.enabled = true;
             namhanLock.SetActive(false);
             namhanCloud.SetActive(false);
@@ -175,6 +178,7 @@ public class LobbyManager : MonoBehaviour, IInputOnSpace
         }
         if (namwon.isOpen)
         {
+            namwonBtn.tag = "InteractiveUi";
             namwonBtn.enabled = true;
             namwonLock.SetActive(false);
             namwonCloud.SetActive(false);
@@ -326,7 +330,7 @@ public class LobbyManager : MonoBehaviour, IInputOnSpace
 
     public void EndGame()
     {
-        SoundManager.Instance.PlaySFX(endGameSfx);
+        //SoundManager.Instance.PlaySFX(endGameSfx);    // 로비 설정창 > 확인창에서 sfx_click 재생되므로, 중복 재생 방지 위해 주석 처리_261209
 
         Invoke(nameof(QuitGame), endDelay);
     }
