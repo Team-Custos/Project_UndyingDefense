@@ -4,23 +4,21 @@ using UnityEngine.AI;
 
 public class EnemyUnit : Unit
 {
-    private enum Mode
-    {
-        MOVE,
-        COMBAT,
-        ATTACKFORTRESS
-    }
 
     private enum State
     {
-        IDLE,
-        BATTLECRY,
+        COMAT_IDLE,
+        SPAWN,
         RUN,
         GENERALSKILL,
         SPECIALSKILL,
         STUN,
         FORTRESSSKILL,
-        DEAD
+        DEAD,
+
+        GeneralSkillReady,
+        SpecialSkillReady,
+        FortressSkillReady,
     }
 
     public enum TargetingType    //유닛의 타겟 선정 방식.
@@ -40,8 +38,8 @@ public class EnemyUnit : Unit
     private EnemyUnitData data;
     private ObjectPoolWithList<EnemyUnit> pool;
     private EnemyUnitSpawner enemySpawner;
+    //private AllyUnitSpawner allySpawner;
 
-    private Mode mode;
     private State state;
     //private AIStance aiStance;
     [SerializeField] private Mission mission;
@@ -53,14 +51,15 @@ public class EnemyUnit : Unit
     //private Vector3 targetPos;
     //[SerializeField] private  bool hasTargetPos = false;
 
-    private const float angerTriggerPercent = 100f; // 분노 발동 기준 퍼센트
-
     private ExecutionEffect executionEffect;
     private bool hasExecutionMark = false;
     public bool HasExecutionMark => hasExecutionMark;
 
+    //private bool isAttackinFortress = false;
+
     public override UnitData Data => data;
     public EnemyUnitSpawner EnemySpawner => enemySpawner;
+    //public AllyUnitSpawner AllySpawner => allySpawner;
 
     [SerializeField] private AudioClip[] enemyDeadSFX;
 
@@ -104,42 +103,6 @@ public class EnemyUnit : Unit
         }
     }
 
-    public void SetExecution(ExecutionEffect executionEffect, bool executed, GameObject effect)
-    {
-        hasExecutionMark = executed;
-
-        if(!executed)   // 제거
-        {
-            effect.SetActive(false);
-            this.executionEffect = null;
-            hasExecutionMark = false;
-        }
-        else
-        {
-            int count = Physics.OverlapSphereNonAlloc(transform.position, 20f, collidersInRange, enemyLayer);
-            if(count > 0)
-            {
-                Debug.Log($"척살 명령 적용 수 : {count}");
-                for (int i = 0; i < count; i++)
-                {
-                    AllyUnit target = collidersInRange[i].GetComponent<AllyUnit>();
-                    if (target.IsDead || !target.gameObject.activeInHierarchy)
-                        continue;
-
-                    //target.SetTargetUnit(this);
-                    target.SetExecutionUnit(this);
-                }
-            }
-
-
-            this.executionEffect = executionEffect;
-            effect.transform.SetParent(effectParent);
-            effect.transform.position = heightPos.position + Vector3.up * 1.5f;
-            effect.SetActive(true);
-            executionEffect.ActivateExecution();
-            hasExecutionMark = true;
-        }
-    }
 
     public void Initialize(EnemyUnitData data, ObjectPoolWithList<EnemyUnit> pool, Fortress fortress, EnemyUnitSpawner enemySpawner)
     {
@@ -159,14 +122,8 @@ public class EnemyUnit : Unit
     {
         base.Initialize();
         navAgent.enabled = true;
-        state = State.BATTLECRY;
-        isDead = false;
-        //aiStance = data.aiStance;
-        mode = Mode.MOVE;
-        //behaviorPriority = BehaviorPriority.Move;
         navAgent.avoidancePriority = 1;
-        //hasTargetPos = false;
-
+        //isAttackinFortress = false;
     }
 
 
@@ -194,14 +151,62 @@ public class EnemyUnit : Unit
 
         switch (state)
         {
+            case State.SPAWN:
+                {
+                    if (stateDuration <= 0f)
+                        return;
+
+                    if (stateDurationCheck < stateDuration)
+                    {
+                        stateDurationCheck += Time.deltaTime;
+                    }
+                    else
+                    {
+                        InitializeStateDuration();
+
+                        state = State.COMAT_IDLE;
+                    }
+
+                    break;
+                }
+            case State.GeneralSkillReady:
+            case State.SpecialSkillReady:
+            case State.FortressSkillReady:
+                {
+                    if (targetUnit != null && targetUnit != this)
+                        LookAt(targetUnit.transform.position);
+
+                    if (stateDuration <= 0f)
+                        return;
+
+                    if (stateDurationCheck < stateDuration)
+                    {
+                        stateDurationCheck += Time.deltaTime;
+                    }
+                    else
+                    {
+                        skillEffectActivationTime -= stateDuration;
+
+                        InitializeStateDuration();
+
+                        if(state == State.FortressSkillReady)
+                            UseFortressSkill();
+                        else
+                            UseSkill(currentSkill, targetUnit);
+
+                    }
+
+                    break;
+                }
+
             case State.GENERALSKILL:
             case State.SPECIALSKILL:
                 {
-                    if (navAgent.enabled)
-                        modelAnimator.SetBool("isRunning", false);
-
                     if (targetUnit != null && targetUnit != this)
                         LookAt(targetUnit.transform.position);
+
+                    if (stateDuration <= 0f)
+                        return;
 
                     SkillBase skill = currentSkill;
                     if (skill != null)
@@ -224,8 +229,8 @@ public class EnemyUnit : Unit
 
                     // 아직 공격 애니메이션의 길이를 받지 못했다면,
                     // 이번 Update에서는 아래의 타이머 증가 X
-                    if (stateDuration <= 0f)
-                        return;
+                    //if (stateDuration <= 0f)
+                    //    return;
 
                     if (stateDurationCheck < stateDuration)
                     {
@@ -238,12 +243,12 @@ public class EnemyUnit : Unit
                         // 애니메이션 속도는 1f로 초기화되어야 한다.
                         modelAnimator.SetFloat("animationSpeed", 1f);
 
-                        // 이전 공격이 끝났으므로 이전 애니메이션의 길이를 지운다.
-                        // 다음 공격 애니메이션의 길이는 아직 받지 않은 상태가 된다.
-                        stateDuration = 0f;
+                        InitializeStateDuration();
+
+
 
                         currentSkill = null;
-                        state = State.IDLE;
+                        state = State.COMAT_IDLE;
                     }
 
                     break;
@@ -251,8 +256,9 @@ public class EnemyUnit : Unit
 
             case State.FORTRESSSKILL:
                 {
-                    if (navAgent.enabled)
-                        modelAnimator.SetBool("isRunning", false);
+
+                    if(stateDuration <= 0f)
+                        return;
 
                     SkillBase skill = GetGeneralSkill();
 
@@ -265,10 +271,6 @@ public class EnemyUnit : Unit
                         }
                     }
 
-                    // 아직 공격 애니메이션의 길이를 받지 못했다면,
-                    // 이번 Update에서는 아래의 타이머 증가 X
-                    if (stateDuration <= 0f)
-                        return;
 
                     if (stateDurationCheck < stateDuration)
                     {
@@ -276,21 +278,20 @@ public class EnemyUnit : Unit
                     }
                     else
                     {
+                        //isAttackinFortress = false;
+
                         modelAnimator.SetFloat("animationSpeed", 1f);
-                        stateDurationCheck = 0f;
+                        InitializeStateDuration();
 
-                        // 이전 공격이 끝났으므로 이전 애니메이션의 길이를 지운다.
-                        // 다음 공격 애니메이션의 길이는 아직 받지 않은 상태가 된다.
-                        stateDuration = 0f;
 
-                        state = State.IDLE;
+                        state = State.COMAT_IDLE;
                     }
 
                     break;
                 }
 
+            //case State.BATTLECRY:
             case State.DEAD:
-            case State.BATTLECRY:
                 {
                     if (stateDuration <= 0f)
                         return;
@@ -303,22 +304,19 @@ public class EnemyUnit : Unit
                     }
                     else
                     {
-                        stateDurationCheck = 0f;
+                        InitializeStateDuration();
 
-                        if (state == State.BATTLECRY)
-                            MoveTo(fortressPos);
-                        else if (state == State.DEAD)
-                        {
-                            gameObject.SetActive(false);
-                            pool.Pool.Release(this);
-                        }
+                        enemySpawner.onUnitDead?.Invoke(this);
 
-                        state = State.IDLE;
+                        gameObject.SetActive(false);
+                        pool.Pool.Release(this);
+
+                        state = State.COMAT_IDLE;
                     }
                     break;
                 }
 
-            case State.IDLE:
+            case State.COMAT_IDLE:
                 {
                     if (navAgent.enabled && navAgent.velocity.magnitude > 0f)
                     {
@@ -343,7 +341,7 @@ public class EnemyUnit : Unit
                         //    navObstacle.enabled = true;
                         //}
 
-                        state = State.IDLE;
+                        state = State.COMAT_IDLE;
                         modelAnimator.SetBool("isRunning", false);
                     }
 
@@ -372,7 +370,7 @@ public class EnemyUnit : Unit
                         {
                             SkillBase generalSkill = GetGeneralSkill();
                             if (generalSkill != null)
-                                UseSkill(fortress, data);
+                                ReadyToUseFortressSkill();
                         }
 
                         
@@ -382,8 +380,7 @@ public class EnemyUnit : Unit
                     NavMesh.CalculatePath(transform.position, fortressPos, navAgent.areaMask, path);
 
                     if (path.status != NavMeshPathStatus.PathComplete)
-                    {   // 길막힘
-
+                    {
                         SearchReachableTargets(unitStats.sightRange, enemyLayer);
                         if (targets.Count > 0)
                         {
@@ -401,13 +398,15 @@ public class EnemyUnit : Unit
                                  {
                                      case SkillBase.TargetType.NONE:
                                          {
-                                             UseSkill(currentSkill, null);
+                                            ReadyToUseSkill(currentSkill, null);
+                                            //UseSkill(currentSkill, null);
                                              break;
                                          }
                                     case SkillBase.TargetType.SELF:
                                         {
                                             targetUnit = this;
-                                            UseSkill(currentSkill, this);
+                                            ReadyToUseSkill(currentSkill, this);
+                                            //UseSkill(currentSkill, this);
                                             break;
                                         }
                                     case SkillBase.TargetType.ALLY:     // 탐색 -> 스킬 발동 or 이동
@@ -419,7 +418,8 @@ public class EnemyUnit : Unit
                                              {
                                                  if (IsTargetInAttackRange(targetUnit, currentSkill.Data.Range))
                                                  {
-                                                     UseSkill(currentSkill, targetUnit);
+                                                    ReadyToUseSkill(currentSkill, targetUnit);
+                                                    //UseSkill(currentSkill, targetUnit);
                                                  }
                                                  else
                                                  {
@@ -443,8 +443,9 @@ public class EnemyUnit : Unit
                                                  {
                                                      if (IsTargetInAttackRange(targetUnit, currentSkill.Data.Range))
                                                      {
-                                                         UseSkill(currentSkill, targetUnit);
-                                                     }
+                                                        ReadyToUseSkill(currentSkill, targetUnit);
+                                                        //UseSkill(currentSkill, targetUnit);
+                                                    }
                                                      else
                                                      {
                                                          MoveToTargetUnit(targetUnit);
@@ -468,7 +469,8 @@ public class EnemyUnit : Unit
 
                                                  if (IsTargetInAttackRange(targetUnit, currentSkill.Data.Range)) // 스킬 사거리내 존재
                                                  {
-                                                     UseSkill(currentSkill, targetUnit);
+                                                    ReadyToUseSkill(currentSkill, targetUnit);
+                                                    //UseSkill(currentSkill, targetUnit);
                                                  }
                                                  else // 스킬 사거리 < 대상과 거리 < 시야 사거리
                                                  {
@@ -492,7 +494,8 @@ public class EnemyUnit : Unit
                                                 {
                                                     if (IsTargetInAttackRange(targetUnit, currentSkill.Data.Range))
                                                     {
-                                                        UseSkill(currentSkill, targetUnit);
+                                                        ReadyToUseSkill(currentSkill, targetUnit);
+                                                        //UseSkill(currentSkill, targetUnit);
                                                     }
                                                     else
                                                     {
@@ -555,13 +558,15 @@ public class EnemyUnit : Unit
                             {
                                 case SkillBase.TargetType.NONE:
                                     {
-                                        UseSkill(currentSkill, null);
+                                        ReadyToUseSkill(currentSkill, null);
+                                        //UseSkill(currentSkill, null);
                                         break;
                                     }
                                 case SkillBase.TargetType.SELF:
                                     {
                                         targetUnit = this;
-                                        UseSkill(currentSkill, this);
+                                        ReadyToUseSkill(currentSkill, this);
+                                        //UseSkill(currentSkill, this);
                                         break;
                                     }
                                 case SkillBase.TargetType.ALLY:     // 탐색 -> 스킬 발동 or 이동
@@ -573,7 +578,8 @@ public class EnemyUnit : Unit
                                         {
                                             if (IsTargetInAttackRange(targetUnit, currentSkill.Data.Range))
                                             {
-                                                UseSkill(currentSkill, targetUnit);
+                                                ReadyToUseSkill(currentSkill, targetUnit);
+                                                //UseSkill(currentSkill, targetUnit);
                                             }
                                             else
                                             {
@@ -597,7 +603,8 @@ public class EnemyUnit : Unit
                                             {
                                                 if (IsTargetInAttackRange(targetUnit, currentSkill.Data.Range))
                                                 {
-                                                    UseSkill(currentSkill, targetUnit);
+                                                    ReadyToUseSkill(currentSkill, targetUnit);
+                                                    //UseSkill(currentSkill, targetUnit);
                                                 }
                                                 else
                                                 {
@@ -621,7 +628,8 @@ public class EnemyUnit : Unit
 
                                             if (IsTargetInAttackRange(targetUnit, currentSkill.Data.Range)) // 스킬 사거리내 존재
                                             {
-                                                UseSkill(currentSkill, targetUnit);
+                                                ReadyToUseSkill(currentSkill, targetUnit);
+                                                //UseSkill(currentSkill, targetUnit);
                                             }
                                             else // 스킬 사거리 < 대상과 거리 < 시야 사거리
                                             {
@@ -644,7 +652,8 @@ public class EnemyUnit : Unit
                                             {
                                                 if (IsTargetInAttackRange(targetUnit, currentSkill.Data.Range))
                                                 {
-                                                    UseSkill(currentSkill, targetUnit);
+                                                    ReadyToUseSkill(currentSkill, targetUnit);
+                                                    //UseSkill(currentSkill, targetUnit);
                                                 }
                                                 else
                                                 {
@@ -683,7 +692,7 @@ public class EnemyUnit : Unit
                             {
                                 SkillBase generalSkill = GetGeneralSkill();
                                 if (generalSkill != null)
-                                    UseSkill(fortress, data);
+                                    ReadyToUseFortressSkill();
                             }
 
                         }
@@ -707,38 +716,73 @@ public class EnemyUnit : Unit
         if (skill == GeneralSkill)
         {
             state = State.GENERALSKILL;
-            PlayAnimation("GeneralSkill", attackSpeedMult);
+            SetRandomStateAnimationClip("GeneralSkill");
+            modelAnimator.SetTrigger("GeneralSkill");
         }
         else if(skill == SpecialSkill)
         {
             state = State.SPECIALSKILL;
-            PlayAnimation("SpecialSkill", attackSpeedMult);
+            SetRandomStateAnimationClip("SpecialSkill");
+            modelAnimator.SetTrigger("SpecialSkill");
+            //PlayAnimation("SpecialSkill", attackSpeedMult);
         }
     }
 
-    private void UseSkill(Fortress fortress, UnitData data)  // 성 공격 상태
+    public override void ReadyToUseSkill(SkillBase skill, Unit target)
     {
-        intervalCheck = interval / attackSpeedMult;
-        skillEffectActivationTime = GeneralSkill.Data.ActivateTime / attackSpeedMult;
+        base.ReadyToUseSkill(skill, target);
 
-        modelAnimator.SetFloat("animationSpeed", attackSpeedMult);
+        if(state == State.RUN)
+        {
+            modelAnimator.SetBool("isRunning", false);
+        }
 
-        state = State.FORTRESSSKILL;
-        isSkillEffectAlreadyActivated = false;
-        PlayAnimation("GeneralSkill", attackSpeedMult);
+        if (skill == GeneralSkill)
+        {
+            state = State.GeneralSkillReady;
+            modelAnimator.SetTrigger("ReadyGeneralSkill");
+        }
+        else if (skill == SpecialSkill)
+        {
+            state = State.SpecialSkillReady;
+            modelAnimator.SetTrigger("ReadySpecialSkill");
+        }
+    }
 
+    private void ReadyToUseFortressSkill()
+    {
+        base.ReadyToUseSkill(GeneralSkill, null);
 
         transform.LookAt(fortress.transform.position);
 
-        SkillBase skill = GetGeneralSkill();
-
-        skill.ActivateStartTimeEvent(this);
-        //isSkillEffectAlreadyActivated = false;
-
-        if (navAgent.enabled)
+        if (state == State.RUN)
         {
-            navAgent.isStopped = true;
+            modelAnimator.SetBool("isRunning", false);
+            state = State.COMAT_IDLE;
         }
+
+        targetUnit = null;
+
+        Debug.Log(state);
+
+        //isAttackinFortress = true;
+
+        modelAnimator.SetTrigger("ReadyGeneralSkill");
+        state = State.FortressSkillReady;
+
+    }
+
+    private void UseFortressSkill()  // 성 공격 상태
+    {
+
+        state = State.FORTRESSSKILL;
+       
+
+        modelAnimator.SetTrigger("GeneralSkill");
+
+        //SkillBase skill = GetGeneralSkill();
+
+        //skill.ActivateStartTimeEvent(this);
     }
 
     private void ActivateFortressSkil()
@@ -772,7 +816,6 @@ public class EnemyUnit : Unit
 
     public override void RemoveProvoked()
     {
-        mode = Mode.MOVE;
         targetUnit = null;
     }
 
@@ -797,7 +840,7 @@ public class EnemyUnit : Unit
 
         if (!isDead)
         {
-            state = State.IDLE;
+            state = State.COMAT_IDLE;
             navAgent.isStopped = false;
             //if (mode == Mode.MOVE)
             //{
@@ -841,13 +884,10 @@ public class EnemyUnit : Unit
 
         SoundManager.Instance.PlaySFX(this.transform.position, enemyDeadSFX);
 
-        // 상태를 변경하고 에니메이션을 변경
-
         AddVFX(UnitDeathVFX.GetComponent<ParticleSystem>());
         AddVFX(CoinDropVFX.GetComponent<ParticleSystem>());
 
         enemySpawner.OnEnemyDead(data, this);
-
     }
 
 
@@ -927,9 +967,53 @@ public class EnemyUnit : Unit
         return result;
     }
 
+    public void SetExecution(ExecutionEffect executionEffect, bool executed, GameObject effect)
+    {
+        hasExecutionMark = executed;
+
+        if (!executed)   // 제거
+        {
+            effect.SetActive(false);
+            this.executionEffect = null;
+            hasExecutionMark = false;
+        }
+        else
+        {
+            int count = Physics.OverlapSphereNonAlloc(transform.position, 20f, collidersInRange, enemyLayer);
+            if (count > 0)
+            {
+                Debug.Log($"척살 명령 적용 수 : {count}");
+                for (int i = 0; i < count; i++)
+                {
+                    AllyUnit target = collidersInRange[i].GetComponent<AllyUnit>();
+                    if (target.IsDead || !target.gameObject.activeInHierarchy)
+                        continue;
+
+                    //target.SetTargetUnit(this);
+                    target.SetExecutionUnit(this);
+                }
+            }
+
+
+            this.executionEffect = executionEffect;
+            effect.transform.SetParent(effectParent);
+            effect.transform.position = heightPos.position + Vector3.up * 1.5f;
+            effect.SetActive(true);
+            executionEffect.ActivateExecution();
+            hasExecutionMark = true;
+        }
+    }
+
     public override void SetDeferredState()
     {
         base.SetDeferredState();
-        state = State.IDLE;
+        state = State.COMAT_IDLE;
+    }
+
+    public void UndeadState()
+    {
+        //modelAnimator.SetTrigger("UndeadSpawn");
+        modelAnimator.Play("UndeadSpawn", 0, 0f);
+        state = State.SPAWN;
     }
 }

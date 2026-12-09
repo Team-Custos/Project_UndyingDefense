@@ -61,6 +61,7 @@ public class AllyUnitSpawner : MonoBehaviour, IInputClick, IInputUnitSpawn
     [SerializeField] private AudioClip allySummon;
 
     public UltEvent<Unit, DurationEffect> onUnitAddEffect;
+    public UltEvent<Unit> onUnitDead;
 
     public AllyUnitData[] Units => units;
 
@@ -196,6 +197,8 @@ public class AllyUnitSpawner : MonoBehaviour, IInputClick, IInputUnitSpawn
 
         upgradeUnit.gameObject.SetActive(true);
         upgradeUnit.UnitGrid.SetTargetTile(tile);
+
+        upgradeUnit.SetIdleState(waveManager.IsWaveEnd);
 
         if (immortalityEnemy != null)
             upgradeUnit.SetImmortalityEnemy(immortalityEnemy);

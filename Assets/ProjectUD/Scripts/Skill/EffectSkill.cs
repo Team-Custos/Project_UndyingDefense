@@ -15,7 +15,7 @@ public class EffectSkill : SkillBase
     {
         if (targets == null)
             targets = new Collider[maxTargetCount];
-
+        
         int targetCount = Physics.OverlapSphereNonAlloc(unit.transform.position, radius, targets, targetLayerMask);
         //Debug.Log(targetCount);
         for (int i = 0; i < targetCount; i++)

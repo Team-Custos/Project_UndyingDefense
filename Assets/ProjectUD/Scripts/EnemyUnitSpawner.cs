@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UltEvents;
 using UnityEngine;
 
 public class EnemyUnitSpawner : MonoBehaviour
@@ -9,6 +10,7 @@ public class EnemyUnitSpawner : MonoBehaviour
     [SerializeField] private WaveManager waveManager;
     [SerializeField] private WaveDataLoader waveDataLoader;
     [SerializeField] private AllyUnitSpawner allyUnitSpawner;
+    private ObjectPoolWithList<UnitSpawnPoint> undeadSpawnPointPool;
 
     [Header("■ Components")]
     [SerializeField] private Fortress fortress;
@@ -32,8 +34,9 @@ public class EnemyUnitSpawner : MonoBehaviour
 
     [SerializeField] private Transform spawnDirection;
     [SerializeField] private AudioClip enmeySpawnSfx;
-    [SerializeField] private AudioClip portalSfx;  // 스폰 진행되는 동안 루핑
     [SerializeField] private ParticleSystem enemySpawnVfx;
+    [SerializeField] private GameObject undeadSpawnPrefab;
+
 
     private int spawnCount; // 총 스폰 횟수
     private int activateEnemyCount = 0;
@@ -47,8 +50,18 @@ public class EnemyUnitSpawner : MonoBehaviour
     private Dictionary<EnemyUnitData, ObjectPoolWithList<EnemyUnit>> poolDic =
         new Dictionary<EnemyUnitData, ObjectPoolWithList<EnemyUnit>>();
 
+    public ObjectPoolWithList<UnitSpawnPoint> UndeadSpawnPointPool => undeadSpawnPointPool;
+
+    public AllyUnitSpawner AllySpawner => allyUnitSpawner;
     public bool IsSpawnEnd => isSpawnEnd;
     public int ActivateEnemyCount => activateEnemyCount;
+
+    public UltEvent<Unit> onUnitDead;
+
+    private void Start()
+    {
+        undeadSpawnPointPool = new ObjectPoolWithList<UnitSpawnPoint>(CreateUndeadSpawnPoint);
+    }
 
 
     private void Update()
@@ -85,6 +98,9 @@ public class EnemyUnitSpawner : MonoBehaviour
                     
 
                 SpawnEnemy(enemyData, pos);
+                enemySpawnVfx.transform.position = pos;
+                enemySpawnVfx.gameObject.SetActive(true);
+                //enemySpawnVfx.Play();
 
                 spawnDataEnemyCount++;
                 spawnCount++;
@@ -133,6 +149,15 @@ public class EnemyUnitSpawner : MonoBehaviour
         }
     }
 
+    //private UnitSpawnPoint CreateSpawnPoint()
+    //{
+    //    GameObject obj = Instantiate(spawnPointPrefab);
+    //    obj.SetActive(false);
+    //    UnitSpawnPoint spawnPoint = obj.GetComponent<UnitSpawnPoint>();
+    //    spawnPoint.Initialize(spawnPointPool);
+
+    //    return spawnPoint;
+    //}
 
     private EnemyUnit CreateEnemyUnit(EnemyUnitData data)
     {
@@ -174,20 +199,38 @@ public class EnemyUnitSpawner : MonoBehaviour
         enemyUnit.gameObject.SetActive(true);
         SoundManager.Instance.PlaySFX(enmeySpawnSfx, enemyUnit.transform.position);
 
-
-        enemySpawnVfx.transform.position = pos;
-        enemySpawnVfx.gameObject.SetActive(true);
-
         if(data == immortalityEnemy)
         {
             Debug.Log("영생 유닛 소환");
             allyUnitSpawner.SetImmortalityUnit(enemyUnit);
         }
 
+        activateEnemyCount++;
+    }
 
-        enemySpawnVfx.Play();
+    public EnemyUnit SpawnEnemy(EnemyUnitData data)
+    {
+        if (!poolDic.ContainsKey(data))
+            poolDic.Add(data, new ObjectPoolWithList<EnemyUnit>(() => CreateEnemyUnit(data)));
+
+        EnemyUnit enemyUnit = poolDic[data].Pool.Get();
+        poolDic[data].List.Add(enemyUnit);
+
+        Unit unit = enemyUnit.GetComponent<Unit>();
+        enemyUnit.transform.forward = spawnDirection.forward;
+        enemyUnit.Initialize(fortress.GetPosition(spawnCount));
+        enemyUnit.gameObject.SetActive(true);
+        SoundManager.Instance.PlaySFX(enmeySpawnSfx, enemyUnit.transform.position);
+
+        if (data == immortalityEnemy)
+        {
+            Debug.Log("영생 유닛 소환");
+            allyUnitSpawner.SetImmortalityUnit(enemyUnit);
+        }
 
         activateEnemyCount++;
+
+        return enemyUnit;
     }
 
     public void OnEnemyDead(EnemyUnitData enmeyUnitData, EnemyUnit enemyUnit)
@@ -247,17 +290,22 @@ public class EnemyUnitSpawner : MonoBehaviour
         }
     }
 
+
+
     // 적 처치시 얻는 골드 변화량 적용 함수
-    public void AddGoldBonusPercent(float percent)
+    //public void AddGoldBonusPercent(float percent)
+    //{
+    //    bonusGoldPercent += percent * 0.01f;
+    //}
+
+    private UnitSpawnPoint CreateUndeadSpawnPoint()
     {
-        bonusGoldPercent += percent * 0.01f;
+        GameObject obj = Instantiate(undeadSpawnPrefab);
+        obj.SetActive(false);
+        UnitSpawnPoint spawnPoint = obj.GetComponent<UnitSpawnPoint>();
+        spawnPoint.Initialize(undeadSpawnPointPool);
+
+        return spawnPoint;
     }
 
-    public List<EnemyUnit> GetActivateEnemy(EnemyUnitData enemyData)
-    {
-        if (poolDic.TryGetValue(enemyData, out var pool))
-            return pool.List;
-
-        return null;
-    }
 }
