@@ -14,8 +14,9 @@ public class SoundManager : Singleton<SoundManager>
     [SerializeField] private AudioSource sfxLoopAudio;
 
     [SerializeField] private AudioClip uiClickClip;
-    [SerializeField] private AudioClip cancleClip;
+    [SerializeField] private AudioClip pauseClip;
     [SerializeField] private AudioClip unableClickClip;
+    [SerializeField] private AudioClip uiChatSelectClip;
 
     [SerializeField] AudioClip[] unitSfxClip;
     [SerializeField] AudioClip[] uiSfxClip;
@@ -200,6 +201,10 @@ public class SoundManager : Singleton<SoundManager>
     //        sfxLoopAudio.Stop(); 
     //}
 
+    public void PlaySpawnUnitClickSFX()
+    {
+        uiAudio.PlayOneShot(uiChatSelectClip);
+    }
     public void PlayUIClickSFX()
     {
         //bgmOneShotAudio.PlayOneShot(uiClickClip);
@@ -212,10 +217,10 @@ public class SoundManager : Singleton<SoundManager>
         uiAudio.PlayOneShot(unableClickClip);
     }
 
-    public void PlayCancelUISFX()
+    public void PlayPauseUISFX()
     {
         //bgmOneShotAudio.PlayOneShot(cancleClip);
-        uiAudio.PlayOneShot(cancleClip);
+        uiAudio.PlayOneShot(pauseClip);
     }
 
 

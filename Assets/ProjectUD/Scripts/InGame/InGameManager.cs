@@ -318,7 +318,8 @@ public class InGameManager : MonoBehaviour, IInputClick, IInputESC, IInputSpeedU
                         UpdateOperateState(OperateState.DEFAULT);
 
 
-                    SoundManager.Instance.PlayUIClickSFX();
+                    //SoundManager.Instance.PlayUIClickSFX();
+                    SoundManager.Instance.PlaySpawnUnitClickSFX();
 
 
                     if (selectedUnitManager.SelectedUnit != null)   // 기존에 선택한 유닛이 잇음

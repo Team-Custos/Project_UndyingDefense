@@ -88,7 +88,8 @@ public class SelectedUnitManager : MonoBehaviour, IInputClick, IInputUnitDelete
 
 
 
-                    SoundManager.Instance.PlayUIClickSFX();
+                    //SoundManager.Instance.PlayUIClickSFX();
+                    SoundManager.Instance.PlaySpawnUnitClickSFX();
 
 
                     if (selectedUnit != null)   // 선택한 유닛이 잇음
@@ -333,7 +334,7 @@ public class SelectedUnitManager : MonoBehaviour, IInputClick, IInputUnitDelete
         if(!selectedAllyUnit.IsSelected)
             return;
 
-        SoundManager.Instance.PlayUIClickSFX();
+        //SoundManager.Instance.PlayUIClickSFX();
 
         if(selectedAllyUnit.ModeType == AllyUnit.Mode.SEIGE)
         {

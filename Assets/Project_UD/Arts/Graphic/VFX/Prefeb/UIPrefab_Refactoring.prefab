@@ -237,7 +237,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1658614474913339401}
   m_Layer: 5
-  m_Name: "\uC548\uC500_Buttons"
+  m_Name: Buttons
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2063,6 +2063,7 @@ GameObject:
   - component: {fileID: 1023107892116627882}
   - component: {fileID: 5869138181304104274}
   - component: {fileID: 7638975001484682321}
+  - component: {fileID: 371868478536203273}
   m_Layer: 5
   m_Name: SecondCommandSkill
   m_TagString: InteractiveUi
@@ -2209,6 +2210,19 @@ MonoBehaviour:
   skillIcon: {fileID: 2026187606037804991}
   alarmIcon: {fileID: 0}
   skillButton: {fileID: 5869138181304104274}
+--- !u!114 &371868478536203273
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1952685539398744776}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a178bb8fa3d9314c8c547316f210053, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickClip: {fileID: 8300000, guid: 7e089579368f5b6468b33742160d91c6, type: 3}
 --- !u!1 &2027176509926627916
 GameObject:
   m_ObjectHideFlags: 0
@@ -3462,6 +3476,7 @@ GameObject:
   - component: {fileID: 7609477948245783746}
   - component: {fileID: 5545143995810144563}
   - component: {fileID: 673844277527622017}
+  - component: {fileID: 6447905585702348934}
   m_Layer: 5
   m_Name: ThirdCommandSkill
   m_TagString: InteractiveUi
@@ -3608,6 +3623,19 @@ MonoBehaviour:
   skillIcon: {fileID: 5307606685879561370}
   alarmIcon: {fileID: 0}
   skillButton: {fileID: 5545143995810144563}
+--- !u!114 &6447905585702348934
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2964826753438621516}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a178bb8fa3d9314c8c547316f210053, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickClip: {fileID: 8300000, guid: 1195c87dd3eadd24e99f775c80eaacf5, type: 3}
 --- !u!1 &2998224220654358857
 GameObject:
   m_ObjectHideFlags: 0
@@ -6774,6 +6802,7 @@ GameObject:
   - component: {fileID: 4875900995044140684}
   - component: {fileID: 5870369449129335132}
   - component: {fileID: 5036255151241224534}
+  - component: {fileID: 5512599246142965485}
   m_Layer: 5
   m_Name: FirstCommandSkill
   m_TagString: InteractiveUi
@@ -6920,6 +6949,19 @@ MonoBehaviour:
   skillIcon: {fileID: 250849105259085932}
   alarmIcon: {fileID: 0}
   skillButton: {fileID: 5870369449129335132}
+--- !u!114 &5512599246142965485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5014348505125265659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a178bb8fa3d9314c8c547316f210053, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickClip: {fileID: 8300000, guid: 6e83a935acbf88247a2da662b45ea8b5, type: 3}
 --- !u!1 &5045619527024898574
 GameObject:
   m_ObjectHideFlags: 0
@@ -14005,6 +14047,11 @@ MonoBehaviour:
   hpTextUI: {fileID: 477382480969814357}
   hitUI: {fileID: 274669282227927956}
   animator: {fileID: 1529622937697789720}
+  hitSFX:
+  - {fileID: 8300000, guid: d7b0450dd45941c488fda0b8fc9f3983, type: 3}
+  - {fileID: 8300000, guid: 6fc72021e0afc2a4585a570fe6477353, type: 3}
+  - {fileID: 8300000, guid: 831658e4d48bec54b8e8e6e2bad16804, type: 3}
+  - {fileID: 8300000, guid: 653ee85447fa44849b897deecae87be0, type: 3}
   speedBtn: {fileID: 4192875781553910348}
   speedBtnAnim: {fileID: 945599948553651775}
   noticeUI: {fileID: 2596611874700634309}
