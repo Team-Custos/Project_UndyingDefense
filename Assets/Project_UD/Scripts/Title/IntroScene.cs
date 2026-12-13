@@ -153,7 +153,7 @@ public class IntroScene : MonoBehaviour
     public void PlayDeclarationDropAnimation()
     {
         declarationTransform.DOAnchorPosY(0, duration).SetEase(Ease.InOutSine);
-        SoundManager.Instance.PlaySFX(bgSfx);
+        SoundManager.Instance.PlayBgmSFX(bgSfx);
     }
 
     //private void ScheduleVideoAudioFadeOut()

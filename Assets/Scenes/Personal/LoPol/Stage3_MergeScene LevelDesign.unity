@@ -4813,8 +4813,9 @@ MonoBehaviour:
   uiAudio: {fileID: 736658457}
   sfxLoopAudio: {fileID: 147697477}
   uiClickClip: {fileID: 8300000, guid: 2e653b219a944d540bdc60ffa74767d8, type: 3}
-  cancleClip: {fileID: 8300000, guid: bdfc36f0d46da434daf050f89953961f, type: 3}
+  pauseClip: {fileID: 0}
   unableClickClip: {fileID: 0}
+  uiChatSelectClip: {fileID: 0}
   unitSfxClip: []
   uiSfxClip: []
   audioSourcePrefab: {fileID: 6984110101576558204, guid: e75dcaa9cba8ca348b19c8a2055dbe67,
@@ -50752,6 +50753,7 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
+  upgradeSfx: {fileID: 8300000, guid: 293f6e681f147024b907eb56848243e3, type: 3}
   selectedUnitManager: {fileID: 485910518}
   allySummon: {fileID: 8300000, guid: dec70ab48168cd34ea1c2504eea91dbf, type: 3}
   onUnitAddEffect:
@@ -64640,6 +64642,7 @@ MonoBehaviour:
   hpTextUI: {fileID: 8333936936176508184}
   hitUI: {fileID: 100717148}
   animator: {fileID: 100717147}
+  hitSFX: []
   speedBtn: {fileID: 2105812129}
   speedBtnAnim: {fileID: 2105812128}
   noticeUI: {fileID: 2596611874688463175}

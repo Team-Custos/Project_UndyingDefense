@@ -61,7 +61,7 @@ public class TitleUIManager : MonoBehaviour
                         anim.Play("Pressed", 0, 0f);
                     }
 
-                    SoundManager.Instance.PlaySFX(startSfx);
+                    SoundManager.Instance.PlayBgmSFX(startSfx);
                     DOTween.Sequence()
                     .AppendInterval(startSfx.length)
                     .OnComplete(() =>
@@ -85,7 +85,7 @@ public class TitleUIManager : MonoBehaviour
                         anim.Play("Pressed", 0, 0f);
                     }
 
-                    SoundManager.Instance.PlaySFX(startSfx);
+                    SoundManager.Instance.PlayBgmSFX(startSfx);
                     DOTween.Sequence()
                     .AppendInterval(startSfx.length)
                     .OnComplete(() =>

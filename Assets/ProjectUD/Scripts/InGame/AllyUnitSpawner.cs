@@ -48,6 +48,9 @@ public class AllyUnitSpawner : MonoBehaviour, IInputClick, IInputUnitSpawn
     [Header("■ Ground Layer")]
     [SerializeField] private LayerMask groundLayer;
 
+    [Header("■ Upgrade SFX")]
+    [SerializeField] private AudioClip upgradeSfx;
+
     private int selectedIndex; // 현재 선택된 소환 가능한 유닛의 인덱스(-1 : 선택되지 않음)
     private bool spawn;
     private List<ObjectPoolWithList<AllyUnit>> unitPools;
@@ -199,6 +202,9 @@ public class AllyUnitSpawner : MonoBehaviour, IInputClick, IInputUnitSpawn
         upgradeUnit.UnitGrid.SetTargetTile(tile);
 
         upgradeUnit.SetIdleState(waveManager.IsWaveEnd);
+
+        // 261213_ayo 승급을 마쳐서 모델이 바뀌는 시점에 sfx_upgradeSfx를 재생하도록 수정
+        SoundManager.Instance.PlayUISFX(upgradeSfx);
 
         if (immortalityEnemy != null)
             upgradeUnit.SetImmortalityEnemy(immortalityEnemy);

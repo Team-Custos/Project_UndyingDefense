@@ -400,7 +400,8 @@ public class LobbyManager : MonoBehaviour, IInputOnSpace
             anim.Play("Pressed", 0, 0f);
         }
 
-        SoundManager.Instance.PlaySFX(battleStartSfx);
+        //SoundManager.Instance.PlayBgmSFX(battleStartSfx);
+        SoundManager.Instance.PlayUISFX(battleStartSfx);    // 261213_ UI 조작음으로 분류_ayo
         DOTween.Sequence()
             .AppendInterval(battleStartSfx.length)
             .OnComplete(() =>

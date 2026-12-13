@@ -41,6 +41,7 @@ public class IngameScreenUI : MonoBehaviour//, IInputESC
     [Header("■ Notice")]
     [SerializeField] private NoticeUI noticeUI;
     [SerializeField] private NoticeUI noticeTimerUI;
+    [SerializeField] private AudioClip wavePrepareSFX;
 
     [SerializeField] private GameObject errorPanel;
     [SerializeField] private TextMeshProUGUI errorText;

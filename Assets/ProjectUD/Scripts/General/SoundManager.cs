@@ -136,7 +136,7 @@ public class SoundManager : Singleton<SoundManager>
         //sfxAudio.PlayOneShot(clip);
     }
 
-    public void PlaySFX(AudioClip clip) // 배경용
+    public void PlayBgmSFX(AudioClip clip) // 배경용
     {
         if(clip != null && bgmOneShotAudio != null)
             bgmOneShotAudio.PlayOneShot(clip);

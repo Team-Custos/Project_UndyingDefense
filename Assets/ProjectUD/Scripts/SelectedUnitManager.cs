@@ -28,7 +28,7 @@ public class SelectedUnitManager : MonoBehaviour, IInputClick, IInputUnitDelete
     [SerializeField] private Button upgradeBtn;
 
 
-    [SerializeField] private AudioClip upgradeSfx;
+    //[SerializeField] private AudioClip upgradeSfx;    // AllyUnit Upgrade 완료 시점에 재생하도록 변경 261213_ayo
     [SerializeField] private AudioClip siegeSfx;
     [SerializeField] private AudioClip freeSfx;
 
@@ -323,7 +323,8 @@ public class SelectedUnitManager : MonoBehaviour, IInputClick, IInputUnitDelete
         inGameManager.SetGold(nextUnitData.Cost, false);
         //ingameScreenUI.SetspawnBtnPriceTextColor();
 
-        SoundManager.Instance.PlayUISFX(upgradeSfx);
+        // 261213_ayo 승급을 마쳐서 모델이 바뀌는 시점에 sfx_upgradeSfx를 재생하도록 수정
+        //SoundManager.Instance.PlayUISFX(upgradeSfx);
 
         //UpdateUpgradeState(false);
         unitSelectUI.HideAllyMenu();

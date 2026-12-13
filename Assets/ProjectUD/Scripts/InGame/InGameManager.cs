@@ -83,7 +83,8 @@ public class InGameManager : MonoBehaviour, IInputClick, IInputESC, IInputSpeedU
         ingameScreenUI.OnGoldChanged(inGameGold);           // 시작할 때 소환 버튼 색도 같이 세팅
         selectedUnitManager.OnGoldChanged(inGameGold);      // 시작 골드도 전달
 
-        SoundManager.Instance.PlaySFX(inGameIntro);
+        //SoundManager.Instance.PlayBgmSFX(inGameIntro);
+        SoundManager.Instance.PlayUISFX(inGameIntro);       // 261213 _ 전투맵 소개음 -> 조작음으로 분류 _ ayo
 
         inputEventManager.OnClickTarget = this;
         inputEventManager.OnESCTarget = this;
@@ -117,7 +118,7 @@ public class InGameManager : MonoBehaviour, IInputClick, IInputESC, IInputSpeedU
         if (plus)
         {
             inGameGold += gold;
-            SoundManager.Instance.PlaySFX(CoinDropSFX);
+            SoundManager.Instance.PlayBgmSFX(CoinDropSFX);
         }
         else
         {
@@ -201,7 +202,7 @@ public class InGameManager : MonoBehaviour, IInputClick, IInputESC, IInputSpeedU
         // 남원성 해금 test_260512
         //gameWin.Invoke();
         //---
-        SoundManager.Instance.PlaySFX(loseSfx);
+        SoundManager.Instance.PlayBgmSFX(loseSfx);
         Invoke(nameof(PlayLoseBGM), loseSfx.length);
 
         enemyUnitSpawner.StopActivateEnemy();
@@ -239,7 +240,7 @@ public class InGameManager : MonoBehaviour, IInputClick, IInputESC, IInputSpeedU
 
         stagePrefsData.SetRecordTime(timeRecord, id);
         //---
-        SoundManager.Instance.PlaySFX(winSfx);
+        SoundManager.Instance.PlayBgmSFX(winSfx);
         Invoke(nameof(PlayWinBGM), loseSfx.length);
 
         allyUnitSpawner.StopActivateAlly();
