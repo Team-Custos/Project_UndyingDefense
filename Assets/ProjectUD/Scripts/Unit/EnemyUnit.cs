@@ -8,7 +8,7 @@ public class EnemyUnit : Unit
     private enum State
     {
         COMAT_IDLE,
-        SPAWN,
+        Undead_SPAWN,
         RUN,
         GENERALSKILL,
         SPECIALSKILL,
@@ -151,7 +151,7 @@ public class EnemyUnit : Unit
 
         switch (state)
         {
-            case State.SPAWN:
+            case State.Undead_SPAWN:
                 {
                     if (stateDuration <= 0f)
                         return;
@@ -1010,10 +1010,32 @@ public class EnemyUnit : Unit
         state = State.COMAT_IDLE;
     }
 
-    public void UndeadState()
+    private void SetUndeadState()
     {
-        //modelAnimator.SetTrigger("UndeadSpawn");
-        modelAnimator.Play("UndeadSpawn", 0, 0f);
-        state = State.SPAWN;
+        modelAnimator.SetTrigger("UndeadSpawn");
+        //modelAnimator.Play("UndeadSpawn", 0, 0f);
+        state = State.Undead_SPAWN;
+    }
+
+    public override void SetSpawnState(string state)
+    {
+        switch (state)
+        {
+            // 일반 소환
+            case "COMAT_IDLE":
+                this.state = State.COMAT_IDLE;
+
+                modelAnimator.SetBool("isRunning", false);
+                break;
+
+            // 언데드 소환
+            case "Undead_SPAWN":
+                SetUndeadState();
+                break;
+
+            default:
+                Debug.LogWarning($"잘못된 적군 소환 상태 : {state}");
+                break;
+        }
     }
 }

@@ -1147,4 +1147,9 @@ public class AllyUnit : Unit
 
         base.CancelSkill();
     }
+
+    public override void SetSpawnState(string state)
+    {
+        SetIdleState(waveManager.IsWaveEnd);
+    }
 }

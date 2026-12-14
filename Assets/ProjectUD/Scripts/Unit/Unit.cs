@@ -5,6 +5,7 @@ using UnityEngine.AI;
 using UltEvents;
 using ActiveType = SpecialAbility.ActiveType;
 using AttackType = AttackData.AttackType;
+using UnityEngine.XR;
 
 public abstract class Unit : MonoBehaviour
 {
@@ -252,7 +253,6 @@ public abstract class Unit : MonoBehaviour
 
     protected virtual void Update()
     {
-        ///ActivateSpecialAbility(ActiveType.ALWAYS, null);
     }
 
     public virtual void Start()
@@ -1883,7 +1883,7 @@ public abstract class Unit : MonoBehaviour
     {
         if (aoc == null)
         {
-            Debug.Log($"{Data.Id} : aoc 없음");
+            Debug.Log($"{Data.Id} aoc 없음");
             return;
         }
 
@@ -1981,5 +1981,10 @@ public abstract class Unit : MonoBehaviour
     {
         currentSkill = null;
         InitializeStateDuration();
+    }
+
+    public virtual void SetSpawnState(string state)
+    {
+
     }
 }

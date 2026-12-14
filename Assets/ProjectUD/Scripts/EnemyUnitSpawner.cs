@@ -302,7 +302,7 @@ public class EnemyUnitSpawner : MonoBehaviour
     {
         GameObject obj = Instantiate(undeadSpawnPrefab);
         obj.SetActive(false);
-        UnitSpawnPoint spawnPoint = obj.GetComponent<UnitSpawnPoint>();
+        UnitSpawnPoint spawnPoint = obj.GetComponent<UnitSpawnPoint> ();
         spawnPoint.Initialize(undeadSpawnPointPool);
 
         return spawnPoint;

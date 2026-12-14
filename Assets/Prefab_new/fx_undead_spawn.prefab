@@ -24447,7 +24447,6 @@ GameObject:
   - component: {fileID: 5716787312173623569}
   - component: {fileID: 7885392924906467003}
   - component: {fileID: 6060173981959910035}
-  - component: {fileID: 3869400209181526949}
   m_Layer: 0
   m_Name: fx_undead_spawn
   m_TagString: Untagged
@@ -29276,20 +29275,6 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
---- !u!114 &3869400209181526949
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5937783299876984317}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d90ea8ca2025f4e4f812587ee5bee413, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ps: {fileID: 7885392924906467003}
-  allySpawn: {fileID: 0}
 --- !u!1 &6376225481087764858
 GameObject:
   m_ObjectHideFlags: 0
