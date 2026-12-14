@@ -32,7 +32,7 @@ public class IngameScreenUI : MonoBehaviour//, IInputESC
     [SerializeField] private TextMeshProUGUI hpTextUI;
     [SerializeField] private Image hitUI;       // 성 피격시 나타나는 이미지
     [SerializeField] private Animator animator;
-    [SerializeField] private AudioClip[] hitSFX;
+    [SerializeField] private AudioClip hitSFX;
 
     [Header("■ 배속 기능")]
     [SerializeField] private Button speedBtn;
@@ -118,7 +118,7 @@ public class IngameScreenUI : MonoBehaviour//, IInputESC
     public void ShowFortressHitUI()
     {
         animator.SetTrigger("Hit");
-        SoundManager.Instance.PlayUISFX(hitSFX[Random.Range(0, hitSFX.Length)]);
+        SoundManager.Instance.PlayUISFX(hitSFX);
     }
 
     public void ShowNotice(string text) //

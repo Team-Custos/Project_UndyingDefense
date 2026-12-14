@@ -61,7 +61,8 @@ public class TitleUIManager : MonoBehaviour
                         anim.Play("Pressed", 0, 0f);
                     }
 
-                    SoundManager.Instance.PlayBgmSFX(startSfx);
+                    //SoundManager.Instance.PlayBgmSFX(startSfx);     // 261214_조작음으로 분류 변경_ayo
+                    SoundManager.Instance.PlayUISFX(startSfx);
                     DOTween.Sequence()
                     .AppendInterval(startSfx.length)
                     .OnComplete(() =>
