@@ -7,17 +7,21 @@ public class EffectSkill : SkillBase
     public override SkillData Data => data; // 스킬 데이터
     [SerializeField] private LayerMask targetLayerMask; // 스킬이 적용될 대상 레이어 마스크
 
-    // 범위를 가진 스킬
-    protected Collider[] targets;
-    protected const int maxTargetCount = 50;
-
     public void AreaEffectSkill(Unit unit, float radius) //원형
     {
         if (targets == null)
             targets = new Collider[maxTargetCount];
-        
-        int targetCount = Physics.OverlapSphereNonAlloc(unit.transform.position, radius, targets, targetLayerMask);
-        //Debug.Log(targetCount);
+
+        int targetCount;
+
+        while (true)
+        {
+            targetCount = Physics.OverlapSphereNonAlloc(unit.transform.position, radius, targets, targetLayerMask);
+
+            if (!TryExpandTargetBuffer(targetCount))
+                break;
+        }
+
         for (int i = 0; i < targetCount; i++)
         {
             if (targets[i].TryGetComponent(out Unit target))
@@ -38,8 +42,16 @@ public class EffectSkill : SkillBase
         if (targets == null)
             targets = new Collider[maxTargetCount];
 
-        int targetCount = Physics.OverlapSphereNonAlloc(unit.transform.position, radius, targets, targetLayerMask);
-        //Debug.Log(targetCount);
+        int targetCount;
+
+        while (true)
+        {
+            targetCount = Physics.OverlapSphereNonAlloc( unit.transform.position, radius, targets, targetLayerMask);
+
+            if (!TryExpandTargetBuffer(targetCount))
+                break;
+        }
+
         for (int i = 0; i < targetCount; i++)
         {
             if (targets[i].TryGetComponent(out Unit target))

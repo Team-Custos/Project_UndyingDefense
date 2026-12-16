@@ -79,29 +79,7 @@ public class EnemyUnit : Unit
     //    }
     //}
 
-    protected static GameObject CoinDropVFX
-    {
-        get
-        {
-            if (coinDropVFX == null)
-            {
-                coinDropVFX = Resources.Load<GameObject>("Prefabs/VFX/UnitDeath/vfx_coinReward");
-            }
-            return coinDropVFX;
-        }
-    }
 
-    protected static GameObject WarCryVFX
-    {
-        get
-        {
-            if (warCryVFX == null)
-            {
-                warCryVFX = Resources.Load<GameObject>("Prefabs/VFX/WarCry/vfx_warCry");
-            }
-            return warCryVFX;
-        }
-    }
 
 
     public void Initialize(EnemyUnitData data, ObjectPoolWithList<EnemyUnit> pool, Fortress fortress, EnemyUnitSpawner enemySpawner)
@@ -114,7 +92,7 @@ public class EnemyUnit : Unit
 
     public void Initialize(Vector3 fortressPos)
     {
-        Initialize();
+        //Initialize();
         this.fortressPos = fortressPos;
     }
 
@@ -885,7 +863,7 @@ public class EnemyUnit : Unit
         SoundManager.Instance.PlaySFX(this.transform.position, enemyDeadSFX);
 
         AddVFX(UnitDeathVFX.GetComponent<ParticleSystem>());
-        AddVFX(CoinDropVFX.GetComponent<ParticleSystem>());
+        //AddVFX(CoinDropVFX.GetComponent<ParticleSystem>());
 
         enemySpawner.OnEnemyDead(data, this);
     }
@@ -1017,14 +995,13 @@ public class EnemyUnit : Unit
         state = State.Undead_SPAWN;
     }
 
-    public override void SetSpawnState(string state)
+    public override void SetSpawnState(string stateName)
     {
-        switch (state)
+        switch (stateName)
         {
             // 일반 소환
             case "COMAT_IDLE":
-                this.state = State.COMAT_IDLE;
-
+                state = State.COMAT_IDLE;
                 modelAnimator.SetBool("isRunning", false);
                 break;
 
@@ -1034,7 +1011,7 @@ public class EnemyUnit : Unit
                 break;
 
             default:
-                Debug.LogWarning($"잘못된 적군 소환 상태 : {state}");
+                Debug.LogWarning($"소환 상태 오류 : {stateName}");
                 break;
         }
     }

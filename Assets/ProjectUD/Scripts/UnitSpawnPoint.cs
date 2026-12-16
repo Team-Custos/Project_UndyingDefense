@@ -17,8 +17,6 @@ public class UnitSpawnPoint : MonoBehaviour
     [SerializeField] private string spawnUnitState;
     private ObjectPoolWithList<UnitSpawnPoint> pool;
 
-    // 아군 유닛 -> Idle or Combat_Idle
-    // 적 유닛 -> Idle or Undead_Spawn
 
     // 소환 시 공통 변수 초기화
     public void Initialize(Unit unit)
@@ -51,25 +49,23 @@ public class UnitSpawnPoint : MonoBehaviour
         }
 
         if (ps.isStopped)
+        {
             gameObject.SetActive(false);
+        }
+
     }
 
 
-    // 부모 클래스에서는 함수 형태만 정의
-    // 자식 클래스에서 개별 구현
     private void SpawnUnit()
     {
         unit.transform.position = transform.position;
         unit.Initialize();
         unit.gameObject.SetActive(true);
-        SetUnitState();
+        unit.SetSpawnState(spawnUnitState);
+
         SoundManager.Instance.PlaySFX(spawnSFX, unit.transform.position);
     }
 
-    private void SetUnitState()
-    {
-        unit.SetSpawnState(spawnUnitState);
-    }
 
     private void OnDisable()
     {

@@ -1954,10 +1954,10 @@ public abstract class Unit : MonoBehaviour
         SoundManager.Instance.PlaySFX(recoverySFX, this.transform.position);
     }
 
-    public void PlayHealStateSFX()
-    {
-        SoundManager.Instance.PlaySFX(healStateSFX, this.transform.position);
-    }
+    //public void PlayHealStateSFX()
+    //{
+    //    SoundManager.Instance.PlaySFX(healStateSFX, this.transform.position);
+    //}
 
     private void ActivateAddEffectEvent(DurationEffect effect)
     {
@@ -1975,16 +1975,13 @@ public abstract class Unit : MonoBehaviour
         stateDurationCheck = 0f;
     }
 
-    // 스킬 발동 취소가 되어야하는 경우 ex) 스킬 준비 상태재생 중 웨이브 종료로 Idle 상태가 되어야 할때 
-    // 스킬 애니메이션 재생
+    // 스킬 준비 상태에서 스킬 발동 취소 매서드 ex) 스킬 준비 상태 -> 모드 전환으로 Idle 상태가 되어야 하는 경우
+    // 스킬 애니메이션만 재생 (스킬 효과 발동 X)
     public virtual void CancelSkill()
     {
         currentSkill = null;
         InitializeStateDuration();
     }
 
-    public virtual void SetSpawnState(string state)
-    {
-
-    }
+    public abstract void SetSpawnState(string stateName);
 }

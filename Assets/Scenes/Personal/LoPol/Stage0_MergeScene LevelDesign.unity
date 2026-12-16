@@ -12759,7 +12759,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.1
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: 5271b56b9e159e94c82919d5313f6c65, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: 7b8986b3bf7f5494f9e0c37f199ff9c6, type: 2}
   m_BuildHeightMesh: 0
 --- !u!4 &477961242 stripped
 Transform:
@@ -17508,7 +17508,6 @@ MonoBehaviour:
   hitVFXPool: {fileID: 1091578119}
   skillVFXPool: {fileID: 1091578119}
   effectImagePool: {fileID: 660756788}
-  immortalityEnemy: {fileID: 11400000, guid: ef738e82a443a9846bf2f26dcd4de180, type: 2}
   spawnInterval: 1.5
   aSpawnPoints:
   - {fileID: 227319632}
@@ -17520,9 +17519,9 @@ MonoBehaviour:
   - {fileID: 1968488142}
   spawnDirection: {fileID: 1047462387}
   enmeySpawnSfx: {fileID: 8300000, guid: 76da3def170f3f940ad90c722efdcbbd, type: 3}
-  enemySpawnVfx: {fileID: 2004833654}
   undeadSpawnPrefab: {fileID: 5937783299876984317, guid: 47f30a44a88347749a85e624ff41b315,
     type: 3}
+  enemySpawnPrefab: {fileID: 0}
   onUnitDead:
     _PersistentCalls: []
 --- !u!4 &679628029
@@ -50938,12 +50937,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3625306572621157489, guid: cf16c39e35b497840b9a727ece7e63d3,
     type: 3}
   m_PrefabInstance: {fileID: 1399627974}
-  m_PrefabAsset: {fileID: 0}
---- !u!198 &2004833654 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 1071081993666294256, guid: bdd4bb302abacc8459b7dcbc8e2412dd,
-    type: 3}
-  m_PrefabInstance: {fileID: 894578148}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &2004833655 stripped
 Transform:

@@ -27313,7 +27313,6 @@ MonoBehaviour:
   hitVFXPool: {fileID: 1997073973}
   skillVFXPool: {fileID: 1997073973}
   effectImagePool: {fileID: 1181318908}
-  immortalityEnemy: {fileID: 11400000, guid: ef738e82a443a9846bf2f26dcd4de180, type: 2}
   spawnInterval: 1.5
   aSpawnPoints:
   - {fileID: 835990108}
@@ -27324,8 +27323,9 @@ MonoBehaviour:
   bSpawnPoints: []
   spawnDirection: {fileID: 377337466}
   enmeySpawnSfx: {fileID: 8300000, guid: 76da3def170f3f940ad90c722efdcbbd, type: 3}
-  enemySpawnVfx: {fileID: 1233044628}
-  undeadSpawnPrefab: {fileID: 5937783299876984317, guid: 47f30a44a88347749a85e624ff41b315,
+  undeadSpawnPrefab: {fileID: 6500261759189316310, guid: a5b49e3048c9aa04eba30c3ad71a132a,
+    type: 3}
+  enemySpawnPrefab: {fileID: 6500261759189316310, guid: ed189c9b52168bc4d86f75b545b9d61f,
     type: 3}
   onUnitDead:
     _PersistentCalls: []
@@ -33561,12 +33561,6 @@ Transform:
 --- !u!4 &1233044626 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1071081993666294262, guid: bdd4bb302abacc8459b7dcbc8e2412dd,
-    type: 3}
-  m_PrefabInstance: {fileID: 291348488}
-  m_PrefabAsset: {fileID: 0}
---- !u!198 &1233044628 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 1071081993666294256, guid: bdd4bb302abacc8459b7dcbc8e2412dd,
     type: 3}
   m_PrefabInstance: {fileID: 291348488}
   m_PrefabAsset: {fileID: 0}

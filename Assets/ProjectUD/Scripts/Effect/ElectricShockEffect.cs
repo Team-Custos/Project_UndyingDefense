@@ -8,6 +8,7 @@ public class ElectricShockEffect : DurationEffect
     [SerializeField] int mentalAmount;
     [SerializeField] float moveSpeedPercent;
     [SerializeField] GameObject vfx;
+    [SerializeField] private AudioClip sfx;
 
 
     public override void Activate()
@@ -17,6 +18,8 @@ public class ElectricShockEffect : DurationEffect
 
         vfx.transform.position = target.transform.position;
         vfx.SetActive(true);
+
+        SoundManager.Instance.PlaySFX(sfx, target.transform.position);
 
         effectImage = target.ApplyEffectImage(iconSprite, false, 0);
     }

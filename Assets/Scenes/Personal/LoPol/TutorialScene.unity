@@ -10924,12 +10924,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 719782336}
   m_PrefabAsset: {fileID: 0}
---- !u!198 &719782338 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 1071081993666294256, guid: bdd4bb302abacc8459b7dcbc8e2412dd,
-    type: 3}
-  m_PrefabInstance: {fileID: 719782336}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &726297422 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4799825719488296, guid: 8b73e6d889a26f7458aff5299e902837,
@@ -12170,7 +12164,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c63df4484aa104744b2a13f4b3135adb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  waveDataTable: {fileID: 4900000, guid: e8c7040c2c2b77b43bd1c73a02e5c553, type: 3}
+  waveDataTable: {fileID: 4900000, guid: c02b96bd1584ed047a0db4a5616e475c, type: 3}
   path: UnitData/Enemy
 --- !u!114 &824689423
 MonoBehaviour:
@@ -14070,6 +14064,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4860421374845399454, guid: 8daaea2bb8c9aea4684d2b3766934e24,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -8
       objectReference: {fileID: 0}
     - target: {fileID: 4982967654614622391, guid: 8daaea2bb8c9aea4684d2b3766934e24,
         type: 3}
@@ -25756,7 +25755,6 @@ MonoBehaviour:
   hitVFXPool: {fileID: 1874598971}
   skillVFXPool: {fileID: 1874598971}
   effectImagePool: {fileID: 869192681}
-  immortalityEnemy: {fileID: 11400000, guid: ef738e82a443a9846bf2f26dcd4de180, type: 2}
   spawnInterval: 1.5
   aSpawnPoints:
   - {fileID: 2146658173}
@@ -25768,8 +25766,9 @@ MonoBehaviour:
   - {fileID: 1112962989}
   spawnDirection: {fileID: 404739586}
   enmeySpawnSfx: {fileID: 8300000, guid: 76da3def170f3f940ad90c722efdcbbd, type: 3}
-  enemySpawnVfx: {fileID: 719782338}
   undeadSpawnPrefab: {fileID: 6500261759189316310, guid: a5b49e3048c9aa04eba30c3ad71a132a,
+    type: 3}
+  enemySpawnPrefab: {fileID: 6500261759189316310, guid: ed189c9b52168bc4d86f75b545b9d61f,
     type: 3}
   onUnitDead:
     _PersistentCalls: []

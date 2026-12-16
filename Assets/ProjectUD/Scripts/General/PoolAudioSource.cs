@@ -16,7 +16,7 @@ public class PoolAudioSource : MonoBehaviour
 
     private void Update()
     {
-        if (!audioSource.isPlaying)     // 오디오 재생 종료
+        if (!audioSource.loop && !audioSource.isPlaying)     // 오디오 재생 종료
         {
             soundManager.ReturnAudioSource(audioSource);
             audioSource.clip = null;

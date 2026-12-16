@@ -21,11 +21,8 @@ public class UndeadSpawnAbility : SpecialAbility
             enemySpawner = enemy.EnemySpawner;
             enemySpawner.onUnitDead += SpawnUndead;
 
-            //allySpawner = enemy.AllySpawner;
             allySpawner = enemy.EnemySpawner.AllySpawner;   // 적 스포너가 갖고 있는 아군 스포너 참조...?
             allySpawner.onUnitDead += SpawnUndead;
-
-            //spawnPointPool = enemySpawner.UndeadSpawnPointPool;
         }
 
     }

@@ -8,15 +8,24 @@ public class HealSkill : SkillBase
     [SerializeField] private HealSkillData data; // 스킬 데이터
     public override SkillData Data => data; // 스킬 데이터
 
-    // 범위를 가진 스킬
-    protected Collider[] targets;
-    protected const int maxTargetCount = 5;
 
     public void AreaSkill(Unit unit, Unit pivotTarget, float radius) //원형 공격
     {
         if (targets == null)
             targets = new Collider[maxTargetCount];
-        int targetCount = Physics.OverlapSphereNonAlloc(pivotTarget.transform.position, radius, targets, unit.EnemyLayer);
+
+        int targetCount;
+
+        while (true)
+        {
+            targetCount = Physics.OverlapSphereNonAlloc(
+                pivotTarget.transform.position, radius,
+                targets, unit.EnemyLayer);
+
+            if (!TryExpandTargetBuffer(targetCount))
+                break;
+        }
+
         for (int i = 0; i < targetCount; i++)
         {
             if (targets[i].TryGetComponent(out Unit target))

@@ -23,6 +23,9 @@ public abstract class SkillBase : MonoBehaviour // 모든 스킬의 부모 클�
     [SerializeField] private UltEvent<Unit, Fortress> onAttackFortress; // 발동했을 때 실행할 이벤트
     [SerializeField] private UltEvent<Unit> onSkillUse; // 스킬 사용 시 실행할 이벤트
 
+    protected Collider[] targets;
+    protected int maxTargetCount = 20; // 스킬 발동 시 최대 타겟 수
+
     [SerializeField] private TargetRule targetRule; // 타겟 선정 방식
 
     protected float coolTimeCheck;
@@ -174,5 +177,20 @@ public abstract class SkillBase : MonoBehaviour // 모든 스킬의 부모 클�
                 if (mentalDifference > 4) return 100f;
                 else return 0f;
         }
+    }
+
+
+    protected bool TryExpandTargetBuffer(int targetCount)
+    {
+        // 배열에 여유 공간이 있다면 재탐색 불필요
+        if (targetCount < targets.Length)
+            return false;
+
+        // 대상 탐색 배열 크기 확장
+        maxTargetCount = targets.Length * 2;
+        targets = new Collider[maxTargetCount];
+
+        // 배열이 확장되었으므로 재탐색 필요
+        return true;
     }
 }

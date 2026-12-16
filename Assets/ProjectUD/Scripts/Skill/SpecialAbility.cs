@@ -24,7 +24,7 @@ public class SpecialAbility : MonoBehaviour
     [SerializeField] private Sprite icon;
     [SerializeField] private UltEvent<Unit, Unit> onActivate;
     [SerializeField] private ActiveType activeType;
-    [SerializeField] private AudioClip audioClip; // 능력 발동 시 재생할 오디오
+    [SerializeField] protected AudioClip audioClip; // 능력 발동 시 재생할 오디오
     [SerializeField] private GameObject auraVFX;
     [SerializeField] protected Unit unit;
 

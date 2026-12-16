@@ -7,55 +7,29 @@ public class AttackSkill : SkillBase
     [Header("■ Data")]
     [SerializeField] private AttackSkillData data;
 
-    // 범위를 가진 스킬
-    protected Collider[] targets;
-    protected const int maxTargetCount = 100;
-
     protected static ParticleSystem slashHitVFX;
     protected static ParticleSystem pierceHitVFX;
     protected static ParticleSystem crushHitVFX;
      
     public override SkillData Data => data;
 
-    protected static ParticleSystem SlashHitVFX
-    {
-        get
-        {
-            if (slashHitVFX == null)
-                slashHitVFX = Resources.Load<GameObject>("Prefabs/VFX/AttackVFX/Prefeb/Attack/vfx_slashHit_New").GetComponent<ParticleSystem>();
 
-            return slashHitVFX;
-        }
-    }
-
-    protected static ParticleSystem PierceHitVFX
-    {
-        get
-        {
-            if (pierceHitVFX == null)
-                pierceHitVFX = Resources.Load<GameObject>("Prefabs/VFX/AttackVFX/Prefeb/Attack/vfx_pierceHit").GetComponent<ParticleSystem>();
-
-            return pierceHitVFX;
-        }
-    }
-
-    protected static ParticleSystem CrushHitVFX
-    {
-        get
-        {
-            if (crushHitVFX == null)
-                crushHitVFX = Resources.Load<GameObject>("Prefabs/VFX/AttackVFX/Prefeb/Attack/vfx_crushHit").GetComponent<ParticleSystem>();
-
-            return crushHitVFX;
-        }
-    }
     public void FanAttack(Unit unit, float radius, float angle) //부채꼴 공격
     {
         if (targets == null)
             targets = new Collider[maxTargetCount];
 
 
-        int targetCount = Physics.OverlapSphereNonAlloc(unit.transform.position, radius, targets, unit.EnemyLayer);
+        int targetCount;
+
+        // 모든 대상을 탐색할 때까지 배열 확장 후 재탐색
+        while (true)
+        {
+            targetCount = Physics.OverlapSphereNonAlloc(unit.transform.position, radius, targets, unit.EnemyLayer);
+
+            if (!TryExpandTargetBuffer(targetCount))
+                break;
+        }
 
         float half = angle * 0.5f;
         Vector3 forward = unit.transform.forward;
@@ -94,7 +68,16 @@ public class AttackSkill : SkillBase
         if (targets == null)
             targets = new Collider[maxTargetCount];
 
-        int targetCount = Physics.OverlapSphereNonAlloc(pivotTarget.transform.position, radius, targets, unit.EnemyLayer);
+        int targetCount;
+
+        // 모든 대상을 탐색할 때까지 배열 확장 후 재탐색
+        while (true)
+        {
+            targetCount = Physics.OverlapSphereNonAlloc(pivotTarget.transform.position, radius, targets, unit.EnemyLayer);
+
+            if (!TryExpandTargetBuffer(targetCount))
+                break;
+        }
 
         float half = angle * 0.5f;
         Vector3 forward = unit.transform.forward;
@@ -121,7 +104,17 @@ public class AttackSkill : SkillBase
     {
         if (targets == null)
             targets = new Collider[maxTargetCount];
-        int targetCount = Physics.OverlapSphereNonAlloc(unit.transform.position, radius, targets, unit.EnemyLayer);
+
+        int targetCount;
+
+        while (true)
+        {
+            targetCount = Physics.OverlapSphereNonAlloc(unit.transform.position, radius, targets, unit.EnemyLayer);
+
+            if (!TryExpandTargetBuffer(targetCount))
+                break;
+        }
+
         for (int i = 0; i < targetCount; i++)
         {
             if (targets[i].TryGetComponent(out Unit target))
@@ -136,7 +129,17 @@ public class AttackSkill : SkillBase
     {
         if (targets == null)
             targets = new Collider[maxTargetCount];
-        int targetCount = Physics.OverlapSphereNonAlloc(pivotTarget.transform.position, radius, targets, unit.EnemyLayer);
+
+        int targetCount;
+
+        while (true)
+        {
+            targetCount = Physics.OverlapSphereNonAlloc(pivotTarget.transform.position, radius, targets, unit.EnemyLayer);
+
+            if (!TryExpandTargetBuffer(targetCount))
+                break;
+        }
+
         for (int i = 0; i < targetCount; i++)
         {
             if (targets[i].TryGetComponent(out Unit target))
@@ -152,8 +155,17 @@ public class AttackSkill : SkillBase
     {
         if (targets == null)
             targets = new Collider[maxTargetCount];
-        int targetCount = Physics.OverlapSphereNonAlloc(pivotTarget.transform.position, radius, targets, unit.EnemyLayer);
-        Debug.Log(targetCount);
+
+        int targetCount;
+
+        while (true)
+        {
+            targetCount = Physics.OverlapSphereNonAlloc(pivotTarget.transform.position, radius, targets, unit.EnemyLayer);
+
+            if (!TryExpandTargetBuffer(targetCount))
+                break;
+        }
+
         for (int i = 0; i < targetCount; i++)
         {
             if (targets[i].TryGetComponent(out Unit target))
@@ -173,9 +185,20 @@ public class AttackSkill : SkillBase
         if (targets == null)
             targets = new Collider[maxTargetCount];
 
-        int targetCount = 
-            Physics.OverlapBoxNonAlloc(pivotTarget.transform.position + Vector3.forward * AreaZ * 0.5f
-                                        ,new Vector3(AreaX,AreaY,AreaZ), targets, Quaternion.identity, unit.EnemyLayer);
+        Vector3 center = pivotTarget.transform.position + Vector3.forward * AreaZ * 0.5f;
+
+        Vector3 half = new Vector3(AreaX, AreaY, AreaZ);
+
+        int targetCount;
+
+        while (true)
+        {
+            targetCount = Physics.OverlapBoxNonAlloc(center, half, targets, Quaternion.identity, unit.EnemyLayer);
+
+            if (!TryExpandTargetBuffer(targetCount))
+                break;
+        }
+
         for (int i = 0; i < targetCount; i++)
         {
             if (targets[i].TryGetComponent(out Unit target))
@@ -198,8 +221,15 @@ public class AttackSkill : SkillBase
         // 2. 사각형의 절반 크기 설정 (X에 좌우폭 AreaZ, Z에 사거리 AreaX)
         Vector3 half = new Vector3(AreaZ * 0.5f, 0.5f, AreaX * 0.5f);
 
-        int targetCount = Physics.OverlapBoxNonAlloc(center, half, targets, unit.transform.rotation, unit.EnemyLayer);
-        //Debug.Log($"타겟 수 : {targetCount}");
+        int targetCount;
+
+        while (true)
+        {
+            targetCount = Physics.OverlapBoxNonAlloc(center, half, targets, unit.transform.rotation, unit.EnemyLayer);
+
+            if (!TryExpandTargetBuffer(targetCount))
+                break;
+        }
 
         for (int i = 0; i < targetCount; i++)
         {
@@ -217,7 +247,15 @@ public class AttackSkill : SkillBase
             targets = new Collider[maxTargetCount];
 
 
-        int targetCount = Physics.OverlapSphereNonAlloc(unit.transform.position, radius, targets, unit.EnemyLayer);
+        int targetCount;
+
+        while (true)
+        {
+            targetCount = Physics.OverlapSphereNonAlloc(unit.transform.position, radius, targets, unit.EnemyLayer);
+
+            if (!TryExpandTargetBuffer(targetCount))
+                break;
+        }
 
         float half = angle * 0.5f;
         Vector3 forward = unit.transform.forward;

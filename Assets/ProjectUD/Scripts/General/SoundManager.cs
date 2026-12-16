@@ -25,7 +25,6 @@ public class SoundManager : Singleton<SoundManager>
     [SerializeField] float minDistance = 15f;
 
     private ObjectPoolWithList<AudioSource> audioSourcePool;
-    private Dictionary<AudioClip, AudioSource> loopSfxDic = new Dictionary<AudioClip, AudioSource>();
 
     // ── 볼륨 상태 (0~1 정규화) 
     // SettingManager > Awake > LoadSettings > Start
@@ -130,10 +129,34 @@ public class SoundManager : Singleton<SoundManager>
             audioSource.PlayOneShot(clip);
             audioSource.GetComponent<PoolAudioSource>().Activate();
         }
-
-
-        //sfxAudio.PlayOneShot(clip);
     }
+
+    public void PlayLoopSFX(AudioClip clip, Vector3 pos, AudioSource audioSource)
+    {
+        if (clip == null || audioSource == null)
+            return;
+
+        audioSource.transform.position = pos;
+
+        audioSource.minDistance = minDistance;
+        audioSource.maxDistance = maxDistance;
+
+        audioSource.clip = clip;
+        audioSource.loop = true;
+        audioSource.Play();
+        audioSource.GetComponent<PoolAudioSource>().Activate();
+    }
+
+    public void StopLoopSFX(AudioSource audioSource)
+    {
+        if (audioSource == null)
+            return;
+
+        audioSource.Stop();
+        audioSource.loop = false;
+        audioSource.clip = null;
+    }
+
 
     public void PlaySFX(AudioClip clip) // 배경용
     {
@@ -157,35 +180,6 @@ public class SoundManager : Singleton<SoundManager>
             AudioClip clip = clips[Random.Range(0, clips.Length)];
             PlaySFX(clip, pos);
         }
-    }
-
-    public void PlayLoopSFX(AudioClip clip)
-    {
-        if(!loopSfxDic.ContainsKey(clip))
-        {
-            AudioSource audioSource = gameObject.AddComponent<AudioSource>();
-            loopSfxDic.Add(clip, audioSource);
-            audioSource.clip = clip;
-            audioSource.loop = true;
-            audioSource.Play();
-        }
-        else
-        {
-            loopSfxDic.TryGetValue(clip, out AudioSource audioSource);
-            audioSource.clip = clip;
-            audioSource.loop = true;
-            Debug.Log("재생");
-            audioSource.Play();
-        }
-    }
-
-    public void StopLoopSFX(AudioClip clip)
-    {
-        if (!loopSfxDic.ContainsKey(clip))
-            return;
-
-        loopSfxDic.TryGetValue(clip, out AudioSource audioSource);
-        audioSource.Stop();
     }
 
     //public void PlaySFXLoop(AudioClip clip) 
@@ -219,7 +213,7 @@ public class SoundManager : Singleton<SoundManager>
     }
 
 
-    private AudioSource GetAudioSource()
+    public AudioSource GetAudioSource()
     {
         if (audioSourcePool == null)
             audioSourcePool = new ObjectPoolWithList<AudioSource>(() => CreateAudioSource());

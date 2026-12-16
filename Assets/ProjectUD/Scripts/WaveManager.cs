@@ -34,6 +34,10 @@ public class WaveManager : MonoBehaviour
     private bool isWaveWait = true; // 웨이브 준비 상태
     private float waveDelay = 4.0f;
     private bool isFortressAttacked = false;
+
+    //private AudioSource audioSource;
+    //[SerializeField] private AudioClip waveActiveSFX; // 웨이브 진행음
+
     public bool IsWaveEnd => isWaveEnd;
     public int CurWave => curWave;
     public bool IsTutorial => isTutorial;
@@ -73,12 +77,19 @@ public class WaveManager : MonoBehaviour
                     //--Localize
                     ingameScreenUI.ShowNotice(curWave + "차 침공 시작");
                     ShowWaveStart("NTF_battleWaveStart", curWave);
-                    allyUnitSpawner.SetIdleState(false);
+                    allyUnitSpawner.SetAlliesToIdle(isWaveEnd);
 
                     SoundManager.Instance.PlayUISFX(waveSfxClip[(int)waveSfx.sfx_waveStart]);
                     fortress.ResetFortressState();
                     waveTimer = 20f;
                     waveDelay = 4f;
+
+                    //if(audioSource == null)
+                    //    audioSource = SoundManager.Instance.GetAudioSource();
+
+                    //SoundManager.Instance.PlayLoopSFX(waveActiveSFX, fortress.transform.position, audioSource);
+
+                    // 웨이브 시작
                 }
             }
         }
@@ -136,10 +147,14 @@ public class WaveManager : MonoBehaviour
             isWaveEnd = true;
             isFortressAttacked = false;
 
+            // 웨이브 종료
 
-            allyUnitSpawner.SetIdleState(isWaveEnd);
+
+            allyUnitSpawner.SetAlliesToIdle(isWaveEnd);
 
             EnterPreparePhase();  // 다음 웨이브 준비 단계 진입
+
+            //SoundManager.Instance.StopLoopSFX(audioSource);
         }
     }
 

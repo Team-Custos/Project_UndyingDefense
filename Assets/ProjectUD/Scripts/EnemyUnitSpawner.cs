@@ -11,6 +11,8 @@ public class EnemyUnitSpawner : MonoBehaviour
     [SerializeField] private WaveDataLoader waveDataLoader;
     [SerializeField] private AllyUnitSpawner allyUnitSpawner;
     private ObjectPoolWithList<UnitSpawnPoint> undeadSpawnPointPool;
+    private ObjectPoolWithList<UnitSpawnPoint> enemySpawnPointPool;
+
 
     [Header("■ Components")]
     [SerializeField] private Fortress fortress;
@@ -21,8 +23,6 @@ public class EnemyUnitSpawner : MonoBehaviour
     [SerializeField] private VFXObjectPool skillVFXPool;
     [SerializeField] private EffectImagePool effectImagePool;
 
-    [SerializeField] private EnemyUnitData immortalityEnemy;
-
     [Header("■ Options")]
     [SerializeField] private float spawnInterval = 1.5f;
     private float spawnTimer = 1.5f;
@@ -32,10 +32,14 @@ public class EnemyUnitSpawner : MonoBehaviour
     [SerializeField] private Transform[] aSpawnPoints;
     [SerializeField] private Transform[] bSpawnPoints;
 
+
     [SerializeField] private Transform spawnDirection;
     [SerializeField] private AudioClip enmeySpawnSfx;
-    [SerializeField] private ParticleSystem enemySpawnVfx;
     [SerializeField] private GameObject undeadSpawnPrefab;
+    [SerializeField] private GameObject enemySpawnPrefab;
+
+    //[SerializeField] private AudioClip spawnProgressSfx;        // 적군 소환이 진행되는 동안 loop되는 사운드
+    //[SerializeField] private Dictionary<Transform, Transform[]> spawnPosDic = new Dictionary<Transform, Transform[]>();
 
 
     private int spawnCount; // 총 스폰 횟수
@@ -43,7 +47,7 @@ public class EnemyUnitSpawner : MonoBehaviour
     private int spawnDataIndex; // 현재 EnemySpawnData의 인덱스
     private int spawnDataEnemyCount; // 현재 EnemySpawnData의 스폰 횟수.
     private bool isSpawnEnd = true;
-    private bool isSpawnWait = false;
+    private bool isWaitingForSpawn = false;
     private float bonusGoldPercent = 0f; // 적 처치시 추가 골드 획득 퍼센트
 
 
@@ -61,12 +65,13 @@ public class EnemyUnitSpawner : MonoBehaviour
     private void Start()
     {
         undeadSpawnPointPool = new ObjectPoolWithList<UnitSpawnPoint>(CreateUndeadSpawnPoint);
+        enemySpawnPointPool = new ObjectPoolWithList<UnitSpawnPoint>(CreateEnemySpawnPoint);
     }
 
 
     private void Update()
     {
-        if(!isSpawnWait)
+        if(!isWaitingForSpawn)
             return;
 
         if (!isSpawnEnd)
@@ -87,7 +92,6 @@ public class EnemyUnitSpawner : MonoBehaviour
                 if (waveDataLoader.WaveDataList[waveManager.CurWave - 1][spawnDataEnemyCount].pos == "A")
                 {
                     randIndex = Random.Range(0, aSpawnPoints.Length);
-
                     pos = aSpawnPoints[randIndex].position;
                 }
                 else
@@ -97,9 +101,18 @@ public class EnemyUnitSpawner : MonoBehaviour
                 }
                     
 
-                SpawnEnemy(enemyData, pos);
-                enemySpawnVfx.transform.position = pos;
-                enemySpawnVfx.gameObject.SetActive(true);
+                EnemyUnit enmey = SpawnEnemy(enemyData);
+
+
+                UnitSpawnPoint spawnPoint = enemySpawnPointPool.Pool.Get();
+
+                spawnPoint.transform.position = pos; 
+
+                spawnPoint.gameObject.SetActive(true);
+                spawnPoint.Initialize(enmey);
+
+                //enemySpawnVfx.transform.position = pos;
+                //enemySpawnVfx.gameObject.SetActive(true);
                 //enemySpawnVfx.Play();
 
                 spawnDataEnemyCount++;
@@ -110,7 +123,7 @@ public class EnemyUnitSpawner : MonoBehaviour
                 if (waveDataLoader.WaveDataList[waveManager.CurWave - 1].Count <= spawnDataEnemyCount)
                 {
                     spawnDataEnemyCount = 0;
-                    enemySpawnVfx.gameObject.SetActive(false);
+                    //enemySpawnVfx.gameObject.SetActive(false);
                     isSpawnEnd = true;
                     spawnTimer = 0f;
                 }
@@ -121,19 +134,6 @@ public class EnemyUnitSpawner : MonoBehaviour
 
 
 
-                //if (spawnDataEnemyCount >= curWaveData.MonsterSpawnInfos[spawnDataIndex].Count)
-                //{
-                //    spawnDataEnemyCount = 0;
-                //    spawnDataIndex++;
-                //    if (spawnDataIndex >= curWaveData.MonsterSpawnInfos.Count)
-                //    {
-                //        spawnDataIndex = 0;
-                //        isSpawnEnd = true;
-                //        enemySpawnVfx.gameObject.SetActive(false);
-                //        //SoundManager.Instance.StopLoopSFX(portalSfx);
-
-                //    }
-                //}
 
             }
         }
@@ -142,7 +142,7 @@ public class EnemyUnitSpawner : MonoBehaviour
             if (activateEnemyCount <= 0)
             {
                 waveManager.SetWaveEnd();
-                isSpawnWait = false;
+                isWaitingForSpawn = false;
 
 
             }
@@ -183,30 +183,24 @@ public class EnemyUnitSpawner : MonoBehaviour
         }
     }
 
-    public void SpawnEnemy(EnemyUnitData data, Vector3 pos)
-    {
-        if (!poolDic.ContainsKey(data))
-            poolDic.Add(data, new ObjectPoolWithList<EnemyUnit>(() => CreateEnemyUnit(data)));
+    //public void SpawnEnemy(EnemyUnitData data, Vector3 pos)
+    //{
+    //    if (!poolDic.ContainsKey(data))
+    //        poolDic.Add(data, new ObjectPoolWithList<EnemyUnit>(() => CreateEnemyUnit(data)));
 
-        EnemyUnit enemyUnit = poolDic[data].Pool.Get();
-        poolDic[data].List.Add(enemyUnit);
+    //    EnemyUnit enemyUnit = poolDic[data].Pool.Get();
+    //    poolDic[data].List.Add(enemyUnit);
 
-        Unit unit = enemyUnit.GetComponent<Unit>();
+    //    Unit unit = enemyUnit.GetComponent<Unit>();
 
-        enemyUnit.transform.position = pos;
-        enemyUnit.transform.forward = spawnDirection.forward;
-        enemyUnit.Initialize(fortress.GetPosition(spawnCount));
-        enemyUnit.gameObject.SetActive(true);
-        SoundManager.Instance.PlaySFX(enmeySpawnSfx, enemyUnit.transform.position);
+    //    enemyUnit.transform.position = pos;
+    //    enemyUnit.transform.forward = spawnDirection.forward;
+    //    enemyUnit.Initialize(fortress.GetPosition(spawnCount));
+    //    enemyUnit.gameObject.SetActive(true);
+    //    SoundManager.Instance.PlaySFX(enmeySpawnSfx, enemyUnit.transform.position);
 
-        if(data == immortalityEnemy)
-        {
-            Debug.Log("영생 유닛 소환");
-            allyUnitSpawner.SetImmortalityUnit(enemyUnit);
-        }
-
-        activateEnemyCount++;
-    }
+    //    activateEnemyCount++;
+    //}
 
     public EnemyUnit SpawnEnemy(EnemyUnitData data)
     {
@@ -219,14 +213,9 @@ public class EnemyUnitSpawner : MonoBehaviour
         Unit unit = enemyUnit.GetComponent<Unit>();
         enemyUnit.transform.forward = spawnDirection.forward;
         enemyUnit.Initialize(fortress.GetPosition(spawnCount));
-        enemyUnit.gameObject.SetActive(true);
+        enemyUnit.gameObject.SetActive(false);
         SoundManager.Instance.PlaySFX(enmeySpawnSfx, enemyUnit.transform.position);
 
-        if (data == immortalityEnemy)
-        {
-            Debug.Log("영생 유닛 소환");
-            allyUnitSpawner.SetImmortalityUnit(enemyUnit);
-        }
 
         activateEnemyCount++;
 
@@ -237,11 +226,6 @@ public class EnemyUnitSpawner : MonoBehaviour
     {
         poolDic[enmeyUnitData].List.Remove(enemyUnit);
         activateEnemyCount--;
-
-        if(enmeyUnitData == immortalityEnemy)
-        {
-            allyUnitSpawner.SetImmortalityUnit(null);
-        }
 
 
         float bonusGold = enmeyUnitData.Gold * (1f + bonusGoldPercent);
@@ -274,7 +258,7 @@ public class EnemyUnitSpawner : MonoBehaviour
     {
         curWaveData = waveData;
         isSpawnEnd = false;
-        isSpawnWait = true;
+        isWaitingForSpawn = true;
         //SoundManager.Instance.PlayLoopSFX(portalSfx);
     }
 
@@ -304,6 +288,16 @@ public class EnemyUnitSpawner : MonoBehaviour
         obj.SetActive(false);
         UnitSpawnPoint spawnPoint = obj.GetComponent<UnitSpawnPoint> ();
         spawnPoint.Initialize(undeadSpawnPointPool);
+
+        return spawnPoint;
+    }
+
+    private UnitSpawnPoint CreateEnemySpawnPoint()
+    {
+        GameObject obj = Instantiate(enemySpawnPrefab);
+        obj.SetActive(false);
+        UnitSpawnPoint spawnPoint = obj.GetComponent<UnitSpawnPoint>();
+        spawnPoint.Initialize(enemySpawnPointPool);
 
         return spawnPoint;
     }

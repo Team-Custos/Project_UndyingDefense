@@ -198,10 +198,8 @@ public class AllyUnitSpawner : MonoBehaviour, IInputClick, IInputUnitSpawn
         upgradeUnit.gameObject.SetActive(true);
         upgradeUnit.UnitGrid.SetTargetTile(tile);
 
-        upgradeUnit.SetIdleState(waveManager.IsWaveEnd);
+        upgradeUnit.SetIdleState();
 
-        if (immortalityEnemy != null)
-            upgradeUnit.SetImmortalityEnemy(immortalityEnemy);
     }
 
     private UnitSpawnPoint CreateSpawnPoint()
@@ -233,13 +231,11 @@ public class AllyUnitSpawner : MonoBehaviour, IInputClick, IInputUnitSpawn
 
         selectedIndex = index;
         spawn = true;
-        //indicator.SetActive(true);
+
         inputMng.OnClickTarget = this;
-        //inGameManager.CancleOperateState(OperateState.SPAWN);
         inGameManager.UpdateOperateState(OperateState.SPAWN);
         unitSpawnUI.Select(index);
 
-        //Unit buttonUnit = units[index].Prefab.GetComponent<Unit>();
 
 
         //selectedUnitUI.UpdateUnitInfoByBtn(units[index], unitDataLoader);
@@ -318,9 +314,6 @@ public class AllyUnitSpawner : MonoBehaviour, IInputClick, IInputUnitSpawn
                         return;
                     }
 
-                    // 소환 될 유닛에게 영생 유닛 정보 알려줌
-                    if(immortalityEnemy != null)
-                        unit.SetImmortalityEnemy(immortalityEnemy);
                     // 유닛의 소환 방향 설정
                     unit.transform.forward = spawnDirection.forward;
 
@@ -370,14 +363,18 @@ public class AllyUnitSpawner : MonoBehaviour, IInputClick, IInputUnitSpawn
         }
     }
 
-    public void SetIdleState(bool isWaveEnd)
+    public void SetAlliesToIdle(bool isWaveEnd)
     {
         foreach (var pool in unitPools)
         {
             foreach (var unit in pool.List)
             {
-                if (unit != null)
-                    unit.SetIdleState(isWaveEnd);
+                if (isWaveEnd)
+                    unit.IsInCombat = false;
+                else
+                    unit.IsInCombat = true;
+
+                unit.SetIdleState();
             }
         }
 
@@ -385,40 +382,16 @@ public class AllyUnitSpawner : MonoBehaviour, IInputClick, IInputUnitSpawn
         {
             foreach (var unit in kvp.Value.List)
             {
-                if (unit != null)
-                    unit.SetIdleState(isWaveEnd);
+                if (isWaveEnd)
+                    unit.IsInCombat = false;
+                else
+                    unit.IsInCombat = true;
+
+                unit.SetIdleState();
             }
         }
     }
 
-    // 소환 된 유닛들에게 영생 유닛 정보 전달
-    private void NotifyImmortalityEnemyInfo(EnemyUnit immortalityEnemy)
-    {
-        foreach (var pool in unitPools)
-        {
-            foreach (var unit in pool.List)
-            {
-                if (unit != null)
-                    unit.SetImmortalityEnemy(immortalityEnemy);
-            }
-        }
-
-        foreach (var kvp in upgradeUnitPoolsDic)
-        {
-            foreach (var unit in kvp.Value.List)
-            {
-                if (unit != null)
-                    unit.SetImmortalityEnemy(immortalityEnemy);
-            }
-        }
-    }
-
-    // 영생 유닛이 소환 / 사망 시 호출
-    public void SetImmortalityUnit(EnemyUnit ImmortalityEnemy)
-    {
-        this.immortalityEnemy = ImmortalityEnemy;
-        NotifyImmortalityEnemyInfo(ImmortalityEnemy);
-    }
 
 
 

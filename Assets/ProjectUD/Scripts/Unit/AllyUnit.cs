@@ -54,6 +54,8 @@ public class AllyUnit : Unit
 
     public bool IsChange => isChange;
     public bool IsUpgrade => isUpgrade;
+
+    public bool IsInCombat { get; set; }  // 아군 유닛이 전투 중인지(웨이브 진행 중인지) 확인
     public AllyUnitSpawner Spawner => spawner;
     public WaveManager WaveManager => waveManager;
 
@@ -83,8 +85,6 @@ public class AllyUnit : Unit
     //private bool isSiegeActivated = true;
     private bool isAvailableToSiege = false; // 시즈 모드 가능한지 확인
 
-    private EnemyUnit ImmortalityEnemy;    // 영생 보유 적 유닛
-
     public override void Start()
     {
         base.Start();
@@ -101,6 +101,8 @@ public class AllyUnit : Unit
 
         isChange = false;
         isUpgrade = false;
+
+        IsInCombat = !waveManager.IsWaveEnd;
 
         changeDuration = 3f;
         upgradeDuraiton = 3f;
@@ -283,7 +285,7 @@ public class AllyUnit : Unit
 
                         InitializeStateDuration();
                         currentSkill = null; // 사용한 스킬 초기화 후 스킬 선택 단계로 진입
-                        SetIdleState(waveManager.IsWaveEnd);
+                        SetIdleState();
                     }
                 }
                 break;
@@ -361,7 +363,7 @@ public class AllyUnit : Unit
 
                     if (!navAgent.enabled || navAgent.velocity.magnitude <= 0f)
                     {
-                        SetIdleState(waveManager.IsWaveEnd);
+                        SetIdleState();
                         modelAnimator.SetBool("isRunning", false);
                     }
 
@@ -531,7 +533,7 @@ public class AllyUnit : Unit
                                 if (navAgent.remainingDistance < navAgent.stoppingDistance) // 이동 명령 목적지 도착
                                 {
                                     freeModeState = FreeModeState.COMBAT;
-                                    SetIdleState(waveManager.IsWaveEnd);
+                                    SetIdleState();
                                 }
 
                                 break;
@@ -697,12 +699,13 @@ public class AllyUnit : Unit
 
     }
 
+    // 전투 상황인지 확인 후 대기 상태로 전환
+    public void SetIdleState()
+    {    
+        CancelSkill();
 
-    public void SetIdleState(bool isWaveEnd)
-    {
-        if(isWaveEnd)
+        if(!IsInCombat)
         {
-            CancelSkill();
             targetUnit = null;
             state = State.IDLE;
             modelAnimator.SetBool("isInCombat", false);
@@ -731,10 +734,6 @@ public class AllyUnit : Unit
                         if (!changeEffet.activeSelf)
                             changeEffet.SetActive(true);
 
-                        //if (selectedUnitUI != null)
-                        //{
-                        //    selectedUnitUI.ShowUnitDuration(1 - (changeDuration / 3.0f));
-                        //}
                         if (selectedUnitManager != null)
                             selectedUnitManager.OnSelectedUnitOrderProgress(this, 1 - (changeDuration / 3.0f));
 
@@ -747,10 +746,10 @@ public class AllyUnit : Unit
                         NavMesh.CalculatePath(transform.position, transform.position, navAgent.areaMask, path);
                         if (path.status == NavMeshPathStatus.PathComplete)
                         {
+                            SetIdleState();
 
                             mode = Mode.FREE;
                             freeModeState = FreeModeState.COMBAT;
-                            SetIdleState(waveManager.IsWaveEnd);
 
                             navAgent.enabled = true;
 
@@ -818,10 +817,9 @@ public class AllyUnit : Unit
                         }
                         else
                         {
-
+                            SetIdleState();
                             changeEffet.SetActive(false);
 
-                            SetIdleState(waveManager.IsWaveEnd);
                             isAvailableToSiege = false;
                             mode = Mode.SEIGE;
                             siegeModeVFx.SetActive(true);
@@ -846,7 +844,7 @@ public class AllyUnit : Unit
     public void ChangeOrder()
     {
         isChange = true;
-        SetIdleState(waveManager.IsWaveEnd);
+        SetIdleState();
         siegeModeVFx.SetActive(false);
 
         //if (selectedUnitUI != null)
@@ -931,7 +929,7 @@ public class AllyUnit : Unit
 
     public void UpgradeOrder(int index)
     {
-        SetIdleState(waveManager.IsWaveEnd);
+        SetIdleState();
         isUpgrade = true;
         upgradeIndex = index;
 
@@ -979,7 +977,7 @@ public class AllyUnit : Unit
         {
             //if (navAgent.enabled)
             //    navAgent.isStopped = false;
-            SetIdleState(waveManager.IsWaveEnd);
+            SetIdleState();
         }
 
         //if (navAgent.enabled)
@@ -1081,8 +1079,6 @@ public class AllyUnit : Unit
 
         //spawner.SearchImmortalityUnit(this);
 
-        if (ImmortalityEnemy != null)
-            ImmortalityEnemy.ActivateSpecialAbility(SpecialAbility.ActiveType.DEAD, this);
 
         if (state == State.STUN)
         {
@@ -1126,16 +1122,13 @@ public class AllyUnit : Unit
     public override void SetDeferredState()
     {
         base.SetDeferredState();
-        SetIdleState(waveManager.IsWaveEnd);
-    }
-
-    public void SetImmortalityEnemy(EnemyUnit enmeyUnit)
-    {
-        ImmortalityEnemy = enmeyUnit;
+        SetIdleState();
     }
 
     public override void CancelSkill()
     {
+        base.CancelSkill();
+
         if (state == State.SpecialSkillReady)
         {
             modelAnimator.SetTrigger("SpecialSkill");
@@ -1145,11 +1138,10 @@ public class AllyUnit : Unit
             modelAnimator.SetTrigger("GeneralSkill");
         }
 
-        base.CancelSkill();
     }
 
-    public override void SetSpawnState(string state)
+    public override void SetSpawnState(string stateName)
     {
-        SetIdleState(waveManager.IsWaveEnd);
+        SetIdleState();
     }
 }

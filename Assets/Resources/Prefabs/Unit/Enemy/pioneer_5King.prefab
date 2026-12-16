@@ -255,6 +255,11 @@ PrefabInstance:
       propertyPath: onActivate._PersistentCalls.Array.data[0]._PersistentArguments.Array.data[4]._Object
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 1519321362498600183, guid: 7ee1fbe5b9708c34f89e0464a2e8894b,
+        type: 3}
+      propertyPath: unit
+      value: 
+      objectReference: {fileID: 495269266809009476}
     - target: {fileID: 3272279308540918718, guid: 7ee1fbe5b9708c34f89e0464a2e8894b,
         type: 3}
       propertyPath: m_Name
@@ -321,16 +326,16 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 4633899857828774980}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &4981214512327314679 stripped
+--- !u!114 &6150612950911170739 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 391319948902025395, guid: 7ee1fbe5b9708c34f89e0464a2e8894b,
+  m_CorrespondingSourceObject: {fileID: 1519321362498600183, guid: 7ee1fbe5b9708c34f89e0464a2e8894b,
     type: 3}
   m_PrefabInstance: {fileID: 4633899857828774980}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2166915a912a5904e9ee20366ae79348, type: 3}
+  m_Script: {fileID: 11500000, guid: 50f830f1a413b4f4ab6923f8b87fa2eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1001 &5002682542633238797
@@ -623,7 +628,7 @@ PrefabInstance:
         type: 3}
       propertyPath: specialAbility
       value: 
-      objectReference: {fileID: 4981214512327314679}
+      objectReference: {fileID: 6150612950911170739}
     - target: {fileID: 7594603170829108628, guid: 62ba26cf95997ba469d44a0b8a93bc48,
         type: 3}
       propertyPath: allyLayer.m_Bits

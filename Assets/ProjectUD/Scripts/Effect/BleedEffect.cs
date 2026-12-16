@@ -20,7 +20,6 @@ public class BleedEffect : TickStackEffect
     {
         //OnTick();
         Vfx.SetActive(true);
-        SoundManager.Instance.PlaySFX(bleedSound, target.transform.position);
 
         effectImage = target.ApplyEffectImage(iconSprite, true, stack);
 
@@ -32,12 +31,18 @@ public class BleedEffect : TickStackEffect
         target.AddInstantEffect(overBleedVfx);
         target.TakeDamage(20, null);
         SoundManager.Instance.PlaySFX(overBleedSound, target.transform.position);
+
+        Debug.Log("과다 출혈 발생");
     }
 
     protected override void OnTick()
     {
         target.TakeDamage(baseDamage + (damagePerStack * stack), null);
         float a = baseDamage + (damagePerStack * stack);
+
+        SoundManager.Instance.PlaySFX(bleedSound, target.transform.position);
+
+        Debug.Log("출혈 발생");
     }
 
     public override void OnRemove()
