@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UltEvents;
 using UnityEngine;
+using AYellowpaper.SerializedCollections;
+using Unity.VisualScripting;
 
 public class EnemyUnitSpawner : MonoBehaviour
 {
@@ -10,6 +12,8 @@ public class EnemyUnitSpawner : MonoBehaviour
     [SerializeField] private WaveManager waveManager;
     [SerializeField] private WaveDataLoader waveDataLoader;
     [SerializeField] private AllyUnitSpawner allyUnitSpawner;
+    [SerializeField] private SpawnGate[] spawnGates;
+
     private ObjectPoolWithList<UnitSpawnPoint> undeadSpawnPointPool;
     private ObjectPoolWithList<UnitSpawnPoint> enemySpawnPointPool;
 
@@ -29,17 +33,13 @@ public class EnemyUnitSpawner : MonoBehaviour
 
     private WaveData curWaveData;
 
-    [SerializeField] private Transform[] aSpawnPoints;
-    [SerializeField] private Transform[] bSpawnPoints;
-
 
     [SerializeField] private Transform spawnDirection;
     [SerializeField] private AudioClip enmeySpawnSfx;
     [SerializeField] private GameObject undeadSpawnPrefab;
     [SerializeField] private GameObject enemySpawnPrefab;
 
-    //[SerializeField] private AudioClip spawnProgressSfx;        // 적군 소환이 진행되는 동안 loop되는 사운드
-    //[SerializeField] private Dictionary<Transform, Transform[]> spawnPosDic = new Dictionary<Transform, Transform[]>();
+
 
 
     private int spawnCount; // 총 스폰 횟수
@@ -87,17 +87,17 @@ public class EnemyUnitSpawner : MonoBehaviour
                 EnemyUnitData enemyData = waveDataLoader.GetEnemyUniData(waveManager.CurWave - 1, spawnDataEnemyCount);
                 
                 Vector3 pos = Vector3.zero;
-                int randIndex = 0;
 
                 if (waveDataLoader.WaveDataList[waveManager.CurWave - 1][spawnDataEnemyCount].pos == "A")
                 {
-                    randIndex = Random.Range(0, aSpawnPoints.Length);
-                    pos = aSpawnPoints[randIndex].position;
+                    pos = spawnGates[0].SetSpawnPosition();
+
+                    //randIndex = Random.Range(0, aSpawnPoints.Length);
+                    //pos = aSpawnPoints[randIndex].position;
                 }
                 else
                 {
-                    randIndex = Random.Range(0, bSpawnPoints.Length);
-                    pos = bSpawnPoints[randIndex].position;
+                    pos = spawnGates[1].SetSpawnPosition();
                 }
                     
 
@@ -126,6 +126,12 @@ public class EnemyUnitSpawner : MonoBehaviour
                     //enemySpawnVfx.gameObject.SetActive(false);
                     isSpawnEnd = true;
                     spawnTimer = 0f;
+
+                    for (int i = 0; i < spawnGates.Length; i++)
+                    {
+                        spawnGates[i].StopSpawnProgressSFX();
+                        Debug.Log("스폰 진행음 종료");
+                    }
                 }
                 else
                 {
@@ -143,9 +149,8 @@ public class EnemyUnitSpawner : MonoBehaviour
             {
                 waveManager.SetWaveEnd();
                 isWaitingForSpawn = false;
-
-
             }
+
         }
     }
 
@@ -259,7 +264,12 @@ public class EnemyUnitSpawner : MonoBehaviour
         curWaveData = waveData;
         isSpawnEnd = false;
         isWaitingForSpawn = true;
-        //SoundManager.Instance.PlayLoopSFX(portalSfx);
+
+        for(int i = 0; i < spawnGates.Length; i++)
+        {
+            spawnGates[i].PlaySpawnProgressSFX();
+            Debug.Log("스폰 진행음 재생");
+        }
     }
 
     public void StopActivateEnemy()

@@ -7,7 +7,6 @@ public class HealEffect : TickEffect
     [Header("■ Heal Options")]
     [SerializeField] private GameObject vfx;
     [SerializeField] private float healRate;
-    [SerializeField] private AudioClip sfx;
 
     public override void Activate()
     {
@@ -27,7 +26,7 @@ public class HealEffect : TickEffect
     protected override void OnTick()
     {
         target.RecoveryHp(target.Maxhp * healRate);
-        SoundManager.Instance.PlaySFX(sfx, target.transform.position);
+        base.OnTick();
         Debug.Log($"대상 hp : {target.Maxhp}, 회복량 : {target.Maxhp * healRate}");
     }
 

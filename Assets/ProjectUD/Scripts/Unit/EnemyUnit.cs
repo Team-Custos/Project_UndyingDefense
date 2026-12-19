@@ -741,8 +741,6 @@ public class EnemyUnit : Unit
 
         targetUnit = null;
 
-        Debug.Log(state);
-
         //isAttackinFortress = true;
 
         modelAnimator.SetTrigger("ReadyGeneralSkill");

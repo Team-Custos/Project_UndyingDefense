@@ -14,8 +14,6 @@ public class InfernoEffect : TickEffect
     [Header("■ VFX")]
     [SerializeField] private GameObject vfx;
 
-    [Header("■ Sound")]
-    [SerializeField] private AudioClip infernoSound;
 
     private Collider[] hits = new Collider[10];
 
@@ -23,7 +21,6 @@ public class InfernoEffect : TickEffect
     public override void Activate()
     {
         vfx.SetActive(true);
-        SoundManager.Instance.PlaySFX(infernoSound, target.transform.position);
         effectImage = target.ApplyEffectImage(iconSprite, false, 0);
 
 
@@ -86,6 +83,7 @@ public class InfernoEffect : TickEffect
     protected override void OnTick()
     {
         target.TakeDamage(damage, null);
+        base.OnTick();
     }
 
     public override bool IsSameType(GameObject effectPrefab)

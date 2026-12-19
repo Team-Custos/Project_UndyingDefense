@@ -2,10 +2,8 @@ using AYellowpaper.SerializedCollections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
-using UltEvents;
 using ActiveType = SpecialAbility.ActiveType;
 using AttackType = AttackData.AttackType;
-using UnityEngine.XR;
 
 public abstract class Unit : MonoBehaviour
 {
@@ -468,7 +466,7 @@ public abstract class Unit : MonoBehaviour
 
         isSkillEffectAlreadyActivated = false;
 
-        skill.ActivateStartTimeEvent(this);
+        skill.Activate(this);
     }
 
     private void NotifyHpChanged()
@@ -1644,7 +1642,7 @@ public abstract class Unit : MonoBehaviour
     public GameObject AddVFX(GameObject vfx)
     {
         GameObject VFXobj = hitVFXPool.GetVFX(vfx, this);
-        VFXobj.SetActive(false);
+        VFXobj.SetActive(true);
 
         return VFXobj;
     }

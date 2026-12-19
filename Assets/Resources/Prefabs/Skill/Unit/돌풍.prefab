@@ -73,19 +73,15 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+  onAttackFortress:
+    _PersistentCalls: []
+  onSkillUse:
+    _PersistentCalls:
     - _Target: {fileID: 5559337073386126002}
       _MemberName: ShowVFX
       _PersistentArguments:
       - _Type: 14
         _Int: 0
-        _String: Unit, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-      - _Type: 14
-        _Int: 1
         _String: Unit, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         _X: 0
         _Y: 0
@@ -102,8 +98,13 @@ MonoBehaviour:
         _W: 0
         _Object: {fileID: 3978257903161228162, guid: c3833a4dd33ef0d49b6b6ed02cccd2bd,
           type: 3}
-  onAttackFortress:
-    _PersistentCalls: []
+      - _Type: 5
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
   targetRule: 0
-  animationStateTime: 0
   data: {fileID: 11400000, guid: 08100f6d07fa72b42b06553cdc297be4, type: 2}

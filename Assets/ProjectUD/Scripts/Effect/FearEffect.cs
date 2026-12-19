@@ -13,6 +13,8 @@ public class FearEffect : DurationEffect
         target.AddDamageTakenMult(damageTakenPercent);
         target.AddMental(mental);
 
+        base.Activate();
+
         effectImage = target.ApplyEffectImage(iconSprite, false, 0);
     }
 

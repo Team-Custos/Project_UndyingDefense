@@ -9,8 +9,6 @@ public class BleedEffect : TickStackEffect
     [SerializeField] private GameObject Vfx;
     [SerializeField] private GameObject overBleedVfx;
 
-    [Header("■ Sound")]
-    [SerializeField] private AudioClip bleedSound;
     [SerializeField] private AudioClip overBleedSound;
 
 
@@ -40,9 +38,8 @@ public class BleedEffect : TickStackEffect
         target.TakeDamage(baseDamage + (damagePerStack * stack), null);
         float a = baseDamage + (damagePerStack * stack);
 
-        SoundManager.Instance.PlaySFX(bleedSound, target.transform.position);
+        base.OnTick();
 
-        Debug.Log("출혈 발생");
     }
 
     public override void OnRemove()

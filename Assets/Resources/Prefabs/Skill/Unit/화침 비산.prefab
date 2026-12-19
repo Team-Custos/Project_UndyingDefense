@@ -96,5 +96,36 @@ MonoBehaviour:
         _Object: {fileID: 0}
   onAttackFortress:
     _PersistentCalls: []
+  onSkillUse:
+    _PersistentCalls:
+    - _Target: {fileID: 6005588856818494454}
+      _MemberName: ShowVFX
+      _PersistentArguments:
+      - _Type: 14
+        _Int: 0
+        _String: Unit, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 13
+        _Int: 0
+        _String: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 8453578732458935429, guid: 7fe4c6500f5c6b74b9ee2eec60e86ac5,
+          type: 3}
+      - _Type: 5
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
   targetRule: 0
   data: {fileID: 11400000, guid: 69a9d621ec23c3d40967f4c2f8da0e60, type: 2}

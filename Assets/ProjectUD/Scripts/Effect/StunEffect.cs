@@ -2,12 +2,14 @@ using UnityEngine;
 
 public class StunEffect : DurationEffect
 {
-    [SerializeField] private GameObject shockEffectPrefab; 
+    [SerializeField] private GameObject shockEffectPrefab;
 
     public override void Activate()
     {
         target.GetStun();
         transform.position = target.HeightPos.position;
+
+        base.Activate();
 
 
         effectImage = target.ApplyEffectImage(iconSprite, false, 0);

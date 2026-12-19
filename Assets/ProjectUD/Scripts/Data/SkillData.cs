@@ -15,8 +15,8 @@ public class SkillData : ScriptableObject
     [SerializeField] private AudioClip[] attackSFX;     // 이름 수정 -> activateSFX
     [SerializeField] private float activateTime;
 
-    [SerializeField] private GameObject startVFX;       // 스킬 사용 시 생성 될 VFX
-    [SerializeField] private AudioClip startSFX;       // 스킬 사용 시 재생 될 SFX 
+    [SerializeField] private GameObject startVFX;       // 스킬 시작 시 생성 될 VFX
+    [SerializeField] private AudioClip startSFX;       // 스킬 시작 시 재생 될 SFX 
 
 
     [Header("■ Effect")]
@@ -34,6 +34,7 @@ public class SkillData : ScriptableObject
     public float Range => range;
     public int ActiveMental => activeMental;
     public float ActivateTime => activateTime;
+
     public GameObject StartVFX => startVFX;
     public AudioClip StartSFX => startSFX;
 

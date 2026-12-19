@@ -56,6 +56,7 @@ public class UndeadSpawnAbility : SpecialAbility
         spawnPoint.transform.position = target.transform.position;
         spawnPoint.gameObject.SetActive(true);
         spawnPoint.Initialize(enemy);
+        spawnPoint.PlaySpawnSFX();
 
 
         Debug.Log($"{enemyUnitData.Id} : 곧 소환 됨");

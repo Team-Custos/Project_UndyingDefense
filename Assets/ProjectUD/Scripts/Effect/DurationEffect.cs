@@ -16,6 +16,7 @@ public abstract class DurationEffect : MonoBehaviour
     [SerializeField] protected string id;
     [SerializeField] protected string effectName;
     [SerializeField] protected Sprite iconSprite;
+    [SerializeField] protected AudioClip sfx;
 
     [Header("■ Options")]
     [SerializeField] protected float duration;
@@ -57,6 +58,7 @@ public abstract class DurationEffect : MonoBehaviour
     public virtual void Reapply(GameObject effectPrefab) // 효과를 재적용하는 함수.
     {
         durationCheck = 0f;
+        PlayEffectSFX();
     }
 
     protected virtual void Update()
@@ -71,7 +73,10 @@ public abstract class DurationEffect : MonoBehaviour
 
     }
 
-    public abstract void Activate();
+    public virtual void Activate()
+    {
+        PlayEffectSFX();
+    }
     public abstract void OnRemove();
 
     public virtual void Remove()  // 지속시간 또는 최대 스텍 달성시 제거
@@ -100,5 +105,10 @@ public abstract class DurationEffect : MonoBehaviour
 
         pool.List.Remove(this);
         pool.Pool.Release(this);
+    }
+
+    protected void PlayEffectSFX()
+    {
+        SoundManager.Instance.PlaySFX(sfx, transform.position);
     }
 }

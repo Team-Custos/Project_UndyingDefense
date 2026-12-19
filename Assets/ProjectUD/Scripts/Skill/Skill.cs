@@ -44,20 +44,20 @@ public abstract class SkillBase : MonoBehaviour // 모든 스킬의 부모 클�
     public TargetRule GetTargetRule() => targetRule;
 
     public void ActivateCoolTime(bool OnOff)
-    { 
+    {
         isCoolTimeOn = OnOff; // 쿨타임을 사용할지 말지 결정하는 변수
     }
 
-    public void Activate(Unit unit)
-    {
-        coolTimeCheck -= Data.CoolTime;
-        if (onActivate != null)
-        {
-            onActivate.Invoke(unit, null);
-            PlaySkillSFX();
-        }
-            
-    }
+    //public void Activate(Unit unit)
+    //{
+    //    coolTimeCheck -= Data.CoolTime;
+    //    if (onActivate != null)
+    //    {
+    //        onActivate.Invoke(unit, null);
+    //        PlaySkillSFX();
+    //    }
+
+    //}
 
     public void Activate(Unit unit, Unit target)
     {
@@ -67,7 +67,7 @@ public abstract class SkillBase : MonoBehaviour // 모든 스킬의 부모 클�
             onActivate.Invoke(unit, target);
             PlaySkillSFX();
         }
-            
+
     }
 
     public void Activate(Unit unit, Fortress fortress)
@@ -77,7 +77,7 @@ public abstract class SkillBase : MonoBehaviour // 모든 스킬의 부모 클�
             onAttackFortress.Invoke(unit, fortress);
     }
 
-    public void ActivateStartTimeEvent(Unit unit)
+    public void Activate(Unit unit)
     {
         if (onSkillUse != null)
             onSkillUse.Invoke(unit);
@@ -193,4 +193,19 @@ public abstract class SkillBase : MonoBehaviour // 모든 스킬의 부모 클�
         // 배열이 확장되었으므로 재탐색 필요
         return true;
     }
+
+
+    public void ShowVFX(Unit unit, GameObject vfxPrefab, Transform transform)
+    {
+        GameObject vfx = unit.AddVFX(vfxPrefab);
+
+        vfx.transform.rotation = unit.transform.rotation;
+        vfx.transform.position = transform.position;
+    }
+
+    //public void ShowVFX(Unit unit, GameObject vfxPrefab, float angle)
+    //{
+    //    GameObject vfx = unit.AddVFX(vfxPrefab);
+
+    //}
 }

@@ -153,7 +153,7 @@ public class SoundManager : Singleton<SoundManager>
             return;
 
         audioSource.Stop();
-        audioSource.loop = false;
+        //audioSource.loop = false;
         audioSource.clip = null;
     }
 

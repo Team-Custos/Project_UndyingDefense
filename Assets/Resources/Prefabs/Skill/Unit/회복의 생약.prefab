@@ -65,12 +65,8 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-  onAttackFortress:
-    _PersistentCalls: []
-  onSkillUse:
-    _PersistentCalls:
     - _Target: {fileID: -8998121551933104840}
-      _MemberName: ShowStartTimeVFX
+      _MemberName: ShowVFX
       _PersistentArguments:
       - _Type: 14
         _Int: 0
@@ -80,6 +76,10 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
+  onAttackFortress:
+    _PersistentCalls: []
+  onSkillUse:
+    _PersistentCalls: []
   targetRule: 0
   data: {fileID: 11400000, guid: 2077d3e18a775164ba06e152bf2af746, type: 2}
   targetLayerMask:

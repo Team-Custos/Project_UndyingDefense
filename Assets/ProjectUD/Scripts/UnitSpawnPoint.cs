@@ -17,6 +17,8 @@ public class UnitSpawnPoint : MonoBehaviour
     [SerializeField] private string spawnUnitState;
     private ObjectPoolWithList<UnitSpawnPoint> pool;
 
+    public AudioClip SpawnSFX => SpawnSFX;
+
 
     // 소환 시 공통 변수 초기화
     public void Initialize(Unit unit)
@@ -63,7 +65,13 @@ public class UnitSpawnPoint : MonoBehaviour
         unit.gameObject.SetActive(true);
         unit.SetSpawnState(spawnUnitState);
 
-        SoundManager.Instance.PlaySFX(spawnSFX, unit.transform.position);
+        //SoundManager.Instance.PlaySFX(spawnSFX, unit.transform.position);
+    }
+
+    public void PlaySpawnSFX()
+    {
+        if(spawnSFX != null)
+            SoundManager.Instance.PlaySFX(spawnSFX, transform.position);
     }
 
 

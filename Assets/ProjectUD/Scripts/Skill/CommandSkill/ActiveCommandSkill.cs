@@ -149,9 +149,12 @@ public class ActiveCommandSkill : CommandSkill//ayo_0117
         coolTimeCheck -= Data.CoolTime;
     }
 
-    public void AreaAttack(Transform pivotTarget) // lopo_0122 
+    public void PoisonArea(Transform pivotTarget) // lopo_0122 
     {
         GameObject PosionArea = Instantiate(poisonArea.gameObject, pivotTarget.position, Quaternion.identity);
+
+        SoundManager.Instance.PlaySFX(Data.StartSFX, PosionArea.transform.position);
+
         //poisonArea.Activate();
         Destroy(PosionArea, lifeTime);
 
@@ -327,7 +330,7 @@ public class ActiveCommandSkill : CommandSkill//ayo_0117
                             }
                         case "CSkillA006":  // 맹독 살포
                             {
-                                AreaAttack(hit.transform);
+                                PoisonArea(hit.transform);
                                 break;
                             }
                     }

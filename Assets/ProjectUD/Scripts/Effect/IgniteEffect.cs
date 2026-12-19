@@ -10,8 +10,6 @@ public class IgniteEffect : TickStackEffect
     [SerializeField] private GameObject Vfx;
     [SerializeField] private GameObject infernoVfx;
 
-    [Header("■ Sound")]
-    [SerializeField] private AudioClip igniteSound;
 
 
 
@@ -34,12 +32,12 @@ public class IgniteEffect : TickStackEffect
     public override void Activate() 
     {
         Vfx.SetActive(true);
-        SoundManager.Instance.PlaySFX(igniteSound, target.transform.position);
         effectImage = target.ApplyEffectImage(iconSprite, false, stack);
     }
     protected override void OnTick()
     {
         target.TakeDamage(damagePerStack, null);
+        base.OnTick();
     }
 
     public override void OnRemove() 

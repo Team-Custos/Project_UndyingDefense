@@ -183,6 +183,8 @@ public class AllyUnitSpawner : MonoBehaviour, IInputClick, IInputUnitSpawn
         Transform transform, Tile tile, EffectImagePool poolEffectImage, WaveManager waveManager)
     {
         UnitStats unitStats = unitDataLoader.GetUnitDataById(upgradeUnit.UnitId);
+        upgradeUnit.gameObject.SetActive(true);
+
         upgradeUnit.SetUnitStats(unitStats);
         upgradeUnit.Initialize(allyUnitData, upgradeUnitPoolsDic[allyUnitPrefab], this, waveManager);
         upgradeUnit.Initialize();
@@ -195,10 +197,9 @@ public class AllyUnitSpawner : MonoBehaviour, IInputClick, IInputUnitSpawn
         upgradeUnit.transform.position = transform.position;
         upgradeUnit.transform.rotation = transform.rotation;
 
-        upgradeUnit.gameObject.SetActive(true);
         upgradeUnit.UnitGrid.SetTargetTile(tile);
 
-        upgradeUnit.SetIdleState();
+        //upgradeUnit.SetIdleState();
 
     }
 

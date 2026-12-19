@@ -33,9 +33,9 @@ public class AllyUnit : Unit
         SPECIALSKILL,
         STUN,
         DEAD,
-
         GeneralSkillReady,
-        SpecialSkillReady
+        SpecialSkillReady,
+        UPGRADE
     }
 
     private AllyUnitData data;
@@ -170,6 +170,25 @@ public class AllyUnit : Unit
 
         switch (state)
         {
+            case State.UPGRADE:
+                {
+                    if (stateDuration <= 0f)
+                        return;
+
+                    if (stateDurationCheck < stateDuration)
+                    {
+                        stateDurationCheck += Time.deltaTime;
+                        Debug.Log("업그레이드 상태");
+                    }
+                    else
+                    {
+                        SetIdleState();
+                        InitializeStateDuration();
+                    }
+
+                    break;
+                }
+
             case State.GeneralSkillReady:
             case State.SpecialSkillReady:
                 {
@@ -882,35 +901,38 @@ public class AllyUnit : Unit
 
             GameObject obj = upgradeUnitData.Prefab;
 
-            AllyUnit upgradedUnit = spawner.CreateUpgradeUnit(obj, (AllyUnitData)upgradeUnitData, transform, unitGrid.TargetTile);
-            upgradedUnit.mode = mode;
+            AllyUnit upgradeUnit = spawner.CreateUpgradeUnit(obj, (AllyUnitData)upgradeUnitData, transform, unitGrid.TargetTile);
+            upgradeUnit.mode = mode;
 
             if (mode == Mode.SEIGE)
             {
-                upgradedUnit.navAgent.enabled = false;
+                upgradeUnit.navAgent.enabled = false;
 
-                upgradedUnit.navObstacle.transform.rotation = Quaternion.Euler(0, 90, 0);
-                upgradedUnit.navObstacle.enabled = true;
-                upgradedUnit.siegeModeVFx.SetActive(true);
+                upgradeUnit.navObstacle.transform.rotation = Quaternion.Euler(0, 90, 0);
+                upgradeUnit.navObstacle.enabled = true;
+                upgradeUnit.siegeModeVFx.SetActive(true);
             }
             else
             {
-                upgradedUnit.navAgent.enabled = true;
-                upgradedUnit.navObstacle.enabled = false;
-                upgradedUnit.freeModeState = FreeModeState.COMBAT;
-                upgradedUnit.siegeModeVFx.SetActive(false);
+                upgradeUnit.navAgent.enabled = true;
+                upgradeUnit.navObstacle.enabled = false;
+                upgradeUnit.freeModeState = FreeModeState.COMBAT;
+                upgradeUnit.siegeModeVFx.SetActive(false);
             }
+
+            upgradeUnit.state = State.UPGRADE;
+            upgradeUnit.modelAnimator.SetTrigger("Upgrade");
 
             RemoveAllEffect();
 
             if (isSelected)
             {
                 isSelected = false;
-                upgradedUnit.isSelected = true;
+                upgradeUnit.isSelected = true;
 
 
                 if (selectedUnitManager != null)
-                    selectedUnitManager.OnSelectedUnitUpgraded(this, upgradedUnit);
+                    selectedUnitManager.OnSelectedUnitUpgraded(this, upgradeUnit);
 
             }
 

@@ -5,7 +5,6 @@ public class PoisonEffect : TickEffect
     [Header("■ Poison Options")]
     [SerializeField] private GameObject vfx;
     [SerializeField] private float hpPercentDamage;
-    [SerializeField] private AudioClip sfx;
 
     public override void Activate() 
     {
@@ -24,7 +23,7 @@ public class PoisonEffect : TickEffect
     protected override void OnTick()
     {
         target.TakeDamage(target.Maxhp * hpPercentDamage * 0.01f, null);
-        SoundManager.Instance.PlaySFX(sfx, target.transform.position);
+        base.OnTick();
     }
 
 

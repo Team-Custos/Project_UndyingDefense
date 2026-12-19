@@ -12,16 +12,16 @@ public class PoolAudioSource : MonoBehaviour
     public void Initialize(SoundManager soundManager)
     {
         this.soundManager = soundManager;
+        enabled = false;
     }
 
     private void Update()
     {
         if (!audioSource.loop && !audioSource.isPlaying)     // 오디오 재생 종료
         {
-            soundManager.ReturnAudioSource(audioSource);
-            audioSource.clip = null;
             enabled = false;
-            
+            audioSource.clip = null;
+            soundManager.ReturnAudioSource(audioSource);
         }
     }
 

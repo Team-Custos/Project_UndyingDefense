@@ -261,11 +261,27 @@ PrefabInstance:
       propertyPath: m_Name
       value: "2\uD2F0\uC5B4 \uD3EC\uC218 \uD654\uC2B9\uCD1D \uBAA8\uB378"
       objectReference: {fileID: 0}
+    - target: {fileID: 4041215410894772354, guid: 2002bf9c67638254ca23bef8436ce5dd,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4041215410894772354, guid: 2002bf9c67638254ca23bef8436ce5dd,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -5.56
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2002bf9c67638254ca23bef8436ce5dd, type: 3}
+--- !u!4 &2281944604121141093 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4041215410894772354, guid: 2002bf9c67638254ca23bef8436ce5dd,
+    type: 3}
+  m_PrefabInstance: {fileID: 2863814956874536935}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &3831960180415702462 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1338567432833053273, guid: 2002bf9c67638254ca23bef8436ce5dd,
@@ -333,11 +349,16 @@ PrefabInstance:
     - target: {fileID: 6005588856818494454, guid: f34d7c1098638194b9154e5562d2b906,
         type: 3}
       propertyPath: onAttackFortress._PersistentCalls.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6005588856818494454, guid: f34d7c1098638194b9154e5562d2b906,
         type: 3}
       propertyPath: onAttackFortress._PersistentCalls.Array.data[0]._Target
+      value: 
+      objectReference: {fileID: 4117505575465288844}
+    - target: {fileID: 6005588856818494454, guid: f34d7c1098638194b9154e5562d2b906,
+        type: 3}
+      propertyPath: onAttackFortress._PersistentCalls.Array.data[1]._Target
       value: 
       objectReference: {fileID: 4117505575465288844}
     - target: {fileID: 6005588856818494454, guid: f34d7c1098638194b9154e5562d2b906,
@@ -347,13 +368,33 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6005588856818494454, guid: f34d7c1098638194b9154e5562d2b906,
         type: 3}
+      propertyPath: onAttackFortress._PersistentCalls.Array.data[1]._MemberName
+      value: ShowVFX
+      objectReference: {fileID: 0}
+    - target: {fileID: 6005588856818494454, guid: f34d7c1098638194b9154e5562d2b906,
+        type: 3}
       propertyPath: onAttackFortress._PersistentCalls.Array.data[0]._PersistentArguments.Array.size
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6005588856818494454, guid: f34d7c1098638194b9154e5562d2b906,
         type: 3}
+      propertyPath: onAttackFortress._PersistentCalls.Array.data[1]._PersistentArguments.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6005588856818494454, guid: f34d7c1098638194b9154e5562d2b906,
+        type: 3}
+      propertyPath: onActivate._PersistentCalls.Array.data[1]._PersistentArguments.Array.data[2]._Object
+      value: 
+      objectReference: {fileID: 2281944604121141093}
+    - target: {fileID: 6005588856818494454, guid: f34d7c1098638194b9154e5562d2b906,
+        type: 3}
       propertyPath: onAttackFortress._PersistentCalls.Array.data[0]._PersistentArguments.Array.data[1]._Int
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6005588856818494454, guid: f34d7c1098638194b9154e5562d2b906,
+        type: 3}
+      propertyPath: onAttackFortress._PersistentCalls.Array.data[1]._PersistentArguments.Array.data[1]._Int
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6005588856818494454, guid: f34d7c1098638194b9154e5562d2b906,
         type: 3}
@@ -367,6 +408,21 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6005588856818494454, guid: f34d7c1098638194b9154e5562d2b906,
         type: 3}
+      propertyPath: onAttackFortress._PersistentCalls.Array.data[1]._PersistentArguments.Array.data[0]._Type
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 6005588856818494454, guid: f34d7c1098638194b9154e5562d2b906,
+        type: 3}
+      propertyPath: onAttackFortress._PersistentCalls.Array.data[1]._PersistentArguments.Array.data[1]._Type
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 6005588856818494454, guid: f34d7c1098638194b9154e5562d2b906,
+        type: 3}
+      propertyPath: onAttackFortress._PersistentCalls.Array.data[1]._PersistentArguments.Array.data[2]._Type
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 6005588856818494454, guid: f34d7c1098638194b9154e5562d2b906,
+        type: 3}
       propertyPath: onAttackFortress._PersistentCalls.Array.data[0]._PersistentArguments.Array.data[0]._String
       value: Unit, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       objectReference: {fileID: 0}
@@ -374,6 +430,34 @@ PrefabInstance:
         type: 3}
       propertyPath: onAttackFortress._PersistentCalls.Array.data[0]._PersistentArguments.Array.data[1]._String
       value: Fortress, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      objectReference: {fileID: 0}
+    - target: {fileID: 6005588856818494454, guid: f34d7c1098638194b9154e5562d2b906,
+        type: 3}
+      propertyPath: onAttackFortress._PersistentCalls.Array.data[1]._PersistentArguments.Array.data[0]._String
+      value: Unit, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      objectReference: {fileID: 0}
+    - target: {fileID: 6005588856818494454, guid: f34d7c1098638194b9154e5562d2b906,
+        type: 3}
+      propertyPath: onAttackFortress._PersistentCalls.Array.data[1]._PersistentArguments.Array.data[1]._Object
+      value: 
+      objectReference: {fileID: 5602911279664905591, guid: 76513e5d2c50964428a7721c53b87adb,
+        type: 3}
+    - target: {fileID: 6005588856818494454, guid: f34d7c1098638194b9154e5562d2b906,
+        type: 3}
+      propertyPath: onAttackFortress._PersistentCalls.Array.data[1]._PersistentArguments.Array.data[1]._String
+      value: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      objectReference: {fileID: 0}
+    - target: {fileID: 6005588856818494454, guid: f34d7c1098638194b9154e5562d2b906,
+        type: 3}
+      propertyPath: onAttackFortress._PersistentCalls.Array.data[1]._PersistentArguments.Array.data[2]._Object
+      value: 
+      objectReference: {fileID: 2281944604121141093}
+    - target: {fileID: 6005588856818494454, guid: f34d7c1098638194b9154e5562d2b906,
+        type: 3}
+      propertyPath: onAttackFortress._PersistentCalls.Array.data[1]._PersistentArguments.Array.data[2]._String
+      value: UnityEngine.Transform, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
       objectReference: {fileID: 0}
     - target: {fileID: 8675126071776639299, guid: f34d7c1098638194b9154e5562d2b906,
         type: 3}
@@ -541,6 +625,11 @@ PrefabInstance:
       propertyPath: onAttackFortress._PersistentCalls.Array.size
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1742095992545751518, guid: 14009c1430135da499713e86a1fce903,
+        type: 3}
+      propertyPath: onActivate._PersistentCalls.Array.data[1]._PersistentArguments.Array.data[2]._Object
+      value: 
+      objectReference: {fileID: 2281944604121141093}
     - target: {fileID: 3679780779344143211, guid: 14009c1430135da499713e86a1fce903,
         type: 3}
       propertyPath: m_Name

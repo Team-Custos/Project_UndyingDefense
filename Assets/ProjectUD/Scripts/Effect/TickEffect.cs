@@ -32,5 +32,8 @@ public abstract class TickEffect : DurationEffect
         tickTimeCheck = 0f;
     }
 
-    protected abstract void OnTick();
+    protected virtual void OnTick()
+    {
+        PlayEffectSFX();
+    }
 }

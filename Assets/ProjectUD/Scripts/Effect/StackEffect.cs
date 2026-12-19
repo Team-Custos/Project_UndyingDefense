@@ -30,6 +30,7 @@ public abstract class StackEffect : DurationEffect
 
     public override void Activate()
     {
+        base.Activate();
         stack++;
         OnStack();
     }

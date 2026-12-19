@@ -19,7 +19,7 @@ public class ShockEffect : StackEffect
         target.AddMoveSpeedMult(moveSpeedPercent);
         target.AddAttackSpeedMult(attackSpeedPercent);
 
-        if(currentVfx != null)
+        if (currentVfx != null)
             currentVfx.SetActive(false);
 
         currentVfx = Vfx[stack - 1];
