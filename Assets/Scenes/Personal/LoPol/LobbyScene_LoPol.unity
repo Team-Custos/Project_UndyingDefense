@@ -605,6 +605,82 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 48501771}
   m_CullTransparentMesh: 1
+--- !u!1 &49598371
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 49598372}
+  - component: {fileID: 49598374}
+  - component: {fileID: 49598373}
+  m_Layer: 0
+  m_Name: DIA_main02_AfterTutorial_D
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &49598372
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49598371}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1225665815}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &49598373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49598371}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6133c93deb2372a4eb6732197271f2ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterData: {fileID: 11400000, guid: 60108edc0259fb54a8c6fe237e4c91fa, type: 2}
+  id: DIA_main02_lineD
+  tableName: Dialogue_Main02
+--- !u!114 &49598374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49598371}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa48c3cb430587e4b987cd6a3b0c890f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  array:
+  - {fileID: 49598373}
+  nextEvent:
+    _PersistentCalls:
+    - _Target: {fileID: 1985498938}
+      _MemberName: ShowChoiceArray
+      _PersistentArguments:
+      - _Type: 13
+        _Int: 0
+        _String: ChoiceArray, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+          PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 890691321}
 --- !u!114 &51212950 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8108908100054450351, guid: 042e8046d5c173747accdb8b6927d9a2,
@@ -2548,8 +2624,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   characterData: {fileID: 11400000, guid: 60108edc0259fb54a8c6fe237e4c91fa, type: 2}
-  id: DIA_main08_line
-  tableName: Dialogue_Main08
+  id: DIA_end01_lineA
+  tableName: Dialogue_End01
 --- !u!114 &165384402
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2566,9 +2642,18 @@ MonoBehaviour:
   - {fileID: 165384401}
   nextEvent:
     _PersistentCalls:
-    - _Target: {fileID: 1225665816}
-      _MemberName: EndDialogue
-      _PersistentArguments: []
+    - _Target: {fileID: 1985498938}
+      _MemberName: ShowChoiceArray
+      _PersistentArguments:
+      - _Type: 13
+        _Int: 0
+        _String: ChoiceArray, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+          PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 1562516972}
 --- !u!1 &174589583 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4412170819678940930, guid: 042e8046d5c173747accdb8b6927d9a2,
@@ -3280,7 +3365,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   characterData: {fileID: 11400000, guid: 60108edc0259fb54a8c6fe237e4c91fa, type: 2}
-  id: DIA_main04_line
+  id: DIA_main04_lineA
   tableName: Dialogue_Main04
 --- !u!114 &244540975
 MonoBehaviour:
@@ -3298,9 +3383,18 @@ MonoBehaviour:
   - {fileID: 244540974}
   nextEvent:
     _PersistentCalls:
-    - _Target: {fileID: 1540953620}
-      _MemberName: ShowWinUiryeongDialogue
-      _PersistentArguments: []
+    - _Target: {fileID: 1985498938}
+      _MemberName: ShowChoiceArray
+      _PersistentArguments:
+      - _Type: 13
+        _Int: 0
+        _String: ChoiceArray, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+          PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 1228359896}
 --- !u!114 &245343406 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7183955632460420888, guid: e5039d00aeaaae6488c88b3aeed7ca04,
@@ -5640,11 +5734,35 @@ MonoBehaviour:
     m_ActionId: 0d94061c-c6b6-4cbb-ac27-6449da9c2051
     m_ActionName: Player/OnSpace[/Keyboard/space]
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 346775373}
+        m_TargetAssemblyTypeName: PlayerInputEventManager, Assembly-CSharp
+        m_MethodName: OnUpArrow
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 744ce468-10fd-4cb6-8053-461eefea86e0
     m_ActionName: Player/OnUpArrow[/Keyboard/upArrow]
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 346775373}
+        m_TargetAssemblyTypeName: PlayerInputEventManager, Assembly-CSharp
+        m_MethodName: OnDownArrow
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: df033ef9-d128-4cfa-809e-f0b3e4e76148
     m_ActionName: Player/OnDownArrow[/Keyboard/downArrow]
   - m_PersistentCalls:
@@ -7464,38 +7582,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   choiceArray:
-  - choiceID: CH001
-    localTableName: 
+  - choiceID: DIA_main01_A9
+    localTableName: Dialogue_Main01
     nextEvent:
       _PersistentCalls:
+      - _Target: {fileID: 1985498938}
+        _MemberName: EndChoiceUI
+        _PersistentArguments: []
       - _Target: {fileID: 1225665816}
-        _MemberName: ShowDialogue
-        _PersistentArguments:
-        - _Type: 13
-          _Int: 0
-          _String: SpeakingArray, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-            PublicKeyToken=null
-          _X: 0
-          _Y: 0
-          _Z: 0
-          _W: 0
-          _Object: {fileID: 686461379}
-  - choiceID: CH002
-    localTableName: 
-    nextEvent:
-      _PersistentCalls:
-      - _Target: {fileID: 1225665816}
-        _MemberName: ShowDialogue
-        _PersistentArguments:
-        - _Type: 13
-          _Int: 0
-          _String: SpeakingArray, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-            PublicKeyToken=null
-          _X: 0
-          _Y: 0
-          _Z: 0
-          _W: 0
-          _Object: {fileID: 1435160610}
+        _MemberName: EndDialogue
+        _PersistentArguments: []
 --- !u!4 &486486627
 Transform:
   m_ObjectHideFlags: 0
@@ -9366,67 +9462,6 @@ RectTransform:
     type: 3}
   m_PrefabInstance: {fileID: 574895403}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &579286474
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 579286475}
-  - component: {fileID: 579286476}
-  m_Layer: 0
-  m_Name: Main05_ChoiceArray
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &579286475
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 579286474}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1985498939}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &579286476
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 579286474}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aaecb9977e5898d409ebd6bd48bd48f5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  choiceArray:
-  - choiceID: "\uC544\uC774\uB514\uC785\uB825"
-    localTableName: 
-    nextEvent:
-      _PersistentCalls:
-      - _Target: {fileID: 1225665816}
-        _MemberName: ShowDialogue
-        _PersistentArguments:
-        - _Type: 13
-          _Int: 0
-          _String: SpeakingArray, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-            PublicKeyToken=null
-          _X: 0
-          _Y: 0
-          _Z: 0
-          _W: 0
-          _Object: {fileID: 686461379}
 --- !u!224 &592782677 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7431245880488138547, guid: 633496a625f89a3468189c55c112e342,
@@ -10658,7 +10693,7 @@ GameObject:
   - component: {fileID: 686461379}
   - component: {fileID: 686461380}
   m_Layer: 0
-  m_Name: DIA_main02_AfterTutorial
+  m_Name: DIA_main02_AfterTutorial_A
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10680,9 +10715,18 @@ MonoBehaviour:
   - {fileID: 686461380}
   nextEvent:
     _PersistentCalls:
-    - _Target: {fileID: 1540953620}
-      _MemberName: ShowWinTutorialDialogue
-      _PersistentArguments: []
+    - _Target: {fileID: 1985498938}
+      _MemberName: ShowChoiceArray
+      _PersistentArguments:
+      - _Type: 13
+        _Int: 0
+        _String: ChoiceArray, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+          PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 908061189}
 --- !u!114 &686461380
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10696,7 +10740,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   characterData: {fileID: 11400000, guid: 60108edc0259fb54a8c6fe237e4c91fa, type: 2}
-  id: DIA_main02_line
+  id: DIA_main02_lineA
   tableName: Dialogue_Main02
 --- !u!4 &686461381
 Transform:
@@ -11803,22 +11847,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   choiceArray:
-  - choiceID: "\uC544\uC774\uB514\uC785\uB825"
-    localTableName: 
+  - choiceID: DIA_main07_A9
+    localTableName: Dialogue_Main07
     nextEvent:
       _PersistentCalls:
+      - _Target: {fileID: 1985498938}
+        _MemberName: EndChoiceUI
+        _PersistentArguments: []
       - _Target: {fileID: 1225665816}
-        _MemberName: ShowDialogue
-        _PersistentArguments:
-        - _Type: 13
-          _Int: 0
-          _String: SpeakingArray, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-            PublicKeyToken=null
-          _X: 0
-          _Y: 0
-          _Z: 0
-          _W: 0
-          _Object: {fileID: 686461379}
+        _MemberName: EndDialogue
+        _PersistentArguments: []
 --- !u!1 &766232499
 GameObject:
   m_ObjectHideFlags: 0
@@ -13176,10 +13214,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   choiceArray:
-  - choiceID: "\uC544\uC774\uB514\uC785\uB825"
-    localTableName: 
+  - choiceID: DIA_main07_A1
+    localTableName: Dialogue_Main07
     nextEvent:
       _PersistentCalls:
+      - _Target: {fileID: 1985498938}
+        _MemberName: EndChoiceUI
+        _PersistentArguments: []
       - _Target: {fileID: 1225665816}
         _MemberName: ShowDialogue
         _PersistentArguments:
@@ -13191,7 +13232,26 @@ MonoBehaviour:
           _Y: 0
           _Z: 0
           _W: 0
-          _Object: {fileID: 686461379}
+          _Object: {fileID: 1502518287}
+  - choiceID: DIA_main07_A2
+    localTableName: Dialogue_Main07
+    nextEvent:
+      _PersistentCalls:
+      - _Target: {fileID: 1985498938}
+        _MemberName: EndChoiceUI
+        _PersistentArguments: []
+      - _Target: {fileID: 1225665816}
+        _MemberName: ShowDialogue
+        _PersistentArguments:
+        - _Type: 13
+          _Int: 0
+          _String: SpeakingArray, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+            PublicKeyToken=null
+          _X: 0
+          _Y: 0
+          _Z: 0
+          _W: 0
+          _Object: {fileID: 1502518287}
 --- !u!1001 &853859699
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13867,7 +13927,7 @@ GameObject:
   - component: {fileID: 890691320}
   - component: {fileID: 890691321}
   m_Layer: 0
-  m_Name: Main02_1_ChoiceArray
+  m_Name: Main02_ChoiceArray_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13901,22 +13961,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   choiceArray:
-  - choiceID: "\uC544\uC774\uB514\uC785\uB825"
-    localTableName: 
+  - choiceID: DIA_main02_A9
+    localTableName: Dialogue_Main02
     nextEvent:
       _PersistentCalls:
-      - _Target: {fileID: 1225665816}
-        _MemberName: ShowDialogue
-        _PersistentArguments:
-        - _Type: 13
-          _Int: 0
-          _String: SpeakingArray, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-            PublicKeyToken=null
-          _X: 0
-          _Y: 0
-          _Z: 0
-          _W: 0
-          _Object: {fileID: 686461379}
+      - _Target: {fileID: 1985498938}
+        _MemberName: EndChoiceUI
+        _PersistentArguments: []
+      - _Target: {fileID: 1540953620}
+        _MemberName: ShowWinTutorialDialogue
+        _PersistentArguments: []
 --- !u!224 &895855967 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 774697828040702026, guid: f8c501bd4a8491a418f1abff3f7debef,
@@ -13970,7 +14024,7 @@ GameObject:
   - component: {fileID: 908061188}
   - component: {fileID: 908061189}
   m_Layer: 0
-  m_Name: Main02_2_ChoiceArray
+  m_Name: Main02_ChoiceArray_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14004,10 +14058,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   choiceArray:
-  - choiceID: "\uC544\uC774\uB514\uC785\uB825"
-    localTableName: 
+  - choiceID: DIA_main02_A1
+    localTableName: Dialogue_Main02
     nextEvent:
       _PersistentCalls:
+      - _Target: {fileID: 1985498938}
+        _MemberName: EndChoiceUI
+        _PersistentArguments: []
       - _Target: {fileID: 1225665816}
         _MemberName: ShowDialogue
         _PersistentArguments:
@@ -14019,7 +14076,26 @@ MonoBehaviour:
           _Y: 0
           _Z: 0
           _W: 0
-          _Object: {fileID: 686461379}
+          _Object: {fileID: 958803906}
+  - choiceID: DIA_main02_A2
+    localTableName: Dialogue_Main02
+    nextEvent:
+      _PersistentCalls:
+      - _Target: {fileID: 1985498938}
+        _MemberName: EndChoiceUI
+        _PersistentArguments: []
+      - _Target: {fileID: 1225665816}
+        _MemberName: ShowDialogue
+        _PersistentArguments:
+        - _Type: 13
+          _Int: 0
+          _String: SpeakingArray, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+            PublicKeyToken=null
+          _X: 0
+          _Y: 0
+          _Z: 0
+          _W: 0
+          _Object: {fileID: 2028658935}
 --- !u!1 &912068245
 GameObject:
   m_ObjectHideFlags: 0
@@ -14811,6 +14887,82 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 618925766}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &958803903
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 958803904}
+  - component: {fileID: 958803906}
+  - component: {fileID: 958803905}
+  m_Layer: 0
+  m_Name: DIA_main02_AfterTutorial_B
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &958803904
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 958803903}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1225665815}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &958803905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 958803903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6133c93deb2372a4eb6732197271f2ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterData: {fileID: 11400000, guid: 60108edc0259fb54a8c6fe237e4c91fa, type: 2}
+  id: DIA_main02_lineB
+  tableName: Dialogue_Main02
+--- !u!114 &958803906
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 958803903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa48c3cb430587e4b987cd6a3b0c890f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  array:
+  - {fileID: 958803905}
+  nextEvent:
+    _PersistentCalls:
+    - _Target: {fileID: 1225665816}
+      _MemberName: ShowDialogue
+      _PersistentArguments:
+      - _Type: 13
+        _Int: 0
+        _String: SpeakingArray, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+          PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 49598374}
 --- !u!1 &971492518
 GameObject:
   m_ObjectHideFlags: 0
@@ -17351,6 +17503,61 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1138178356}
   m_CullTransparentMesh: 1
+--- !u!1 &1144672487
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1144672488}
+  - component: {fileID: 1144672489}
+  m_Layer: 0
+  m_Name: Main05_ChoiceArray
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1144672488
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1144672487}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1985498939}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1144672489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1144672487}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aaecb9977e5898d409ebd6bd48bd48f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  choiceArray:
+  - choiceID: DIA_main05_A9
+    localTableName: Dialogue_Main05
+    nextEvent:
+      _PersistentCalls:
+      - _Target: {fileID: 1985498938}
+        _MemberName: EndChoiceUI
+        _PersistentArguments: []
+      - _Target: {fileID: 1225665816}
+        _MemberName: EndDialogue
+        _PersistentArguments: []
 --- !u!1 &1144728649
 GameObject:
   m_ObjectHideFlags: 0
@@ -17899,7 +18106,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   characterData: {fileID: 11400000, guid: 60108edc0259fb54a8c6fe237e4c91fa, type: 2}
-  id: DIA_main03_line
+  id: DIA_main03_lineA
   tableName: Dialogue_Main03
 --- !u!114 &1200128837
 MonoBehaviour:
@@ -17917,9 +18124,18 @@ MonoBehaviour:
   - {fileID: 1200128836}
   nextEvent:
     _PersistentCalls:
-    - _Target: {fileID: 1225665816}
-      _MemberName: EndDialogue
-      _PersistentArguments: []
+    - _Target: {fileID: 1985498938}
+      _MemberName: ShowChoiceArray
+      _PersistentArguments:
+      - _Type: 13
+        _Int: 0
+        _String: ChoiceArray, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+          PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 1553687494}
 --- !u!114 &1205927349 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8108908100054450351, guid: 042e8046d5c173747accdb8b6927d9a2,
@@ -17944,7 +18160,7 @@ GameObject:
   - component: {fileID: 1223168540}
   - component: {fileID: 1223168539}
   m_Layer: 0
-  m_Name: DIA_main07_WinHaengju
+  m_Name: DIA_main07_WinHaengju_A
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17978,7 +18194,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   characterData: {fileID: 11400000, guid: 60108edc0259fb54a8c6fe237e4c91fa, type: 2}
-  id: DIA_main07_line
+  id: DIA_main07_lineA
   tableName: Dialogue_Main07
 --- !u!114 &1223168540
 MonoBehaviour:
@@ -17996,9 +18212,18 @@ MonoBehaviour:
   - {fileID: 1223168539}
   nextEvent:
     _PersistentCalls:
-    - _Target: {fileID: 1225665816}
-      _MemberName: EndDialogue
-      _PersistentArguments: []
+    - _Target: {fileID: 1985498938}
+      _MemberName: ShowChoiceArray
+      _PersistentArguments:
+      - _Type: 13
+        _Int: 0
+        _String: ChoiceArray, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+          PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 849666993}
 --- !u!1 &1225665814
 GameObject:
   m_ObjectHideFlags: 0
@@ -18032,11 +18257,15 @@ Transform:
   - {fileID: 398972753}
   - {fileID: 1435160608}
   - {fileID: 686461381}
+  - {fileID: 958803904}
+  - {fileID: 2028658933}
+  - {fileID: 49598372}
   - {fileID: 1200128835}
   - {fileID: 244540973}
   - {fileID: 1579890708}
   - {fileID: 2002808880}
   - {fileID: 1223168538}
+  - {fileID: 1502518285}
   - {fileID: 1381115106}
   - {fileID: 165384400}
   m_Father: {fileID: 0}
@@ -18106,22 +18335,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   choiceArray:
-  - choiceID: "\uC544\uC774\uB514\uC785\uB825"
-    localTableName: 
+  - choiceID: DIA_main04_A9
+    localTableName: Dialogue_Main04
     nextEvent:
       _PersistentCalls:
-      - _Target: {fileID: 1225665816}
-        _MemberName: ShowDialogue
-        _PersistentArguments:
-        - _Type: 13
-          _Int: 0
-          _String: SpeakingArray, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-            PublicKeyToken=null
-          _X: 0
-          _Y: 0
-          _Z: 0
-          _W: 0
-          _Object: {fileID: 686461379}
+      - _Target: {fileID: 1985498938}
+        _MemberName: EndChoiceUI
+        _PersistentArguments: []
+      - _Target: {fileID: 1540953620}
+        _MemberName: ShowWinUiryeongDialogue
+        _PersistentArguments: []
 --- !u!1001 &1229773387
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20934,7 +21157,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   characterData: {fileID: 11400000, guid: 60108edc0259fb54a8c6fe237e4c91fa, type: 2}
-  id: DIA_main08_line
+  id: DIA_main08_lineA
   tableName: Dialogue_Main08
 --- !u!114 &1381115108
 MonoBehaviour:
@@ -20952,9 +21175,18 @@ MonoBehaviour:
   - {fileID: 1381115107}
   nextEvent:
     _PersistentCalls:
-    - _Target: {fileID: 1225665816}
-      _MemberName: EndDialogue
-      _PersistentArguments: []
+    - _Target: {fileID: 1985498938}
+      _MemberName: ShowChoiceArray
+      _PersistentArguments:
+      - _Type: 13
+        _Int: 0
+        _String: ChoiceArray, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+          PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 2025109845}
 --- !u!1 &1393604491
 GameObject:
   m_ObjectHideFlags: 0
@@ -21248,7 +21480,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   characterData: {fileID: 11400000, guid: 60108edc0259fb54a8c6fe237e4c91fa, type: 2}
-  id: DIA_main01_line
+  id: DIA_main01_lineA
   tableName: Dialogue_Main01
 --- !u!114 &1435160610
 MonoBehaviour:
@@ -21266,9 +21498,18 @@ MonoBehaviour:
   - {fileID: 1435160609}
   nextEvent:
     _PersistentCalls:
-    - _Target: {fileID: 1225665816}
-      _MemberName: EndDialogue
-      _PersistentArguments: []
+    - _Target: {fileID: 1985498938}
+      _MemberName: ShowChoiceArray
+      _PersistentArguments:
+      - _Type: 13
+        _Int: 0
+        _String: ChoiceArray, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+          PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 486486626}
 --- !u!224 &1440082067 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7431245880488138547, guid: 633496a625f89a3468189c55c112e342,
@@ -22556,6 +22797,82 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1496733347}
   m_CullTransparentMesh: 1
+--- !u!1 &1502518284
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1502518285}
+  - component: {fileID: 1502518287}
+  - component: {fileID: 1502518286}
+  m_Layer: 0
+  m_Name: DIA_main07_WinHaengju_B
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1502518285
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1502518284}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1225665815}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1502518286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1502518284}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6133c93deb2372a4eb6732197271f2ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterData: {fileID: 11400000, guid: 60108edc0259fb54a8c6fe237e4c91fa, type: 2}
+  id: DIA_main07_lineB
+  tableName: Dialogue_Main07
+--- !u!114 &1502518287
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1502518284}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa48c3cb430587e4b987cd6a3b0c890f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  array:
+  - {fileID: 1502518286}
+  nextEvent:
+    _PersistentCalls:
+    - _Target: {fileID: 1985498938}
+      _MemberName: ShowChoiceArray
+      _PersistentArguments:
+      - _Type: 13
+        _Int: 0
+        _String: ChoiceArray, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+          PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 759743104}
 --- !u!1001 &1503454183
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23755,22 +24072,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   choiceArray:
-  - choiceID: "\uC544\uC774\uB514\uC785\uB825"
-    localTableName: 
+  - choiceID: DIA_main03_A9
+    localTableName: Dialogue_Main03
     nextEvent:
       _PersistentCalls:
+      - _Target: {fileID: 1985498938}
+        _MemberName: EndChoiceUI
+        _PersistentArguments: []
       - _Target: {fileID: 1225665816}
-        _MemberName: ShowDialogue
-        _PersistentArguments:
-        - _Type: 13
-          _Int: 0
-          _String: SpeakingArray, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-            PublicKeyToken=null
-          _X: 0
-          _Y: 0
-          _Z: 0
-          _W: 0
-          _Object: {fileID: 686461379}
+        _MemberName: EndDialogue
+        _PersistentArguments: []
 --- !u!1 &1562516970
 GameObject:
   m_ObjectHideFlags: 0
@@ -23816,22 +24127,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   choiceArray:
-  - choiceID: "\uC544\uC774\uB514\uC785\uB825"
-    localTableName: 
+  - choiceID: DIA_end01_A9
+    localTableName: Dialogue_End01
     nextEvent:
       _PersistentCalls:
+      - _Target: {fileID: 1985498938}
+        _MemberName: EndChoiceUI
+        _PersistentArguments: []
       - _Target: {fileID: 1225665816}
-        _MemberName: ShowDialogue
-        _PersistentArguments:
-        - _Type: 13
-          _Int: 0
-          _String: SpeakingArray, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-            PublicKeyToken=null
-          _X: 0
-          _Y: 0
-          _Z: 0
-          _W: 0
-          _Object: {fileID: 686461379}
+        _MemberName: EndDialogue
+        _PersistentArguments: []
 --- !u!224 &1562747901 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4081072646889100793, guid: f80f302396a81c44ea8f6751a1c045b5,
@@ -24480,7 +24785,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   characterData: {fileID: 11400000, guid: 60108edc0259fb54a8c6fe237e4c91fa, type: 2}
-  id: DIA_main05_line
+  id: DIA_main05_lineA
   tableName: Dialogue_Main05
 --- !u!114 &1579890710
 MonoBehaviour:
@@ -24498,9 +24803,18 @@ MonoBehaviour:
   - {fileID: 1579890709}
   nextEvent:
     _PersistentCalls:
-    - _Target: {fileID: 1225665816}
-      _MemberName: EndDialogue
-      _PersistentArguments: []
+    - _Target: {fileID: 1985498938}
+      _MemberName: ShowChoiceArray
+      _PersistentArguments:
+      - _Type: 13
+        _Int: 0
+        _String: ChoiceArray, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+          PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 1144672489}
 --- !u!114 &1580586721 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8108908100054450351, guid: 042e8046d5c173747accdb8b6927d9a2,
@@ -25300,6 +25614,61 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6f0e5dbbad80f094b9dcd6b1ec72f60f, type: 3}
+--- !u!1 &1612124817
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1612124818}
+  - component: {fileID: 1612124819}
+  m_Layer: 0
+  m_Name: Main06_ChoiceArray
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1612124818
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1612124817}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1985498939}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1612124819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1612124817}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aaecb9977e5898d409ebd6bd48bd48f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  choiceArray:
+  - choiceID: DIA_main06_A9
+    localTableName: Dialogue_Main06
+    nextEvent:
+      _PersistentCalls:
+      - _Target: {fileID: 1985498938}
+        _MemberName: EndChoiceUI
+        _PersistentArguments: []
+      - _Target: {fileID: 1225665816}
+        _MemberName: EndDialogue
+        _PersistentArguments: []
 --- !u!1 &1616628350
 GameObject:
   m_ObjectHideFlags: 0
@@ -32404,7 +32773,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1985498938
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32439,12 +32808,12 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 486486627}
-  - {fileID: 890691320}
   - {fileID: 908061188}
+  - {fileID: 890691320}
   - {fileID: 1553687493}
   - {fileID: 1228359895}
-  - {fileID: 579286475}
-  - {fileID: 2133091677}
+  - {fileID: 1144672488}
+  - {fileID: 1612124818}
   - {fileID: 849666992}
   - {fileID: 759743103}
   - {fileID: 2025109844}
@@ -33162,7 +33531,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   characterData: {fileID: 11400000, guid: 60108edc0259fb54a8c6fe237e4c91fa, type: 2}
-  id: DIA_main06_line
+  id: DIA_main06_lineA
   tableName: Dialogue_Main06
 --- !u!114 &2002808882
 MonoBehaviour:
@@ -33180,9 +33549,18 @@ MonoBehaviour:
   - {fileID: 2002808881}
   nextEvent:
     _PersistentCalls:
-    - _Target: {fileID: 1225665816}
-      _MemberName: EndDialogue
-      _PersistentArguments: []
+    - _Target: {fileID: 1985498938}
+      _MemberName: ShowChoiceArray
+      _PersistentArguments:
+      - _Type: 13
+        _Int: 0
+        _String: ChoiceArray, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+          PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 1612124819}
 --- !u!1 &2009005239
 GameObject:
   m_ObjectHideFlags: 0
@@ -33357,22 +33735,92 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   choiceArray:
-  - choiceID: "\uC544\uC774\uB514\uC785\uB825"
-    localTableName: 
+  - choiceID: DIA_main08_A9
+    localTableName: Dialogue_Main08
     nextEvent:
       _PersistentCalls:
+      - _Target: {fileID: 1985498938}
+        _MemberName: EndChoiceUI
+        _PersistentArguments: []
       - _Target: {fileID: 1225665816}
-        _MemberName: ShowDialogue
-        _PersistentArguments:
-        - _Type: 13
-          _Int: 0
-          _String: SpeakingArray, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-            PublicKeyToken=null
-          _X: 0
-          _Y: 0
-          _Z: 0
-          _W: 0
-          _Object: {fileID: 686461379}
+        _MemberName: EndDialogue
+        _PersistentArguments: []
+--- !u!1 &2028658932
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2028658933}
+  - component: {fileID: 2028658935}
+  - component: {fileID: 2028658934}
+  m_Layer: 0
+  m_Name: DIA_main02_AfterTutorial_C
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2028658933
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2028658932}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1225665815}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2028658934
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2028658932}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6133c93deb2372a4eb6732197271f2ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterData: {fileID: 11400000, guid: 60108edc0259fb54a8c6fe237e4c91fa, type: 2}
+  id: DIA_main02_lineC
+  tableName: Dialogue_Main02
+--- !u!114 &2028658935
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2028658932}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa48c3cb430587e4b987cd6a3b0c890f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  array:
+  - {fileID: 2028658934}
+  nextEvent:
+    _PersistentCalls:
+    - _Target: {fileID: 1225665816}
+      _MemberName: ShowDialogue
+      _PersistentArguments:
+      - _Type: 13
+        _Int: 0
+        _String: SpeakingArray, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+          PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 49598374}
 --- !u!1 &2033448922
 GameObject:
   m_ObjectHideFlags: 0
@@ -34734,67 +35182,6 @@ RectTransform:
   m_AnchoredPosition: {x: 528.4, y: -92.121}
   m_SizeDelta: {x: 72.7229, y: 72.7229}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &2133091676
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2133091677}
-  - component: {fileID: 2133091678}
-  m_Layer: 0
-  m_Name: Main06_ChoiceArray
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2133091677
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2133091676}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1985498939}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2133091678
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2133091676}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aaecb9977e5898d409ebd6bd48bd48f5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  choiceArray:
-  - choiceID: "\uC544\uC774\uB514\uC785\uB825"
-    localTableName: 
-    nextEvent:
-      _PersistentCalls:
-      - _Target: {fileID: 1225665816}
-        _MemberName: ShowDialogue
-        _PersistentArguments:
-        - _Type: 13
-          _Int: 0
-          _String: SpeakingArray, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-            PublicKeyToken=null
-          _X: 0
-          _Y: 0
-          _Z: 0
-          _W: 0
-          _Object: {fileID: 686461379}
 --- !u!1 &2135953004
 GameObject:
   m_ObjectHideFlags: 0
