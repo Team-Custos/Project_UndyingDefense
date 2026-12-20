@@ -146,11 +146,13 @@ public class ChoiceManager : MonoBehaviour, IInputOnSpace, IInputUpArrow, IInput
         {
             HideAndResetChoiceUI();
             choice.GetEvent().Invoke();
+            SoundManager.Instance.PlayUISFX(choiceConfirmSFX);
         }
         else
         {
             indicatorIndex = choice.GetIndex();
             selectIndicator.transform.position = choiceui.GetButton(indicatorIndex).transform.position;
+            SoundManager.Instance.PlayUISFX(choiceSelectSFX);
         }
     }
 

@@ -41,7 +41,7 @@ public class IngameScreenUI : MonoBehaviour//, IInputESC
     [Header("■ Notice")]
     [SerializeField] private NoticeUI noticeUI;
     [SerializeField] private NoticeUI noticeTimerUI;
-    [SerializeField] private AudioClip wavePrepareSFX;
+    [SerializeField] private AudioClip fortressDangerAlertSFX;
 
     [SerializeField] private GameObject errorPanel;
     [SerializeField] private TextMeshProUGUI errorText;
@@ -149,6 +149,7 @@ public class IngameScreenUI : MonoBehaviour//, IInputESC
         noticeUI.SetText(LocalizationSettings.StringDatabase.
             GetLocalizedString("IngameUI", "NTF_battleAttacked", LocalizationSettings.SelectedLocale), true);
         //noticeUI.SetText("성이 현재 공격받고있습니다!", true);
+        SoundManager.Instance.PlayUISFX(fortressDangerAlertSFX);
     }
 
     // -- 웨이브 타이머용 NoticeUI 텍스트 셋팅

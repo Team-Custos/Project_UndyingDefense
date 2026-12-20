@@ -324,8 +324,11 @@ public class AllyUnitSpawner : MonoBehaviour, IInputClick, IInputUnitSpawn
                         return;
                     }
 
+                    // 빈 공간을 좌클릭하여 의병을 스폰시킬 때 클릭 UISFX 재생
+                    SoundManager.Instance.PlayUIClickSFX();
+
                     // 소환 될 유닛에게 영생 유닛 정보 알려줌
-                    if(immortalityEnemy != null)
+                    if (immortalityEnemy != null)
                         unit.SetImmortalityEnemy(immortalityEnemy);
                     // 유닛의 소환 방향 설정
                     unit.transform.forward = spawnDirection.forward;

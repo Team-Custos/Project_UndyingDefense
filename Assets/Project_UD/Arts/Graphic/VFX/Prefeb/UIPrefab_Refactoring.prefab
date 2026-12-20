@@ -107,6 +107,7 @@ GameObject:
   - component: {fileID: 3521499072847712343}
   - component: {fileID: 4360806512456906987}
   - component: {fileID: 7109213392421498304}
+  - component: {fileID: 8534364468055057562}
   m_Layer: 15
   m_Name: SkipBtn
   m_TagString: InteractiveUi
@@ -227,6 +228,19 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &8534364468055057562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 88247760405745102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a178bb8fa3d9314c8c547316f210053, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickClip: {fileID: 8300000, guid: 690afef0d39812f42b664a7ce1795224, type: 3}
 --- !u!1 &99550493164826496
 GameObject:
   m_ObjectHideFlags: 0
@@ -14054,7 +14068,8 @@ MonoBehaviour:
   speedBtnAnim: {fileID: 945599948553651775}
   noticeUI: {fileID: 2596611874700634309}
   noticeTimerUI: {fileID: 6775125311406716662}
-  wavePrepareSFX: {fileID: 8300000, guid: e4fef2508b98c5e43b2d98da0aaaeb02, type: 3}
+  fortressDangerAlertSFX: {fileID: 8300000, guid: b91e15317d8a9bc409c2edcb8759c485,
+    type: 3}
   errorPanel: {fileID: 2382524824842162305}
   errorText: {fileID: 2181868721957852852}
   messageUI: {fileID: 0}
@@ -17843,6 +17858,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: "\u2605_MessageText"
       objectReference: {fileID: 0}
+    - target: {fileID: 9155422706375747787, guid: 348f27b8705b0c444acfd3904cbc5af5,
+        type: 3}
+      propertyPath: sfx
+      value: 
+      objectReference: {fileID: 8300000, guid: 972a6e77ac0301e4fa40dd200a219c3d, type: 3}
     - target: {fileID: 9155422706375747787, guid: 348f27b8705b0c444acfd3904cbc5af5,
         type: 3}
       propertyPath: messageBG
