@@ -1256,8 +1256,9 @@ MonoBehaviour:
   uiAudio: {fileID: 1469257925}
   sfxLoopAudio: {fileID: 0}
   uiClickClip: {fileID: 8300000, guid: 2e653b219a944d540bdc60ffa74767d8, type: 3}
-  cancleClip: {fileID: 8300000, guid: bdfc36f0d46da434daf050f89953961f, type: 3}
+  pauseClip: {fileID: 8300000, guid: ab99b8d656a632442a6c8d71816074d9, type: 3}
   unableClickClip: {fileID: 0}
+  uiChatSelectClip: {fileID: 8300000, guid: 09619d7d055b276419263b4b8c7867c6, type: 3}
   unitSfxClip: []
   uiSfxClip: []
   audioSourcePrefab: {fileID: 6984110101576558204, guid: e75dcaa9cba8ca348b19c8a2055dbe67,
@@ -1528,18 +1529,26 @@ MonoBehaviour:
   alarm: {fileID: 0}
   messageUI: {fileID: 0}
   dialogueUI: {fileID: 0}
-  isTutorialEnd:
-    _PersistentCalls: []
-  beforeTuorial:
-    _PersistentCalls: []
-  isGameEnd:
-    _PersistentCalls: []
-  isGameWin:
-    _PersistentCalls: []
   pInputManager: {fileID: 0}
   dialogueManager: {fileID: 0}
   accountInfoPanel: {fileID: 0}
   portraitSelectManager: {fileID: 0}
+  isTutorialEnd:
+    _PersistentCalls: []
+  beforeTuorial:
+    _PersistentCalls: []
+  winTutorial:
+    _PersistentCalls: []
+  afterUiryeong:
+    _PersistentCalls: []
+  winUiryeong:
+    _PersistentCalls: []
+  winGumsan:
+    _PersistentCalls: []
+  winHaengju:
+    _PersistentCalls: []
+  winNamwon:
+    _PersistentCalls: []
   portraitLine: {fileID: 0}
   portrait: {fileID: 0}
   nicknameTextUI: {fileID: 0}
@@ -1550,8 +1559,13 @@ MonoBehaviour:
   guemsanBtn: {fileID: 0}
   namhanBtn: {fileID: 0}
   namwonBtn: {fileID: 0}
+  uiryeongBtn: {fileID: 0}
   tutorialRecordPanel: {fileID: 0}
   tutorialRecordText: {fileID: 0}
+  uiryeongLock: {fileID: 0}
+  uiryeongCloud: {fileID: 0}
+  uiryeongRecordPanel: {fileID: 0}
+  uiryeongRecordText: {fileID: 0}
   guemsanLock: {fileID: 0}
   guemsanCloud: {fileID: 0}
   guemsanRecordPanel: {fileID: 0}
@@ -1564,6 +1578,8 @@ MonoBehaviour:
   namwonCloud: {fileID: 0}
   namwonRecordPanel: {fileID: 0}
   namwonRecordText: {fileID: 0}
+  winTutorialDialogue: {fileID: 0}
+  winUiryeongDialogue: {fileID: 0}
   afterWinGusan: {fileID: 0}
   inputBlocker: {fileID: 0}
 --- !u!4 &712085342

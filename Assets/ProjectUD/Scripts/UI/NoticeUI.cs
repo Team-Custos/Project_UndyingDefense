@@ -14,6 +14,9 @@ public class NoticeUI : MonoBehaviour
     [SerializeField] private Sprite panelSprite;
     [SerializeField] private Sprite warningPanelSprite;
 
+    [Header("■ SFX")]
+    [SerializeField] private AudioClip wavePrepareSFX;
+
     public void SetText(string text, bool isWarning = false)
     {
         gameObject.SetActive(true);
@@ -43,6 +46,12 @@ public class NoticeUI : MonoBehaviour
     public void SetText(string text)
     {
         textUI.text = text;
+    }
+
+    private void OnEnable()
+    {
+        if (wavePrepareSFX != null)
+            SoundManager.Instance.PlayUISFX(wavePrepareSFX);
     }
 
 }

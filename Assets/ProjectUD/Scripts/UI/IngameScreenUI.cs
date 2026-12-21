@@ -32,6 +32,7 @@ public class IngameScreenUI : MonoBehaviour//, IInputESC
     [SerializeField] private TextMeshProUGUI hpTextUI;
     [SerializeField] private Image hitUI;       // 성 피격시 나타나는 이미지
     [SerializeField] private Animator animator;
+    [SerializeField] private AudioClip hitSFX;
 
     [Header("■ 배속 기능")]
     [SerializeField] private Button speedBtn;
@@ -40,6 +41,7 @@ public class IngameScreenUI : MonoBehaviour//, IInputESC
     [Header("■ Notice")]
     [SerializeField] private NoticeUI noticeUI;
     [SerializeField] private NoticeUI noticeTimerUI;
+    [SerializeField] private AudioClip fortressDangerAlertSFX;
 
     [SerializeField] private GameObject errorPanel;
     [SerializeField] private TextMeshProUGUI errorText;
@@ -116,6 +118,7 @@ public class IngameScreenUI : MonoBehaviour//, IInputESC
     public void ShowFortressHitUI()
     {
         animator.SetTrigger("Hit");
+        SoundManager.Instance.PlayUISFX(hitSFX);
     }
 
     public void ShowNotice(string text) //
@@ -146,6 +149,7 @@ public class IngameScreenUI : MonoBehaviour//, IInputESC
         noticeUI.SetText(LocalizationSettings.StringDatabase.
             GetLocalizedString("IngameUI", "NTF_battleAttacked", LocalizationSettings.SelectedLocale), true);
         //noticeUI.SetText("성이 현재 공격받고있습니다!", true);
+        SoundManager.Instance.PlayUISFX(fortressDangerAlertSFX);
     }
 
     // -- 웨이브 타이머용 NoticeUI 텍스트 셋팅
@@ -205,7 +209,7 @@ public class IngameScreenUI : MonoBehaviour//, IInputESC
         {
             //SoundManager.Instance.playCancleSFX();
             settingUI.SetActive(true);
-            SoundManager.Instance.PlayCancelUISFX();
+            SoundManager.Instance.PlayPauseUISFX();
             //Time.timeScale = 1.0f;
         }
         else
@@ -219,7 +223,7 @@ public class IngameScreenUI : MonoBehaviour//, IInputESC
     {
         if (settingUI.activeSelf)
         {
-            SoundManager.Instance.PlayCancelUISFX();
+            SoundManager.Instance.PlayPauseUISFX();
             settingUI.SetActive(false);
             //Time.timeScale = 1.0f;
         }

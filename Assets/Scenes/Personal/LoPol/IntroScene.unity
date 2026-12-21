@@ -1142,7 +1142,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   choiceArray:
-  - choiceID: DIA_intro01_yes2
+  - choiceID: DIA_intro01_A9
     localTableName: Dialogue_SCN_Intro01
     nextEvent:
       _PersistentCalls:
@@ -2290,7 +2290,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   characterData: {fileID: 11400000, guid: 41b06b7959e9b9e41b65ad074c9c33ac, type: 2}
-  id: DIA_intro01_line
+  id: DIA_intro01_lineA
   tableName: Dialogue_SCN_Intro01
 --- !u!114 &1349782063
 MonoBehaviour:
@@ -2765,14 +2765,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   choiceArray:
-  - choiceID: DIA_intro01_yes1
+  - choiceID: DIA_intro01_A1
     localTableName: Dialogue_SCN_Intro01
     nextEvent:
       _PersistentCalls:
       - _Target: {fileID: 1220654785}
         _MemberName: LoadLobbyScene
         _PersistentArguments: []
-  - choiceID: DIA_intro01_no1
+  - choiceID: DIA_intro01_A2
     localTableName: Dialogue_SCN_Intro01
     nextEvent:
       _PersistentCalls:
@@ -3143,7 +3143,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   characterData: {fileID: 11400000, guid: 41b06b7959e9b9e41b65ad074c9c33ac, type: 2}
-  id: DIA_intro01_no1Answer
+  id: DIA_intro01_lineB
   tableName: Dialogue_SCN_Intro01
 --- !u!114 &1775856938
 MonoBehaviour:
@@ -3624,8 +3624,9 @@ MonoBehaviour:
   uiAudio: {fileID: 0}
   sfxLoopAudio: {fileID: 0}
   uiClickClip: {fileID: 0}
-  cancleClip: {fileID: 0}
+  pauseClip: {fileID: 0}
   unableClickClip: {fileID: 0}
+  uiChatSelectClip: {fileID: 0}
   unitSfxClip: []
   uiSfxClip: []
   audioSourcePrefab: {fileID: 0}

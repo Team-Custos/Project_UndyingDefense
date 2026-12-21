@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 
 public class UIButtonController : MonoBehaviour, IPointerEnterHandler, IPointerDownHandler, IPointerExitHandler, IPointerUpHandler
@@ -20,6 +21,9 @@ public class UIButtonController : MonoBehaviour, IPointerEnterHandler, IPointerD
     public AudioClip hoverSfxClip;
     public float hoverSfxInterval = 1f; // 호버링 사운드 재생 최소 간격(초)
     private float lastHoverSfxTime = -Mathf.Infinity;
+
+    [Header("MessageUI")]
+    [SerializeField] private MessageUI messageUI;
 
     private void Start()
     {
@@ -78,7 +82,14 @@ public class UIButtonController : MonoBehaviour, IPointerEnterHandler, IPointerD
     public void OnPointerDown(PointerEventData eventData)
     {
         if (this.gameObject.tag == "UnInteractiveUi")
+        {
+            if (messageUI != null)
+            {
+                string message = LocalizationSettings.StringDatabase.GetLocalizedString("LobbyUI", "MSG_battleLocked");
+                messageUI.AddMessage(message);
+            }
             return;
+        }
 
         StartCoroutine(ScaleButton(pressedScale));
         if (buttonText != null)

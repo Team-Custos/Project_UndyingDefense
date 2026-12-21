@@ -3366,7 +3366,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: -5}
-  m_SizeDelta: {x: 60, y: 60}
+  m_SizeDelta: {x: 40, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &231312270
 MonoBehaviour:
@@ -4864,9 +4864,8 @@ MonoBehaviour:
   commandSkillManager: {fileID: 870483654}
   mouseIndicatorParticle: {fileID: 1548086924}
   upgradeBtn: {fileID: 0}
-  upgradeSfx: {fileID: 8300000, guid: 293f6e681f147024b907eb56848243e3, type: 3}
-  siegeSfx: {fileID: 8300000, guid: 0239c21a051d7794a9566bb2864be356, type: 3}
-  freeSfx: {fileID: 8300000, guid: 35feb7bbbaf1baf4aa26e07095d6af7e, type: 3}
+  siegeSfx: {fileID: 8300000, guid: f7da1c692644abd4db283c3cfd12a99a, type: 3}
+  freeSfx: {fileID: 8300000, guid: 9c80346011377eb43bcf5e78ea74051d, type: 3}
 --- !u!4 &296548011
 Transform:
   m_ObjectHideFlags: 0
@@ -5911,7 +5910,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 1.7800293, y: -5}
-  m_SizeDelta: {x: 60, y: 60}
+  m_SizeDelta: {x: 40, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &415572252
 GameObject:
@@ -7551,7 +7550,7 @@ RectTransform:
   m_GameObject: {fileID: 523125357}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1.5151516}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1277785260}
@@ -7559,7 +7558,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: -5}
-  m_SizeDelta: {x: 60, y: 60}
+  m_SizeDelta: {x: 40, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &524598994
 GameObject:
@@ -9190,7 +9189,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: -5}
-  m_SizeDelta: {x: 60, y: 60}
+  m_SizeDelta: {x: 40, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &617538640
 MonoBehaviour:
@@ -10507,7 +10506,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0.38998413, y: -5}
-  m_SizeDelta: {x: 60, y: 60}
+  m_SizeDelta: {x: 40, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &697157725
 MonoBehaviour:
@@ -11769,7 +11768,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: -5}
-  m_SizeDelta: {x: 60, y: 60}
+  m_SizeDelta: {x: 40, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &789159797
 GameObject:
@@ -13204,6 +13203,11 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 415572253}
+    - target: {fileID: 450233284652132228, guid: 8daaea2bb8c9aea4684d2b3766934e24,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 620767973022994888, guid: 8daaea2bb8c9aea4684d2b3766934e24,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
@@ -25991,6 +25995,7 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
+  upgradeSfx: {fileID: 8300000, guid: f05d77333d056b4498b1553339d9381b, type: 3}
   selectedUnitManager: {fileID: 296548010}
   allySummon: {fileID: 8300000, guid: dec70ab48168cd34ea1c2504eea91dbf, type: 3}
   onUnitAddEffect:
@@ -32072,8 +32077,9 @@ MonoBehaviour:
   uiAudio: {fileID: 9836621}
   sfxLoopAudio: {fileID: 1811479014}
   uiClickClip: {fileID: 8300000, guid: 2e653b219a944d540bdc60ffa74767d8, type: 3}
-  cancleClip: {fileID: 8300000, guid: bdfc36f0d46da434daf050f89953961f, type: 3}
+  pauseClip: {fileID: 0}
   unableClickClip: {fileID: 0}
+  uiChatSelectClip: {fileID: 0}
   unitSfxClip: []
   uiSfxClip: []
   audioSourcePrefab: {fileID: 6984110101576558204, guid: e75dcaa9cba8ca348b19c8a2055dbe67,
@@ -32192,7 +32198,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: -5}
-  m_SizeDelta: {x: 60, y: 60}
+  m_SizeDelta: {x: 40, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1821073738
 MonoBehaviour:

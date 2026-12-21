@@ -107,6 +107,7 @@ GameObject:
   - component: {fileID: 3521499072847712343}
   - component: {fileID: 4360806512456906987}
   - component: {fileID: 7109213392421498304}
+  - component: {fileID: 8534364468055057562}
   m_Layer: 15
   m_Name: SkipBtn
   m_TagString: InteractiveUi
@@ -227,6 +228,19 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &8534364468055057562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 88247760405745102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a178bb8fa3d9314c8c547316f210053, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickClip: {fileID: 8300000, guid: 690afef0d39812f42b664a7ce1795224, type: 3}
 --- !u!1 &99550493164826496
 GameObject:
   m_ObjectHideFlags: 0
@@ -237,7 +251,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1658614474913339401}
   m_Layer: 5
-  m_Name: "\uC548\uC500_Buttons"
+  m_Name: Buttons
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5547,6 +5561,7 @@ MonoBehaviour:
   warningIcon: {fileID: 2176734737958359291}
   panelSprite: {fileID: 21300000, guid: 0cf9870823770864ba8f4a247a0b112c, type: 3}
   warningPanelSprite: {fileID: 21300000, guid: 735909b6bc90ebd46a8768ceaf37d930, type: 3}
+  wavePrepareSFX: {fileID: 8300000, guid: e4fef2508b98c5e43b2d98da0aaaeb02, type: 3}
 --- !u!1 &4230029607534455723
 GameObject:
   m_ObjectHideFlags: 0
@@ -12860,6 +12875,7 @@ MonoBehaviour:
   warningIcon: {fileID: 5045619527024898574}
   panelSprite: {fileID: 21300000, guid: 0cf9870823770864ba8f4a247a0b112c, type: 3}
   warningPanelSprite: {fileID: 21300000, guid: 735909b6bc90ebd46a8768ceaf37d930, type: 3}
+  wavePrepareSFX: {fileID: 0}
 --- !u!114 &1665659818099395854
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14005,10 +14021,13 @@ MonoBehaviour:
   hpTextUI: {fileID: 477382480969814357}
   hitUI: {fileID: 274669282227927956}
   animator: {fileID: 1529622937697789720}
+  hitSFX: {fileID: 8300000, guid: d57a3fb948f05e5499f2c9469510d362, type: 3}
   speedBtn: {fileID: 4192875781553910348}
   speedBtnAnim: {fileID: 945599948553651775}
   noticeUI: {fileID: 2596611874700634309}
   noticeTimerUI: {fileID: 6775125311406716662}
+  fortressDangerAlertSFX: {fileID: 8300000, guid: b91e15317d8a9bc409c2edcb8759c485,
+    type: 3}
   errorPanel: {fileID: 2382524824842162305}
   errorText: {fileID: 2181868721957852852}
   messageUI: {fileID: 0}
@@ -14095,7 +14114,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 2fae305e7b32f2e4283f80d21c4b29f1, type: 3}
+  m_Sprite: {fileID: 21300000, guid: ea343c359573d7d4ebb44f9cd9d5e4c0, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -17797,6 +17816,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: "\u2605_MessageText"
       objectReference: {fileID: 0}
+    - target: {fileID: 9155422706375747787, guid: 348f27b8705b0c444acfd3904cbc5af5,
+        type: 3}
+      propertyPath: sfx
+      value: 
+      objectReference: {fileID: 8300000, guid: 972a6e77ac0301e4fa40dd200a219c3d, type: 3}
     - target: {fileID: 9155422706375747787, guid: 348f27b8705b0c444acfd3904cbc5af5,
         type: 3}
       propertyPath: messageBG

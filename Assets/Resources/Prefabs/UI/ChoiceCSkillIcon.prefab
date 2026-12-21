@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5835001967544158984}
   - component: {fileID: 7792502767185956576}
   - component: {fileID: 8475422636743020235}
+  - component: {fileID: 8106670943462461447}
   m_Layer: 5
   m_Name: RemoveBtn
   m_TagString: Untagged
@@ -120,6 +121,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8106670943462461447
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 455167171091403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a178bb8fa3d9314c8c547316f210053, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickClip: {fileID: 8300000, guid: 2e653b219a944d540bdc60ffa74767d8, type: 3}
 --- !u!1 &990956718821213317
 GameObject:
   m_ObjectHideFlags: 0

@@ -296,7 +296,7 @@ public class SelectedUnitUI : MonoBehaviour
     public void HideAllyMenu()   // 알리 유닛 UI를 숨기는 것
     {
         unitMenuPrefab.SetActive(false);
-        SoundManager.Instance.PlayUIClickSFX();
+        //SoundManager.Instance.PlayUIClickSFX();
         //selectedUnit = null;
         //selecteUnitManger.CancleUpgrade();
     }

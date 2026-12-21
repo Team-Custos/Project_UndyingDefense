@@ -48,6 +48,9 @@ public class AllyUnitSpawner : MonoBehaviour, IInputClick, IInputUnitSpawn
     [Header("■ Ground Layer")]
     [SerializeField] private LayerMask groundLayer;
 
+    [Header("■ Upgrade SFX")]
+    [SerializeField] private AudioClip upgradeSfx;
+
     private int selectedIndex; // 현재 선택된 소환 가능한 유닛의 인덱스(-1 : 선택되지 않음)
     private bool spawn;
     private List<ObjectPoolWithList<AllyUnit>> unitPools;
@@ -201,6 +204,8 @@ public class AllyUnitSpawner : MonoBehaviour, IInputClick, IInputUnitSpawn
 
         //upgradeUnit.SetIdleState();
 
+        // 261213_ayo 승급을 마쳐서 모델이 바뀌는 시점에 sfx_upgradeSfx를 재생하도록 수정
+        SoundManager.Instance.PlayUISFX(upgradeSfx);
     }
 
     private UnitSpawnPoint CreateSpawnPoint()
@@ -315,6 +320,9 @@ public class AllyUnitSpawner : MonoBehaviour, IInputClick, IInputUnitSpawn
                         return;
                     }
 
+                    // 빈 공간을 좌클릭하여 의병을 스폰시킬 때 클릭 UISFX 재생
+                    SoundManager.Instance.PlayUIClickSFX();
+                    
                     // 유닛의 소환 방향 설정
                     unit.transform.forward = spawnDirection.forward;
 

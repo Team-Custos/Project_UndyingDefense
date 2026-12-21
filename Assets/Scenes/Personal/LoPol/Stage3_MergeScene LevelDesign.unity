@@ -4881,8 +4881,9 @@ MonoBehaviour:
   uiAudio: {fileID: 736658457}
   sfxLoopAudio: {fileID: 147697477}
   uiClickClip: {fileID: 8300000, guid: 2e653b219a944d540bdc60ffa74767d8, type: 3}
-  cancleClip: {fileID: 8300000, guid: bdfc36f0d46da434daf050f89953961f, type: 3}
+  pauseClip: {fileID: 0}
   unableClickClip: {fileID: 0}
+  uiChatSelectClip: {fileID: 0}
   unitSfxClip: []
   uiSfxClip: []
   audioSourcePrefab: {fileID: 6984110101576558204, guid: e75dcaa9cba8ca348b19c8a2055dbe67,
@@ -14143,9 +14144,8 @@ MonoBehaviour:
   commandSkillManager: {fileID: 284765897}
   mouseIndicatorParticle: {fileID: 1644355974}
   upgradeBtn: {fileID: 0}
-  upgradeSfx: {fileID: 8300000, guid: 293f6e681f147024b907eb56848243e3, type: 3}
-  siegeSfx: {fileID: 8300000, guid: 0239c21a051d7794a9566bb2864be356, type: 3}
-  freeSfx: {fileID: 8300000, guid: 35feb7bbbaf1baf4aa26e07095d6af7e, type: 3}
+  siegeSfx: {fileID: 8300000, guid: f7da1c692644abd4db283c3cfd12a99a, type: 3}
+  freeSfx: {fileID: 8300000, guid: 9c80346011377eb43bcf5e78ea74051d, type: 3}
 --- !u!4 &485910519
 Transform:
   m_ObjectHideFlags: 0
@@ -50591,6 +50591,7 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
+  upgradeSfx: {fileID: 8300000, guid: f05d77333d056b4498b1553339d9381b, type: 3}
   selectedUnitManager: {fileID: 485910518}
   allySummon: {fileID: 8300000, guid: dec70ab48168cd34ea1c2504eea91dbf, type: 3}
   onUnitAddEffect:
@@ -63890,6 +63891,7 @@ MonoBehaviour:
   warningIcon: {fileID: 5045619527046245260}
   panelSprite: {fileID: 21300000, guid: 0cf9870823770864ba8f4a247a0b112c, type: 3}
   warningPanelSprite: {fileID: 21300000, guid: 735909b6bc90ebd46a8768ceaf37d930, type: 3}
+  wavePrepareSFX: {fileID: 0}
 --- !u!224 &2634412952433088734
 RectTransform:
   m_ObjectHideFlags: 0
@@ -64547,10 +64549,12 @@ MonoBehaviour:
   hpTextUI: {fileID: 8333936936176508184}
   hitUI: {fileID: 100717148}
   animator: {fileID: 100717147}
+  hitSFX: {fileID: 0}
   speedBtn: {fileID: 2105812129}
   speedBtnAnim: {fileID: 2105812128}
   noticeUI: {fileID: 2596611874688463175}
   noticeTimerUI: {fileID: 6775125311394541428}
+  fortressDangerAlertSFX: {fileID: 0}
   errorPanel: {fileID: 444733399}
   errorText: {fileID: 757609365}
   messageUI: {fileID: 757609366}
@@ -71707,6 +71711,7 @@ MonoBehaviour:
   warningIcon: {fileID: 2176734737971317113}
   panelSprite: {fileID: 21300000, guid: 0cf9870823770864ba8f4a247a0b112c, type: 3}
   warningPanelSprite: {fileID: 21300000, guid: 735909b6bc90ebd46a8768ceaf37d930, type: 3}
+  wavePrepareSFX: {fileID: 0}
 --- !u!224 &6775964659135045627
 RectTransform:
   m_ObjectHideFlags: 0
