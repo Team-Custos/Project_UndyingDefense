@@ -11,7 +11,7 @@ public class IngameCommandSkillManager : MonoBehaviour, IInputClick, IInputFunct
 {
     //------지휘관 스킬 로드 & 셋팅
     [SerializeField] private CommandSkillRepository cSkillRepository;
-    [SerializeField] private CommandSkill[] commandSkillList;       // 총 commandSkill 배열
+    [SerializeField] private CommandSkill[] commandSkillList;       // 총 commandSkill 배열 _ 스킬 매칭을 위해 사용중
     [SerializeField] private SkillButtonCooldownUI[] cSkillBtns;
 
     [Header("인디케이터")]
@@ -228,6 +228,8 @@ public class IngameCommandSkillManager : MonoBehaviour, IInputClick, IInputFunct
 
         //}
     }
+
+    // 인덱스를 받아서 해당 버튼의 스킬을 사용중으로 설정 & 인디케이터 설정
     public void SetBeingUsedCommandSkill(int i) //, CommandSkill commandSkill)
     {
 
@@ -246,9 +248,8 @@ public class IngameCommandSkillManager : MonoBehaviour, IInputClick, IInputFunct
         }
         indicator.transform.position = cSkillBtns[i].transform.position;
         indicator.SetActive(true);
-
-
     }
+
     public void ResetButton()
     {
         //beingUsedCommandskill = null;
