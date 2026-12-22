@@ -7,6 +7,8 @@ public class HasteEffect : DurationEffect
 
     public override void Activate()
     {
+        base.Activate();
+
         target.AddMoveSpeedMult(moveSpeedPercent);
 
         effectImage = target.ApplyEffectImage(iconSprite, false, 0);

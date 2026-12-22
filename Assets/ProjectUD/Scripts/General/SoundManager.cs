@@ -123,6 +123,7 @@ public class SoundManager : Singleton<SoundManager>
         if(audioSource != null)
         {
             audioSource.transform.position = pos;
+            audioSource.loop = false;
 
             audioSource.minDistance = minDistance;
             audioSource.maxDistance = maxDistance;

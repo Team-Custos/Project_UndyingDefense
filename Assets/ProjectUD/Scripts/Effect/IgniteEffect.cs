@@ -31,6 +31,7 @@ public class IgniteEffect : TickStackEffect
 
     public override void Activate() 
     {
+        base.Activate();
         Vfx.SetActive(true);
         effectImage = target.ApplyEffectImage(iconSprite, false, stack);
     }

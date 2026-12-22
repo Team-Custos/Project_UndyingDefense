@@ -34,4 +34,14 @@ public class FearEffect : DurationEffect
     {
         return prefab == effectPrefab || weakenEffectPrefab == effectPrefab;
     }
+    public override void Reapply(GameObject effectPrefab)
+    {
+        base.Reapply(effectPrefab);
+
+        if (effectImage != null)
+        {
+            target.ReapplyEffectImage(effectImage, false, 0);
+        }
+    }
+
 }

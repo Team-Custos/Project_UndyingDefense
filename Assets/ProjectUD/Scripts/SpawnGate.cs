@@ -32,4 +32,17 @@ public class SpawnGate : MonoBehaviour
         Vector3 spawnPos = spawnPoints[randomIndex].position;
         return spawnPos;
     }
+
+    private void OnDestroy()
+    {
+        if (spawnProgressAudio == null || SoundManager.Instance == null)
+            return;
+
+        StopSpawnProgressSFX();
+
+        spawnProgressAudio.loop = false;
+
+        spawnProgressAudio.GetComponent<PoolAudioSource>().Activate();
+
+    }
 }
