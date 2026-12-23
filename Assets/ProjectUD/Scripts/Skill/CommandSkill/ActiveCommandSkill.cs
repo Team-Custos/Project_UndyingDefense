@@ -68,14 +68,14 @@ public class ActiveCommandSkill : CommandSkill//ayo_0117
         }*/
     }
 
-    public void ReadyToSelectUnit() //ayo_0117
+    public void ReadyToSelectUnit() //ayo_0117  // 척살명령
     {
         //inputEventManager.OnClickTarget = this;
         isSkillActivated = true;
         targetingController.BeginTargeting(this);
 
     }
-    public void ReadyToSelectLocation(float radius, float tickTime = 0.1f, float lifeTime = 0f) //ayo_0117
+    public void ReadyToSelectLocation(float radius, float tickTime = 0.1f, float lifeTime = 0f) //ayo_0117  // 집중포화 명령
     {
         //inputEventManager.OnClickTarget = this;
         isSkillActivated = true;
@@ -87,7 +87,7 @@ public class ActiveCommandSkill : CommandSkill//ayo_0117
         //circle.SetActive(true);    // 집중 포화 원 표시
     }
 
-    public void ReadyToSelectLocation(float radius, float lifeTime) // lopo_0122
+    public void ReadyToSelectLocation(float radius, float lifeTime) // lopo_0122    // 맹독 살포 명령
     {
         isSkillActivated = true;
         targetingController.BeginTargeting(this);
