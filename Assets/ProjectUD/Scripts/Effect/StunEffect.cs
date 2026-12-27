@@ -30,4 +30,14 @@ public class StunEffect : DurationEffect
     {
         return prefab == effectPrefab || shockEffectPrefab == effectPrefab;
     }
+
+    public override void Reapply(GameObject effectPrefab)
+    {
+        base.Reapply(effectPrefab);
+
+        if (effectImage != null)
+        {
+            target.ReapplyEffectImage(effectImage, false, 0);
+        }
+    }
 }

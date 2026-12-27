@@ -10,6 +10,8 @@ public class WeakEffect : DurationEffect
 
     public override void Activate()
     {
+        base.Activate();
+
         target.AddAtkMult(atpercent);
 
         effectImage = target.ApplyEffectImage(iconSprite, false, 0);

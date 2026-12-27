@@ -8,6 +8,8 @@ public class IndestructibleEffect : DurationEffect
 
     public override void Activate()
     {
+        base.Activate();
+
         target.AddDamageTakenMult(percent);
 
         effectImage = target.ApplyEffectImage(iconSprite, false, 0);

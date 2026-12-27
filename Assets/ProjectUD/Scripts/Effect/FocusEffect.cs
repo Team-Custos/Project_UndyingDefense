@@ -7,6 +7,8 @@ public class FocusEffect : DurationEffect
 
     public override void Activate()
     {
+        base.Activate();
+
         target.AddMental(mental);
 
         effectImage = target.ApplyEffectImage(iconSprite, false, 0);

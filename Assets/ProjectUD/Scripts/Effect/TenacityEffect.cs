@@ -7,6 +7,7 @@ public class TenacityEffect : DurationEffect
 
     public override void Activate()
     {
+        base.Activate();
         //target.ChangeInterval(intervalPercent);
         target.AddAttackSpeedMult(intervalPercent);
         effectImage = target.ApplyEffectImage(iconSprite, false, 0);

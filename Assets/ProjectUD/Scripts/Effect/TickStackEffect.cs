@@ -36,6 +36,7 @@ public abstract class TickStackEffect : TickEffect
 
     public override void Activate()
     {
+        base.Activate();
         stack++;
     }
 
