@@ -31,6 +31,10 @@ public abstract class CommandSkill : MonoBehaviour
     //ayo_0117
     protected bool isSkillActivated = false;
 
+    // ayo_261227 스킬이 실제로 사용됐을 때 발생하는 신호
+    public event System.Action OnUsed;
+
+
     private void Start()
     {
         coolTimeCheck = Data.CoolTime;
@@ -50,6 +54,13 @@ public abstract class CommandSkill : MonoBehaviour
             if (coolTimeCheck >= Data.CoolTime)
                 Debug.Log($"스킬 사용 가능? {IsCoolDown}");
         }
+    }
+
+    // 사용 확정: 쿨타임 차감과 신호 발생을 한곳에서 처리    //ayo_261227
+    protected void ConfirmUse()
+    {
+        coolTimeCheck -= Data.CoolTime;
+        OnUsed?.Invoke();
     }
 
     public void ApplyPassive()

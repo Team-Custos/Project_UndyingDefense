@@ -120,7 +120,9 @@ public class ActiveCommandSkill : CommandSkill//ayo_0117
 
         //ayo_0117
         SoundManager.Instance.PlaySFX(Data.StartSFX, pivotTarget.position);
-        coolTimeCheck -= Data.CoolTime;
+        //ayo_261227
+        //coolTimeCheck -= Data.CoolTime;
+        ConfirmUse();
     }
     public void AreaAttack(Transform pivotTarget, float tickTime) //원형 공격
     {
@@ -146,7 +148,9 @@ public class ActiveCommandSkill : CommandSkill//ayo_0117
 
         //ayo_0117
         SoundManager.Instance.PlaySFX(Data.StartSFX, pivotTarget.position);
-        coolTimeCheck -= Data.CoolTime;
+        //ayo_261227
+        //coolTimeCheck -= Data.CoolTime;
+        ConfirmUse();
     }
 
     public void PoisonArea(Transform pivotTarget) // lopo_0122 
@@ -158,7 +162,9 @@ public class ActiveCommandSkill : CommandSkill//ayo_0117
         //poisonArea.Activate();
         Destroy(PosionArea, lifeTime);
 
-        coolTimeCheck -= Data.CoolTime;
+        //ayo_261227
+        //coolTimeCheck -= Data.CoolTime;
+        ConfirmUse();
 
         CommandSkillAttackTrigger trigger =
             Instantiate(areaTriggerObject).GetComponent<CommandSkillAttackTrigger>();
@@ -208,7 +214,9 @@ public class ActiveCommandSkill : CommandSkill//ayo_0117
 
         //ayo_0117
         SoundManager.Instance.PlaySFX(Data.LoopSFX, pivotTarget.position);
-        coolTimeCheck -= Data.CoolTime;
+        //ayo_261227
+        //coolTimeCheck -= Data.CoolTime;
+        ConfirmUse();
 
     }
 
@@ -292,7 +300,9 @@ public class ActiveCommandSkill : CommandSkill//ayo_0117
 
         //ayo_0117
         SoundManager.Instance.PlaySFX(Data.StartSFX, target.transform.position);
-        coolTimeCheck -= Data.CoolTime;
+        //ayo_261227
+        //coolTimeCheck -= Data.CoolTime;
+        ConfirmUse();
     }
 
     private bool IsBlocked(ArmorType armorType)

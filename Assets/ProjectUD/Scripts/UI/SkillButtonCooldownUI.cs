@@ -29,6 +29,7 @@ public class SkillButtonCooldownUI : MonoBehaviour, IPointerEnterHandler, IPoint
     private float coolTime;
     private float cooldownCheck;
     private int index;
+    private AudioClip useSFX; // 이 칸의 스킬 사용하면 나올 SFX
 
     private void Start()
     {
@@ -105,9 +106,33 @@ public class SkillButtonCooldownUI : MonoBehaviour, IPointerEnterHandler, IPoint
         //"쿨타임 " + commandSkillData.CoolTime.ToString() + "초";
     }
 
-    public void SetCommandSkill(CommandSkill skill)
+    //public void SetCommandSkill(CommandSkill skill)
+    //{
+    //    commandSkill = skill;
+    //}
+
+    // 스킬 사용 시 SFX 재생을 위해 이벤트 구독    // ayo_261227
+    public void SetCommandSkill(CommandSkill skill, AudioClip slotUseSFX)
     {
+        if (commandSkill != null)
+            commandSkill.OnUsed -= PlayUseSFX;   // 이전 스킬 구독 해제
+
         commandSkill = skill;
+        useSFX = slotUseSFX;
+
+        if (commandSkill != null)
+            commandSkill.OnUsed += PlayUseSFX;   // 이 칸에 든 스킬만 구독
+    }
+
+    private void PlayUseSFX()
+    {
+        SoundManager.Instance.PlayUISFX(useSFX);
+    }
+
+    private void OnDestroy()
+    {
+        if (commandSkill != null)
+            commandSkill.OnUsed -= PlayUseSFX;
     }
 
     public void OnButtonClick()

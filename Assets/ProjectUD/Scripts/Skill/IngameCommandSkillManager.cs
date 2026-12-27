@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
+using UnityEngine.Serialization;
 
 public class IngameCommandSkillManager : MonoBehaviour, IInputClick, IInputFunction
 {
@@ -47,7 +48,9 @@ public class IngameCommandSkillManager : MonoBehaviour, IInputClick, IInputFunct
 
     [SerializeField] private Image[] alarmImages;
 
-    [SerializeField] private AudioClip[] btnClickSFX;
+    //[SerializeField] private AudioClip[] btnClickSFX;
+    [FormerlySerializedAs("btnClickSFX")]               // ayo_261227
+    [SerializeField] private AudioClip[] skillUseSFX; // 칸별 스킬 사용 SFX (0 = 1번 칸)
 
     //ayo_0117
     private CommandSkill beingUsedCommandskill;
@@ -135,7 +138,8 @@ public class IngameCommandSkillManager : MonoBehaviour, IInputClick, IInputFunct
             {
                 if (currentSelected[i] == commandSkillList[j].Data)
                 {
-                    cSkillBtns[i].SetCommandSkill(commandSkillList[j]);
+                    //cSkillBtns[i].SetCommandSkill(commandSkillList[j]);
+                    cSkillBtns[i].SetCommandSkill(commandSkillList[j], skillUseSFX[i]);     // 칸별 스킬 사용 SFX 설정 ayo_261227
                     Debug.Log($"지휘관스킬 매칭 성공 : {commandSkillList[j].Data.Name}");
 
                 }
