@@ -130,6 +130,7 @@ public abstract class SkillBase : MonoBehaviour // 모든 스킬의 부모 클�
         }
 
         int random = Random.Range(0, Data.AttackSFX.Length);
+        Debug.Log($"스킬 사운드 재생 : {Data.AttackSFX[random].name}");
         SoundManager.Instance.PlaySFX(Data.AttackSFX[random], transform.position);
     }
 

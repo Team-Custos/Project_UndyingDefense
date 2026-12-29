@@ -14,6 +14,9 @@
         },
         {
             "m_Id": "939217754954471b9343358a8c65de09"
+        },
+        {
+            "m_Id": "5bb45ecd472044e6803a1e265e10af27"
         }
     ],
     "m_Keywords": [],
@@ -140,6 +143,9 @@
         },
         {
             "m_Id": "49c5bf03cb26437cba66a3269170dcda"
+        },
+        {
+            "m_Id": "cc6fdbd216f446d1ae3b5cd828dd7e64"
         }
     ],
     "m_GroupDatas": [],
@@ -2357,8 +2363,39 @@
         },
         {
             "m_Id": "939217754954471b9343358a8c65de09"
+        },
+        {
+            "m_Id": "5bb45ecd472044e6803a1e265e10af27"
         }
     ]
+}
+
+{
+    "m_SGVersion": 1,
+    "m_Type": "UnityEditor.ShaderGraph.Internal.Vector1ShaderProperty",
+    "m_ObjectId": "5bb45ecd472044e6803a1e265e10af27",
+    "m_Guid": {
+        "m_GuidSerialized": "859b26cf-8c20-4a7e-8bbb-7630220d5d41"
+    },
+    "m_Name": "Diss",
+    "m_DefaultRefNameVersion": 1,
+    "m_RefNameGeneratedByDisplayName": "Diss",
+    "m_DefaultReferenceName": "_Diss",
+    "m_OverrideReferenceName": "",
+    "m_GeneratePropertyBlock": true,
+    "m_UseCustomSlotLabel": false,
+    "m_CustomSlotLabel": "",
+    "m_DismissedVersion": 0,
+    "m_Precision": 0,
+    "overrideHLSLDeclaration": false,
+    "hlslDeclarationOverride": 0,
+    "m_Hidden": false,
+    "m_Value": 0.0,
+    "m_FloatType": 0,
+    "m_RangeValues": {
+        "x": 0.0,
+        "y": 1.0
+    }
 }
 
 {
@@ -2698,6 +2735,21 @@
         "x": 0.0,
         "y": 0.0
     },
+    "m_Labels": []
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+    "m_ObjectId": "78dd840800714141afab274a3045d33f",
+    "m_Id": 0,
+    "m_DisplayName": "Diss",
+    "m_SlotType": 1,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "Out",
+    "m_StageCapability": 3,
+    "m_Value": 0.0,
+    "m_DefaultValue": 0.0,
     "m_Labels": []
 }
 
@@ -4502,6 +4554,42 @@
     "m_PreviewMode": 0,
     "m_CustomColors": {
         "m_SerializableColors": []
+    }
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.PropertyNode",
+    "m_ObjectId": "cc6fdbd216f446d1ae3b5cd828dd7e64",
+    "m_Group": {
+        "m_Id": ""
+    },
+    "m_Name": "Property",
+    "m_DrawState": {
+        "m_Expanded": true,
+        "m_Position": {
+            "serializedVersion": "2",
+            "x": -390.0283203125,
+            "y": 881.4990844726563,
+            "width": 0.0,
+            "height": 0.0
+        }
+    },
+    "m_Slots": [
+        {
+            "m_Id": "78dd840800714141afab274a3045d33f"
+        }
+    ],
+    "synonyms": [],
+    "m_Precision": 0,
+    "m_PreviewExpanded": true,
+    "m_DismissedVersion": 0,
+    "m_PreviewMode": 0,
+    "m_CustomColors": {
+        "m_SerializableColors": []
+    },
+    "m_Property": {
+        "m_Id": "5bb45ecd472044e6803a1e265e10af27"
     }
 }
 

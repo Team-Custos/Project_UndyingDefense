@@ -178,7 +178,6 @@ public class AllyUnit : Unit
                     if (stateDurationCheck < stateDuration)
                     {
                         stateDurationCheck += Time.deltaTime;
-                        Debug.Log("업그레이드 상태");
                     }
                     else
                     {
