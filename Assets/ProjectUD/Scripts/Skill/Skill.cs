@@ -124,7 +124,7 @@ public abstract class SkillBase : MonoBehaviour // 모든 스킬의 부모 클�
 
     protected void PlaySkillSFX()
     {
-        if (Data == null || Data.AttackSFX == null || Data.AttackSFX.Length == 0)
+        if (Data.AttackSFX == null || Data.AttackSFX.Length == 0)
         {
             return;
         }

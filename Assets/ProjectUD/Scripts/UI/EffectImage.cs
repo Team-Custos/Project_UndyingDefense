@@ -45,6 +45,8 @@ public class EffectImage : MonoBehaviour
         Color color = effectIconImage.color;
         color.a = 0f;
         effectIconImage.color = color;
+
+        Debug.Log("이펙트 이미지 적용");
     }
 
     private void Update()
