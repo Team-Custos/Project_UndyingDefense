@@ -1514,6 +1514,15 @@ public abstract class Unit : MonoBehaviour
 
 
 
+    public void AddInstantEffect(GameObject effectPrefab)
+    {
+        InstantEffect effect = instantEffectPool.GetInstantEffect(effectPrefab);
+        effect.transform.SetParent(effectParent);
+        effect.transform.localPosition = Vector3.zero;
+        //effect.Initialize(this);
+        //effect.Activate();
+        effect.gameObject.SetActive(true);
+    }
 
     public virtual void RemoveProvoked()
     { }
@@ -1530,21 +1539,11 @@ public abstract class Unit : MonoBehaviour
             navAgent.isStopped = false;
     }
 
-    public void AddInstantEffect(GameObject effectPrefab)
-    {
-        InstantEffect effect = instantEffectPool.GetInstantEffect(effectPrefab);
-        effect.transform.SetParent(effectParent);
-        effect.transform.localPosition = Vector3.zero;
-        //effect.Initialize(this);
-        //effect.Activate();
-        effect.gameObject.SetActive(true);
-    }
 
     public void AddEffect(GameObject effectPrefab ,Unit unit, Vector3 pos)
     {
-        if (unit.IsDead || effectPrefab == null)
+        if (unit.IsDead || !unit.gameObject.activeInHierarchy)
             return;
-
 
         DurationEffect prevEffect = effectList.Find(effect => effect.IsSameType(effectPrefab));
 
@@ -1585,22 +1584,6 @@ public abstract class Unit : MonoBehaviour
         UpdateState();
     }
 
-    public void AddMaxStackEffect(GameObject effectPrefab, Unit unit, Vector3 pos)
-    {
-        DurationEffect prevEffect = effectList.Find(effect => effect.IsSameType(effectPrefab));
-
-        if (prevEffect != null)// && prevEffect.Prefab == effectPrefab)
-        {
-            if (prevEffect is StackEffect stackEffect)
-            {
-                stackEffect.ActivateMaxStack();
-            }
-        }
-        else
-        {
-            AddEffect(effectPrefab, unit, pos);
-        }
-    }
 
 
     public void RemoveEffect(DurationEffect effect)

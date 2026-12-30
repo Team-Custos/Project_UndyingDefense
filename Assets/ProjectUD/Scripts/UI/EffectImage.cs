@@ -39,7 +39,7 @@ public class EffectImage : MonoBehaviour
     private void InitializePosition()
     {
         Vector3 worldPos = target.transform.position + Vector3.up * (target.HeightPos.position.y);
-        screenPos = Camera.main.WorldToScreenPoint(worldPos); transform.position = screenPos;
+        screenPos = Camera.main.WorldToScreenPoint(worldPos);
         transform.position = screenPos;
 
         Color color = effectIconImage.color;

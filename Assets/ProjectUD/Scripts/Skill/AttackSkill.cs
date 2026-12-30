@@ -443,7 +443,8 @@ public class AttackSkill : SkillBase
 
     public void Attack(Unit unit, Unit target)
     {
-        if (target == null)
+        // 대상이 죽은 상태거나 비활성화 상태이면(승급 등으로인해) 데미지, 상태 발동 X
+        if (target.IsDead || !target.gameObject.activeInHierarchy)
             return;
 
         float calcDamage = data.Damage;
