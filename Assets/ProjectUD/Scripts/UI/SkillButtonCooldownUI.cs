@@ -29,6 +29,7 @@ public class SkillButtonCooldownUI : MonoBehaviour, IPointerEnterHandler, IPoint
     private float coolTime;
     private float cooldownCheck;
     private int index;
+    private AudioClip useSFX; // 이 칸의 스킬 사용하면 나올 SFX
 
     private void Start()
     {
@@ -105,22 +106,49 @@ public class SkillButtonCooldownUI : MonoBehaviour, IPointerEnterHandler, IPoint
         //"쿨타임 " + commandSkillData.CoolTime.ToString() + "초";
     }
 
-    public void SetCommandSkill(CommandSkill skill)
+    //public void SetCommandSkill(CommandSkill skill)
+    //{
+    //    commandSkill = skill;
+    //}
+
+    // 스킬 사용 시 SFX 재생을 위해 이벤트 구독    // ayo_261227
+    public void SetCommandSkill(CommandSkill skill, AudioClip slotUseSFX)
     {
+        if (commandSkill != null)
+            commandSkill.OnUsed -= PlayUseSFX;   // 이전 스킬 구독 해제
+
         commandSkill = skill;
+        useSFX = slotUseSFX;
+
+        if (commandSkill != null)
+            commandSkill.OnUsed += PlayUseSFX;   // 이 칸에 든 스킬만 구독
+    }
+
+    private void PlayUseSFX()
+    {
+        SoundManager.Instance.PlayUISFX(useSFX);
+    }
+
+    private void OnDestroy()
+    {
+        if (commandSkill != null)
+            commandSkill.OnUsed -= PlayUseSFX;
     }
 
     public void OnButtonClick()
     {
+        // 훈련장을 위한 사용한 적이 있는지  체크
         if(alarmIcon != null && alarmIcon.activeSelf)
             alarmIcon.SetActive(false);
 
+        // 스킬이 설정되지 않은 경우
         if (commandSkill == null)
         {
             Debug.Log("스킬이 설정되지 않았습니다.");
             //SoundManager.Instance.PlayUnableUIClickSFX();
             return;
         }
+        // 스킬이 쿨타임 중인 경우
         if (!commandSkill.IsCoolDown)                               
         {
             //commandSkillManager.ResetButton();
@@ -130,8 +158,9 @@ public class SkillButtonCooldownUI : MonoBehaviour, IPointerEnterHandler, IPoint
         }
 
         //inGameManager.CancleOperateState(OperateState.CS_Area);
-            //, commandSkill);
+        //, commandSkill);
 
+        // 스킬의 타겟 타입에 따라 OperateState를 변경
         switch (commandSkillData.TargetType)
         {
             case CommandSkill.TargetType.NONE:
@@ -147,8 +176,10 @@ public class SkillButtonCooldownUI : MonoBehaviour, IPointerEnterHandler, IPoint
                 break;
         }
 
+        // 스킬 사용 중인 스킬을 CommandSkillManager에 설정 (인덱스)
         commandSkillManager.SetBeingUsedCommandSkill(index);
 
+        // 스킬 사용
         commandSkill.Activate();
         SoundManager.Instance.PlayUIClickSFX();
 
