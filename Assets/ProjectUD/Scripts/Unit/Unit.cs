@@ -1542,6 +1542,9 @@ public abstract class Unit : MonoBehaviour
 
     public void AddEffect(GameObject effectPrefab ,Unit unit, Vector3 pos)
     {
+        if (effectPrefab == null)
+            return;
+
         if (unit.IsDead || !unit.gameObject.activeInHierarchy)
             return;
 
